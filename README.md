@@ -1,88 +1,78 @@
-# The Clocks of $1/\ell$: High-Speed Artin $L$-Function Spectral Toolkit & Applications
+# The Clocks of $1/\ell$: Prime-Side Artin $L$-Function Spectral Toolkit
 
-**A self-contained C99 + Python research suite that reads off zeros, conductors, analytic ranks, missed Lehmer pairs, Katz–Sarnak family densities, Hooley primitive-root oscillations, Chebotarev prime races, and binary cyclic-code parameters directly from the multiplicative orders $c(\ell) = \mathrm{ord}_\ell(2)$ of primes — with zero external $L$-function libraries.**
-
----
-
-## Why This Exists (What Makes the Clock Method Different)
-
-Classical $L$-function packages (`lcalc`, Pari/GP, `Arb`) compute one $L$-function at a time via the **Approximate Functional Equation (AFE)**. When you want 50 digits of a single zero of a known low-conductor $L$-function, AFE is unbeatable.
-
-The **Clocks of $1/\ell$** method does something fundamentally different. It evaluates the **prime-side explicit formula directly** via a Gaussian-tapered FFT of elementary prime-splitting data (the binary repeating-decimal period $c(\ell) = \mathrm{ord}_\ell(2)$ of $1/\ell$). It requires **no functional equation, no root number, no gamma-factor engineering, and no root-finding loop**.
-
-That creates four concrete superpowers that classical AFE solvers do not have:
-
-1. **Massive Family Sweeps Without Individual Zero-Finding:**
-   Our C99 multi-base clock engine computes prime spectra for **200 distinct pure cubic fields $\mathbb{Q}(b^{1/3})$ in 0.87 seconds** (or **1,000 cubic fields in 8.3 seconds**, analyzed in 1.6 seconds of Python!). **With the Weil baseline, you get the exact continuous 1-level density across the entire family without even having to locate individual zeros.**
-2. **Breaking the Conductor Wall:**
-   AFE costs $O(\sqrt{N})$ per $L$-function — completely infeasible once the conductor hits $N \sim 10^{14}$. The binary clock evaluates $L_{11}(s)$ (degree 10, conductor $N = 2^{10}\cdot 11^{11} \approx 2.92 \times 10^{14}$) in the **exact same 1–2 second sieve** as $L_3(s)$ ($N = 108$), matching smooth Riemann–von Mangoldt zero counts to **0.2%–0.5%** and recovering $\log N$ blindly to **+0.58%**.
-3. **Black-Box Diagnostics When You Don't Know the Functional Equation:**
-   Given raw prime coefficients $a_\ell$ alone, the Weil floor $\mathrm{Re}\, F_{0.5}(t) + B(t) = \mathcal{W}_U(t) \ge 0$ lets you read off an unknown conductor $\log N$, spot a hidden pole as an unmistakable downward crater, and separate a genuine central zero at $s = 1/2$ from a near-zero impostor.
-4. **Super-Resolution Beyond Number Theory:**
-   The multi-$\sigma$ Faddeeva/Voigt complex line-shape fitter resolves closely spaced decaying exponentials **below the classical Rayleigh FWHM limit** using only safe vertical lines $\sigma \ge 1/2$ — directly applicable both to crowded Artin zeros ($L_5, L_7$) and to general damped-sinusoid spectroscopy (NMR FID, optical Voigt profiles, cavity ring-down).
+A self-contained C99 and Python toolkit for computing prime-side explicit-formula spectra of Artin $L$-functions directly from the binary multiplicative orders $c(\ell) = \mathrm{ord}_\ell(2)$ (and base-$b$ cubic residue symbols) without invoking external $L$-function libraries.
 
 ---
 
-## What Each Tool in This Repo Does
+## Scope and Motivation
 
-| Tool | Plain-English Summary of What It Does | Verified Headline Result |
+Standard $L$-function packages (`lcalc`, PARI/GP, `Arb`) evaluate individual $L$-functions via the approximate functional equation (AFE). For certifying zeros of a known, moderate-conductor $L$-function to high precision, AFE is the right tool.
+
+The **Clocks of $1/\ell$** toolkit evaluates the prime-side Weil explicit formula directly via a Gaussian-tapered FFT of prime-splitting coefficients. Because it requires only local prime data $a_\ell$ (no functional equation, root number, or root-finding loop), it is complementary to AFE in three specific regimes:
+
+1. **Family-scale continuous 1-level density without individual zero-finding:**
+   The multi-base C99 engine computes prime spectra for **200 pure cubic fields $\mathbb{Q}(b^{1/3})$ in 0.87 seconds** (or 1,000 fields in 8.3 seconds of C and 1.6 seconds of Python). **With the Weil baseline, you get the exact continuous 1-level density across the entire family without even having to locate individual zeros.**
+2. **Independent completeness auditing of zero tables (missed-zero and Lehmer-pair radar):**
+   Subtracting a candidate zero list (e.g. from LMFDB, `lcalc`, or PARI/GP) from the Weil-baselined comb $\mathcal{W}_U(t)$ leaves a residual normalized in single-zero units, flagging missed simple zeros ($\approx +1\times$), missed close Lehmer pairs ($\approx +2\times$), and spurious entries ($\approx -1\times$) together with their coordinates for local re-verification.
+3. **Low-cost black-box pre-screening from raw prime coefficients:**
+   Before a functional equation is known, the smoothed prime spectrum provides an inexpensive estimate of the conductor $\log N$, a check for negative anti-peaks (hidden poles), and a multi-$U$ central-height test distinguishing a genuine zero at $s = 1/2$ from a nearby off-zero pair.
+   *Caveat:* Estimating $\log N$ to $\sim 0.6\text{--}6\%$ from the lower envelope of a smoothed prime sum is a cheap pre-screening heuristic, not comparable to computing certified zeros via the approximate functional equation. At fixed prime cutoff $X$, resolution is limited by the Gaussian kernel width $\mathrm{FWHM} \approx 3.33/U$, so prime-side sums cannot separate dense individual zeros once the mean spacing $2\pi/\log N$ falls below $\sim 2/U$.
+
+---
+
+## Summary of Tools
+
+| Tool | What It Does | Key Empirical Results |
 | :--- | :--- | :--- |
-| **`src/clocks_engine.c`** | **16-thread C99 Prime-Clock Engine** with 3 modes: `base2` (sieves all 5,761,454 odd primes $< 10^8$, extracts $c(\ell)$, multi-$\sigma$ grids, Hooley & Chebotarev race checkpoints, Gauss $x^2+27y^2$ audit, Wieferich check), `multibase` (sweeps 200–1,000 pure cubic fields $\mathbb{Q}(b^{1/3})$ in one shared sieve), and `cyclic` (scans binary cyclic-code & safe-prime cryptographic parameters). | `base2 1e8` in **~2.4 s** (`0` Gauss mismatches across 2.88M primes); `multibase 200` in **0.87 s** (`multibase 1000` in **8.3 s**); `cyclic 1e8` in **1.54 s**. |
-| **`tools/faddeeva_superres.py`**<br>*(Application 1)* | **Multi-$\sigma$ Faddeeva/Voigt Super-Resolution Fitter & Mirror-Pair Detector.** Fits full complex spectra (absorption + dispersion) jointly across multiple safe damping probes $\sigma \ge 0.5$ to measure both frequencies ($\gamma_j$ or $\omega_j$) and real parts / decay rates ($\beta_j$ or $\alpha_j$) below the Rayleigh limit. Ships with **both** an Artin $L$-function mode and a reusable `fit_damped_sinusoids()` API for NMR/optical/ring-down signals. | **Artin $L_5$:** 12/12 zeros settled ($\bar\beta = 0.4987 \pm 0.0087$, $\max|\beta-0.5|=0.0156$). **Artin $L_7$:** 10/10 zeros settled, super-resolving the `5.1615 / 5.3789` doublet (**-38.6% RMS**). **Spectroscopy demo:** resolves a doublet $2.2\times$ below Gaussian FWHM (**-94.2% RMS**). |
-| **`tools/blackbox_conductor_rank.py`**<br>*(Application 2 — Hybrid 3)* | **Black-Box Conductor, Degree, Hidden-Pole & Analytic-Rank Detector.** Given raw prime coefficients $a_\ell$ alone (no functional equation!), recovers the unknown conductor $\log N$ (and degree $2r_C$ when resolved) from the Weil valley floor, flags hidden poles as negative craters below $\mathcal{W}_U(t) \ge 0$, and distinguishes a true central zero at $s = 1/2$ from a near-zero impostor by scaling across multiple window widths $U$. | Recovers $\log N$ to **0.6%–6.6%** across 8 Artin $L$-functions spanning 12 orders of magnitude — from $L_3$ ($N = 108$) to **$L_{11}$ ($N = 2.92 \times 10^{14}$, +0.58% error)**! Cleanly separates rank 0, planted rank 2, and near-zero impostors ($\gamma = 0.22$). |
-| **`tools/missed_zero_radar.py`**<br>*(Application 3 — Hybrid 1)* | **Weil-Baseline Missed-Zero & Lehmer-Pair Radar (LMFDB Completeness Auditor).** Takes any candidate zero table from an external solver, subtracts exact Gaussian zero peaks from the universal positive Weil comb $\mathcal{W}_U(t)$, and immediately lights up any missed simple zero (`+1x` spike), missed close Lehmer pair (`+2x` spike), or spurious duplicate zero (`-1x` dip) with its exact $t$-coordinate for targeted local root-finding. | **100% catch rate** on $L_3$ (deleted zero `8.646` -> `+1.007x` alert; spurious `6.500` -> `-1.000x` alert) and **$L_7$ close doublet (`5.162 / 5.379`)**: catches a fully missed pair as a `+1.624x` `MISSED_CLOSE_PAIR_OR_MULT_2` spike and a merged single-peak mistake as a `+0.677x` `MISSED_SIMPLE_ZERO`. |
-| **`tools/family_triage_scanner.py`**<br>*(Application 4 — Hybrid 2)* | **Massive Family Katz–Sarnak 1-Level Density & Extreme-Zero Anomaly Triage Scanner.** Computes the exact zero-loss continuous 1-level density across hundreds or thousands of pure cubic fields $\mathbb{Q}(b^{1/3})$ *without peak picking*, tests random-matrix symmetry (`USp` vs `SO(even)`), and ranks the rarest low-zero / near-central-zero outliers so expensive AFE solvers only have to run on the top ~1% of fields. | Across **1,000 pure cubic fields** (1.63 s in Python): zero-count audit **$0.9929 \pm 0.0206$**, continuous 1-level density rejects `SO(even)` at **73.3$\sigma$** (and **38$\sigma$** on the 200-field / 0.87 s sweep), flagging extreme low-zero outliers down to $x_1 = 0.163$ ($b = 165, 738, 367$). |
-| **`tools/hooley_races_and_crypto.py`**<br>*(Application 5)* | **Hooley Primitive-Root Spectral Decomposer, Chebotarev 3-Way Prime Race Analyzer, Binary Cyclic-Code / Safe-Prime Auditor & Wieferich Verifier.** Decomposes Artin's primitive-root error term $N_2(x) - A\mathrm{Li}(x)$ into clock-extracted zero sums (including the equal-and-opposite cross-channel $L_6^{\mathrm{new}} = L_2 \times L_3$), verifies the Chebotarev 3-way prime-race hierarchy in $\mathbb{Q}(2^{1/p})$, and audits binary cyclic codes ($x^\ell - 1$ over $\mathbb{F}_2$), safe-prime DH/SRP generators, and Wieferich primes. | Exact bias at $10^8$: $+3.52\times 10^{-5}$ observed vs $+3.52\times 10^{-5}$ predicted; Chebotarev race zero-sum reconstruction $r = 0.89$–$0.94$; 2-factor binary QR codes density **`0.280467` vs $\frac{3}{4}A = 0.280467$** (6-digit match!); safe primes with base-2 generator **`0.4997` vs `0.5000`**; Wieferich `1093, 3511`. |
+| **`src/clocks_engine.c`** | 16-thread C99 sieve with three modes: `base2` (all $5{,}761{,}454$ odd primes $< 10^8$, $c(\ell)$, multi-$\sigma$ grids, Hooley and Chebotarev race checkpoints, Gauss $x^2+27y^2$ check, Wieferich scan), `multibase` (200--1,000 pure cubic fields $\mathbb{Q}(b^{1/3})$ in one shared sieve), and `cyclic` (binary cyclic-code factor degrees and safe-prime statistics). | `base2 1e8` in ~2.4 s (0 Gauss mismatches across $2.88\times 10^6$ primes $\ell \equiv 1 \pmod 3$); `multibase 200` in 0.87 s (`multibase 1000` in 8.3 s); `cyclic 1e8` in 1.54 s. |
+| **`tools/missed_zero_radar.py`**<br>*(Hybrid 1)* | **Weil-Baseline Missed-Zero and Lehmer-Pair Radar.** Audits any external candidate zero list by subtracting exact Gaussian peaks from $\mathcal{W}_U(t) = \mathrm{Re}\,F_{0.5}(t) + B(t)$, flagging missing simple zeros, missed close pairs, and spurious entries with their $t$-coordinates for targeted local root-finding. | Recovers deleted simple zeros ($+1.01\times$) and spurious entries ($-1.00\times$) in $L_3$; on the close $L_7$ doublet ($\gamma \approx 5.162, 5.379$), flags a fully omitted pair as a $+1.62\times$ multiplicity-2 spike and a merged single-peak mistake as a $+0.68\times$ missing zero. |
+| **`tools/family_triage_scanner.py`**<br>*(Hybrid 2)* | **Family-Scale Katz--Sarnak 1-Level Density and Anomaly Triage.** Computes the continuous 1-level density across pure cubic fields $\mathbb{Q}(b^{1/3})$ via the Weil baseline without peak picking, tests symplectic ($USp$) vs. orthogonal ($SO(\mathrm{even})$) symmetry, and ranks low-zero outliers for selective high-precision follow-up. | Across 200 fields (0.87 s in C; 177 with $N_b \ge 10^4$), Weil zero-count ratio is $0.9899 \pm 0.0273$ and $\widehat{W}_{\mathrm{emp}}(0) = 0.286 \pm 0.040$ rejects $SO(\mathrm{even})$ ($1.823$) at $38\sigma$. Scaling to 1,000 fields (8.3 s C + 1.6 s Python; 977 with $N_b \ge 10^4$) gives count ratio $0.9929 \pm 0.0206$ and rejects $SO(\mathrm{even})$ at $73\sigma$, flagging outliers down to $x_1 = 0.163$. |
+| **`tools/faddeeva_superres.py`**<br>*(Application 1)* | **Guard-Banded Joint Multi-$\sigma$ Faddeeva/Voigt Fitter.** Fits complex spectra jointly across truncation-safe vertical lines $\sigma \in \{0.5, 0.6, 0.7\}$ with variable-projected backgrounds. Includes both an Artin $L$-function mode (validated with planted off-line controls) and a general `fit_damped_sinusoids()` API for decaying-sinusoid spectroscopy (NMR FID, Voigt line shapes). | **Planted controls inside crowded $L_5$ ($\gamma_0 = 6.38$, $\sigma \ge 0.5$ only):** $\beta_0 \in \{0.45, 0.50, 0.52, 0.55, 0.60\}$ recovered to within $0.005$ ($\hat{\beta} = 0.4547, 0.5022, 0.5215, 0.5506, 0.5999$). **Unperturbed truncated explicit-formula fits** (not certified zeros): consistent with $\beta = 1/2$ to within $0.016$ on $L_5$ (12 zeros, $\bar{\beta} = 0.4987 \pm 0.0087$) and within $0.033$ on $L_7$ (10 zeros, $0.011$ on the 8 simple zeros, resolving the $5.162/5.379$ doublet with $-38.6\%$ RMS). |
+| **`tools/blackbox_conductor_rank.py`**<br>*(Hybrid 3)* | **Black-Box Conductor, Hidden-Pole, and Analytic-Rank Pre-Screener.** Uses raw prime coefficients $a_\ell$ alone to estimate $\log N$ (and $2r_C$ on well-resolved spectra) from the lower envelope of $\mathrm{Re}\,F_{0.5}(t)$, scan $\mathcal{W}_U(t)$ for negative pole craters, and separate central zeros at $s = 1/2$ from near-zero pairs via multi-$U$ scaling. | Known-degree lower-envelope conductor estimate agrees with $\log N$ to within $0.6\text{--}6.6\%$ across $L_3, L_4^{\mathrm{new}}, L_6^{\mathrm{new}}, L_5, L_7, L_9^{\mathrm{new}}, L_{11}$ ($N = 108$ to $2.92 \times 10^{14}$). Cleanly flags an injected pole ($-0.36\,H_1$ vs. $-0.03\,H_1$) and separates planted rank 2 from a $\gamma = 0.22$ near-zero impostor. |
+| **`tools/hooley_races_and_crypto.py`**<br>*(Application 5)* | **Hooley Spectral Decomposition, Chebotarev 3-Way Prime Races, Binary Cyclic-Code Statistics, and Wieferich Audit.** Decomposes $N_2(x) - A\mathrm{Li}(x)$ into clock-extracted zero sums, tests Chebotarev bias hierarchies in $\mathbb{Q}(2^{1/p})$, checks $x^\ell - 1 \bmod 2$ factor-degree counts, and verifies Wieferich primes. | Hooley zero-sum reconstruction $r = +0.695$ ($R^2 = 0.476$), including the opposite-sign $L_6^{\mathrm{new}} = L_2 \otimes L_3$ channel (OLS $-0.117$ vs. theory $-0.150$). Chebotarev races $r = 0.917\text{--}0.954$. Over $5.76\times 10^6$ odd primes $< 10^8$, primitive-root density ($0.37399 \pm 0.00020$ vs. $A = 0.37396$), 2-factor binary QR-code density ($0.28047 \pm 0.00019$ vs. $\frac{3}{4}A = 0.28047$), and safe-prime base-2 generator fraction ($0.4997 \pm 0.0010$ vs. $0.5000$) all agree with theory well within one standard error. |
 
 ---
 
-## Where the Clock Method Wins — and the 3 Hybrid Workflows
+## Hybrid Workflows with Classical AFE Solvers
 
-Rather than competing head-to-head with arbitrary-precision AFE solvers on single low-conductor zeros, the clock method pairs with them in **three hybrid algorithms** implemented directly in `tools/`:
-
-1. **Hybrid 1 — Missed-Zero & Lehmer-Pair Radar (`tools/missed_zero_radar.py`):**
-   Run a fast AFE root-finder to generate a candidate zero table, then run our Weil-baseline radar once in milliseconds. Any `+1x` or `+2x` spike gives the exact $t$-coordinate of a missed simple zero or close Lehmer pair to hand straight back to a local high-precision solver.
-2. **Hybrid 2 — Family-Wide Triage (`tools/family_triage_scanner.py`):**
-   Sweep 1,000+ fields in seconds with `clocks_engine multibase` + Weil baseline to measure the exact continuous Katz–Sarnak 1-level density for the whole family *and* rank the top 1% low-zero / high-rank outliers for selective high-precision AFE verification.
-3. **Hybrid 3 — Black-Box Conductor & Rank Scout (`tools/blackbox_conductor_rank.py`):**
-   Before you even know the functional equation of a candidate motive or Galois representation, feed its raw prime coefficients $a_\ell$ to the Weil floor detector to estimate $\log N$, test holomorphy (absence of negative pole craters), and test central vanishing order at $s = 1/2$.
+1. **Zero-Table Auditing (`tools/missed_zero_radar.py`):** Run an AFE solver to generate a candidate zero table, then evaluate $\mathcal{W}_U(t)$ minus the candidate Gaussians in milliseconds to flag any missed simple zero or close Lehmer pair for targeted local verification.
+2. **Family-Scale Triage (`tools/family_triage_scanner.py`):** Sweep hundreds or thousands of fields in seconds with `clocks_engine multibase` to compute the continuous Katz--Sarnak 1-level density for the family and prioritize the small tail of low-zero outliers for AFE computation.
+3. **Unknown-Conductor Pre-Screening (`tools/blackbox_conductor_rank.py`):** Given raw $a_\ell$ from a candidate Galois representation or motive, obtain a rough conductor estimate, check for poles, and test central vanishing order before investing in exact functional-equation construction.
 
 ---
 
 ## Quickstart
 
-### 1. Prerequisites
-- A C99 compiler (`cc` / `clang` / `gcc`) with pthreads
+### Prerequisites
+- A C99 compiler (`cc`, `clang`, or `gcc`) with pthreads
 - Python 3.9+ with `numpy`, `scipy`, and `matplotlib`:
   ```bash
   pip install -r requirements.txt
   ```
 
-### 2. Build, Generate Data, Run All 5 Applications & Verify
+### Build, Generate Data, Run All Tools, and Test
 ```bash
 make all
 ```
-*(Or run the faster 200-field / 0.87s multi-base benchmark with `make data-200 && make run-all && make test`.)*
-
-### 3. Run Individual Tools
+For the faster 200-field (0.87 s) multi-base sweep:
 ```bash
-# Compile the C99 engine
+make data-200 && make run-all && make test
+```
+
+### Running Individual Modes and Tools
+```bash
 make build
 
-# Run the three C99 sieve modes
 ./bin/clocks_engine base2 100000000      # ~2.4s: 5.76M odd primes < 10^8
 ./bin/clocks_engine multibase 200        # ~0.9s: 200 pure cubic fields Q(b^{1/3})
 ./bin/clocks_engine multibase 1000       # ~8.3s: 1,000 pure cubic fields Q(b^{1/3})
-./bin/clocks_engine cyclic 100000000     # ~1.5s: binary cyclic codes & safe primes
+./bin/clocks_engine cyclic 100000000     # ~1.5s: binary cyclic-code & safe-prime scan
 
-# Run any of the 5 standalone Python tools
-python3 tools/faddeeva_superres.py
-python3 tools/blackbox_conductor_rank.py
 python3 tools/missed_zero_radar.py
 python3 tools/family_triage_scanner.py
+python3 tools/faddeeva_superres.py
+python3 tools/blackbox_conductor_rank.py
 python3 tools/hooley_races_and_crypto.py
-
-# Run automated assertions across all 5 tools
 python3 tests/test_suite.py
 ```
 
@@ -92,32 +82,40 @@ python3 tests/test_suite.py
 
 ```text
 clocks-of-1-over-ell/
-├── README.md                          # Overview, plain-English guide to every tool & benchmarks
-├── Makefile                           # One-command build, data generation, run-all & test
-├── requirements.txt                   # Minimal Python dependencies (numpy, scipy, matplotlib)
+├── README.md                          # Overview, tool summaries, caveats, and usage
+├── Makefile                           # Build, data generation, run-all, and test targets
+├── requirements.txt                   # Python dependencies (numpy, scipy, matplotlib)
 ├── src/
-│   └── clocks_engine.c                # 16-thread C99 binary-clock, multi-base & cyclic-code engine
+│   └── clocks_engine.c                # 16-thread C99 binary-clock, multi-base, and cyclic engine
 ├── tools/
-│   ├── core_spectra.py                # Shared FFT, Faddeeva kernel, Weil baseline & RvM primitives
-│   ├── faddeeva_superres.py           # Tool 1: Multi-sigma Faddeeva/Voigt super-resolution (Artin + NMR/Voigt)
-│   ├── blackbox_conductor_rank.py     # Tool 2 (Hybrid 3): Black-box conductor, degree, pole & rank detector
-│   ├── missed_zero_radar.py           # Tool 3 (Hybrid 1): Weil-baseline missed-zero & Lehmer-pair radar
-│   ├── family_triage_scanner.py       # Tool 4 (Hybrid 2): Massive family Katz-Sarnak 1-level density & triage
-│   └── hooley_races_and_crypto.py     # Tool 5: Hooley decomposition, Chebotarev races, cyclic codes & Wieferich
+│   ├── core_spectra.py                # Shared FFT, Faddeeva kernel, Weil baseline, and RvM utilities
+│   ├── missed_zero_radar.py           # Hybrid 1: Weil-baseline missed-zero and Lehmer-pair radar
+│   ├── family_triage_scanner.py       # Hybrid 2: Cubic-field Katz-Sarnak 1-level density and triage
+│   ├── faddeeva_superres.py           # Application 1: Joint multi-sigma Faddeeva/Voigt fitter
+│   ├── blackbox_conductor_rank.py     # Hybrid 3: Black-box conductor, pole, and rank pre-screener
+│   └── hooley_races_and_crypto.py     # Application 5: Hooley decomposition, races, cyclic codes, Wieferich
 ├── tests/
-│   └── test_suite.py                  # Automated end-to-end verification of all 5 tools
+│   └── test_suite.py                  # Automated verification suite across all 5 tools
+├── results/                           # Verified JSON outputs from the 5 tools
 └── papers/
-    ├── clocks_of_1_over_ell.tex       # Original paper: "The Clocks of 1/l"
+    ├── clocks_of_1_over_ell.tex       # Main paper: "The Clocks of 1/l"
     ├── clocks_of_1_over_ell.pdf
-    ├── clocks_applications.tex        # Companion paper: "Applications of the Clocks of 1/l"
+    ├── clocks_applications.tex        # Companion paper: "Five Spectral Applications of the Clocks of 1/l"
     ├── clocks_applications.pdf
-    └── figures/                       # All 6 publication vector PDF figures
+    └── figures/
+        ├── clocks_fig1_spectrum_n5.pdf
+        ├── clocks_fig2_beta_fits.pdf
+        ├── apps_fig1_l5_l7_joint_fits.pdf
+        ├── apps_fig2_hooley_and_races.pdf
+        ├── apps_fig3_katz_sarnak_200.pdf
+        └── apps_fig4_conductor_wall.pdf
 ```
 
 ---
 
-## Papers & Citation
+## Papers
 
-Both papers and their publication-grade vector figures are included directly in `papers/`:
-- **`papers/clocks_of_1_over_ell.pdf`**: *The Clocks of $1/\ell$: Artin $L$-Function Zeros from Binary Repeating Decimals* (G. D'Onofrio, 2026) — introduces the binary-clock prime sieve and multi-$\sigma$ Faddeeva/Voigt real-part estimator.
-- **`papers/clocks_applications.pdf`**: *Applications of the Clocks of $1/\ell$: Multi-$\sigma$ Super-Resolution, Hooley Spectral Decomposition, Chebotarev Prime Races, and Katz–Sarnak Cubic Families* — extends the engine to $X = 10^8$, settles all low zeros of $L_5$ and $L_7$ without $\sigma < 1/2$, proves the zero-bias Hooley decomposition and $L_6^{\mathrm{new}}$ cross-channel, resolves Chebotarev 3-way races, establishes $USp$ symmetry across cubic families with the exact Weil baseline, and pushes past $N = 2.92 \times 10^{14}$ on degree-10 $L_{11}$.
+Both papers and their vector figures are included in `papers/`:
+
+- **`papers/clocks_of_1_over_ell.pdf`**: *Clocks of $1/\ell$: hearing the zeros of a family of Artin $L$-functions in repeating binary fractions* (A. D'Onofrio, 2026). Introduces the binary-clock construction, the Gauss $x^2+27y^2$ correspondence, and multi-$\sigma$ Faddeeva real-part fitting; explains why recent conditional ERH results for totally real and CM fields (`AxiomMath/erh-totally-real`) do not cover the non-abelian Kummer characters $\psi_p$ on $\mathbb{Q}(\zeta_p)$.
+- **`papers/clocks_applications.pdf`**: *Five Spectral Applications of the Clocks of $1/\ell$*. Scales the clock engine to $X = 10^8$, validates joint multi-$\sigma$ Faddeeva fits on $L_5$ and $L_7$ with planted off-line controls (without $\sigma < 1/2$), analyzes the Hooley primitive-root decomposition and Chebotarev prime races, measures the continuous Weil 1-level density across pure cubic fields confirming symplectic ($USp$) repulsion (consistent with Yang and Cho--Kim), and evaluates high-conductor prime-side spectra through $L_{11}$.

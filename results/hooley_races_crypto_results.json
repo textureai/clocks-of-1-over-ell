@@ -197,9 +197,13 @@
         19
       ]
     ],
+    "primroot_density_obs": 0.373991,
+    "primroot_density_se": 0.000202,
     "qr_density_obs": 0.280467,
+    "qr_density_se": 0.000187,
     "qr_density_theory_3_4_A": 0.280467,
-    "safe_prime_base2_gen_frac": 0.4997
+    "safe_prime_base2_gen_frac": 0.4997,
+    "safe_prime_base2_gen_se": 0.001
   },
   "wieferich_verification": [
     {

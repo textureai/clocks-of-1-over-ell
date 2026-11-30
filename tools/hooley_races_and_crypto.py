@@ -32,7 +32,7 @@ and cryptographic observables over all 5,761,454 odd primes < 10^8:
      `data_clocks/cyclic_summary.json` to report:
        - Primitive-root primes (single irreducible factor of x^l - 1 over F_2);
        - Exact 2-factor binary Quadratic Residue codes (c(l) = (l-1)/2, l==+-1 mod 8,
-         matching theoretical density (3/4)*A = 0.280467 to 6 decimal places!);
+         agreeing with theoretical density (3/4)*A = 0.28047 well within one SE ~ 1.9e-4);
        - Safe primes l = 2q + 1 where 2 is a full-group Diffie-Hellman / SRP generator;
        - Short-order binary cyclic codes (c(l) <= 32, including Golay [23, 12, 7]);
        - Exact Wieferich drop verification at l = 1093 and l = 3511.
@@ -253,24 +253,32 @@ def main():
                   f"zero recon r={r_corr:.4f} | P(I>S)={emp_d:.3f} vs RS={rs_d:.3f}")
         out["chebotarev_races"] = races
 
-    # [3] Binary Cyclic Codes & Safe-Prime Crypto Generator Audit
+    # [3] Binary Cyclic Codes & Safe-Prime Generator Statistics (with binomial standard errors)
     cyclic_path = "data_clocks/cyclic_summary.json"
     if os.path.exists(cyclic_path):
         with open(cyclic_path) as f:
             cyc = json.load(f)
         n_p = cyc["odd_primes"]
+        pr_obs = cyc["primroot_primes"] / n_p
+        pr_se = math.sqrt(ARTIN_A * (1.0 - ARTIN_A) / n_p)
         qr_obs = cyc["qr_2factor_codes"] / n_p
         qr_theo = 0.75 * ARTIN_A
+        qr_se = math.sqrt(qr_theo * (1.0 - qr_theo) / n_p)
         safe_frac = cyc["safe_primes_base2_gen"] / cyc["safe_primes"]
+        safe_se = 0.5 / math.sqrt(cyc["safe_primes"])
+        cyc["primroot_density_obs"] = round(pr_obs, 6)
+        cyc["primroot_density_se"] = round(pr_se, 6)
         cyc["qr_density_obs"] = round(qr_obs, 6)
+        cyc["qr_density_se"] = round(qr_se, 6)
         cyc["qr_density_theory_3_4_A"] = round(qr_theo, 6)
         cyc["safe_prime_base2_gen_frac"] = round(safe_frac, 4)
+        cyc["safe_prime_base2_gen_se"] = round(safe_se, 4)
         out["cyclic_and_crypto"] = cyc
 
-        print(f"\n[3] BINARY CYCLIC CODES & SAFE-PRIME CRYPTO AUDIT (all {n_p:,} odd primes < {cyc['limit']:,} in {cyc['wall_sec']:.2f}s):")
-        print(f"  Max-length binary cyclic codes (c(l) = l-1):    {cyc['primroot_primes']:,} ({cyc['primroot_primes']/n_p:.6f} vs A={ARTIN_A:.6f})")
-        print(f"  2-factor binary QR codes (c(l) = (l-1)/2):      {cyc['qr_2factor_codes']:,} ({qr_obs:.6f} vs 3A/4={qr_theo:.6f})")
-        print(f"  Safe primes (l=2q+1) with 2 as full generator:  {cyc['safe_primes_base2_gen']:,} / {cyc['safe_primes']:,} ({safe_frac:.4f} vs 0.5000)")
+        print(f"\n[3] BINARY CYCLIC CODES & SAFE-PRIME STATISTICS ({n_p:,} odd primes < {cyc['limit']:,} in {cyc['wall_sec']:.2f}s):")
+        print(f"  Max-length binary cyclic codes (c(l) = l-1):    {cyc['primroot_primes']:,} ({pr_obs:.5f} +/- {pr_se:.5f} vs A={ARTIN_A:.5f}, {(pr_obs-ARTIN_A)/pr_se:+.2f} SE)")
+        print(f"  2-factor binary QR codes (c(l) = (l-1)/2):      {cyc['qr_2factor_codes']:,} ({qr_obs:.5f} +/- {qr_se:.5f} vs 3A/4={qr_theo:.5f}, {(qr_obs-qr_theo)/qr_se:+.2f} SE)")
+        print(f"  Safe primes (l=2q+1) with 2 as full generator:  {cyc['safe_primes_base2_gen']:,} / {cyc['safe_primes']:,} ({safe_frac:.4f} +/- {safe_se:.4f} vs 0.5000, {(safe_frac-0.5)/safe_se:+.2f} SE)")
         print(f"  Short-order cyclic codes (c(l) <= 32):          {cyc['small_order_le32']} (includes Golay [23,12,7]: l=23, c=11)")
 
     # [4] Wieferich Drop Verification (direct exact arithmetic check for l = 1093, 3511)

@@ -27,22 +27,22 @@
 \newcommand{\Wspec}{\mathcal{W}}
 
 \title{\textbf{Five Spectral Applications of the Clocks of $1/\ell$}\\[4pt]
-\large Joint Faddeeva Settlement of $L_5$ and $L_7$, Hooley Primitive-Root Duality,\\
-Chebotarev Races, Symplectic Pure Cubic Families, and the $L_{11}$ Conductor Wall}
+\large Joint Faddeeva Fits for $L_5$ and $L_7$, Hooley Primitive-Root Duality,\\
+Chebotarev Races, Symplectic Pure Cubic Families, and High-Conductor Spectra}
 \author{Computational Companion to D'Onofrio (2026)\\
-\small Repository: \texttt{nonabelian-grh-frontier}}
-\date{November 29, 2026}
+\small Repository: \texttt{textureai/clocks-of-1-over-ell}}
+\date{November 30, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Building directly on the binary-clock construction $c(\ell)=\ord_\ell(2)$ of D'Onofrio (2026), we scale the exact clock table to $X=10^8$ ($5{,}761{,}454$ odd primes in $1.05\,\mathrm{s}$ in C99; $0$ mismatches in Gauss's $\ell=x^2+27y^2$ criterion across all $2{,}880{,}517$ primes $\ell\equiv 1\pmod{3}$) and execute five high-leverage applications without invoking any external $L$-function package.
-First, introducing a guard-banded \emph{joint multi-zero} Faddeeva/Voigt fitter with variable-projected backgrounds settles the crowded low zeros of $L_5$ ($12$ consecutive zeros in $[1.5,9.0]$, $\max|\hat{\beta}-\frac{1}{2}|=0.0156$) and $L_7$ ($10$ consecutive zeros in $[1.0,5.6]$, $\max|\hat{\beta}-\frac{1}{2}|=0.0328$) using \emph{only} $\sigma\in\{0.5,0.6,0.7\}$ (completely eliminating truncation-sensitive $\sigma<0.5$ slices) while automatically super-resolving the close $L_7$ doublet at $\gamma=5.162, 5.379$ ($-38.6\%$ RMS reduction) and recovering planted off-line zeros inside $L_5$ to within $0.005$.
-Second, we derive and empirically verify the exact Hooley spectral decomposition of Artin's primitive-root error $\frac{\log x}{\sqrt{x}}(N_2(x)-A\Li(x))$: we prove its prime-square Chebyshev bias vanishes identically (explaining the persistent $+A\sqrt{x}/\log x$ excess of $N_2(x)$ over $A\pi(x)$), uncover an equal-and-opposite non-abelian tensor component $L_6^{\mathrm{new}}=L_2\otimes L_3$ with cofactor $-2A/5$, and reconstruct the error curve from clock-extracted zeros alone ($r=+0.695$, $R^2_{\mathrm{osc}}=0.476$).
-Third, we analyze the Chebotarev three-way prime races in $\mathbb{Q}(2^{1/p})$ for $p=3,5,7$, confirming the group-theoretic bias hierarchy $\text{Split}\,(-p)<\text{Inert-1}\,(0)<\text{Non-1}\,(+1/(p-2))$, achieving $r=0.917\text{--}0.954$ against explicit $L_p$ clock-zero sums, matching Rubinstein--Sarnak logarithmic densities ($0.784$ vs.\ $0.769$ at $p=5$; $0.735$ vs.\ $0.708$ at $p=7$), and verifying the exact $p^2$ Wieferich conductor drop at $p=1093, 3511$.
-Fourth, computing base-$b$ cubic clocks across $200$ distinct pure cubic fields $\mathbb{Q}(b^{1/3})$ ($N_b\in[108,1{,}811{,}187]$) and introducing the exact Weil conductor--digamma baseline $\Wspec_U(t)$, we obtain a zero-loss continuous $1$-level density confirming \emph{symplectic} ($USp$) repulsion at $38\sigma$ against $SO(\mathrm{even})$ ($\widehat{W}_{\mathrm{emp}}(0)=0.286\pm 0.040$ vs.\ $1.823$).
-Fifth, we push past the functional-equation conductor wall, isolating composite irreducible Artin components $L_4^{\mathrm{new}}, L_6^{\mathrm{new}}, L_8^{\mathrm{new}}, L_9^{\mathrm{new}}$ via M\"obius inversion and measuring the first direct clock spectrum of degree-$10$ $L_{11}(s)$ ($N_{11}=2^{10}\cdot 11^{11}\approx 2.92\times 10^{14}$), whose Weil integral zero count matches Riemann--von Mangoldt to $0.2\%$ ($21.78$ vs.\ $21.83$ on $[0,6]$) and resolves the isolated first zero $\gamma_1\approx 0.753$.
+Building directly on the binary-clock construction $c(\ell)=\ord_\ell(2)$ of D'Onofrio (2026), we scale the clock table to $X=10^8$ ($5{,}761{,}454$ odd primes in $\sim 1\text{--}2\,\mathrm{s}$ in C99; $0$ mismatches in Gauss's $\ell=x^2+27y^2$ criterion across all $2{,}880{,}517$ primes $\ell\equiv 1\pmod{3}$) and execute five applications without invoking any external $L$-function package.
+First, introducing a guard-banded \emph{joint multi-zero} Faddeeva/Voigt fitter with variable-projected backgrounds and using \emph{only} the truncation-safe vertical lines $\sigma\in\{0.5,0.6,0.7\}$, we validate sensitivity via four off-line controls planted inside the crowded $L_5$ spectrum ($\beta_0\in\{0.45,0.52,0.55,0.60\}$, each recovered to within $0.005$); on the actual prime data, the truncated explicit-formula fits are consistent with $\beta=\frac{1}{2}$ to within $0.016$ across $12$ consecutive low zeros of $L_5$ ($[1.5,9.0]$) and within $0.033$ across $10$ consecutive low zeros of $L_7$ ($[1.0,5.6]$, $0.011$ on the $8$ simple zeros), while resolving the close $L_7$ doublet at $\gamma\approx 5.162, 5.379$ ($-38.6\%$ RMS reduction). These are spectral fits from a finite prime sum, not certified zeros.
+Second, we derive and empirically test the Hooley spectral decomposition of Artin's primitive-root error $\frac{\log x}{\sqrt{x}}(N_2(x)-A\Li(x))$: we prove its prime-square Chebyshev bias vanishes identically (explaining the persistent $+A\sqrt{x}/\log x$ excess of $N_2(x)$ over $A\pi(x)$), identify the opposite-sign non-abelian tensor component $L_6^{\mathrm{new}}=L_2\otimes L_3$ with cofactor $-2A/5$, and reconstruct the error curve from clock-extracted zeros alone ($r=+0.695$, $R^2_{\mathrm{osc}}=0.476$).
+Third, we analyze the Chebotarev three-way prime races in $\mathbb{Q}(2^{1/p})$ for $p=3,5,7$, confirming the group-theoretic bias hierarchy $\text{Split}\,(-p)<\text{Inert-1}\,(0)<\text{Non-1}\,(+1/(p-2))$, achieving $r=0.917\text{--}0.954$ against explicit $L_p$ clock-zero sums, matching Rubinstein--Sarnak logarithmic densities ($0.784$ vs.\ $0.769$ at $p=5$; $0.735$ vs.\ $0.708$ at $p=7$), and checking the $p^2$ Wieferich conductor drop at $p=1093, 3511$.
+Fourth, computing base-$b$ cubic clocks across $200$ distinct pure cubic fields $\mathbb{Q}(b^{1/3})$ ($N_b\in[108,1{,}811{,}187]$, $0.87\,\mathrm{s}$ in C99) and introducing the Weil conductor--digamma baseline $\Wspec_U(t)$, we obtain a continuous $1$-level density without locating individual zeros, confirming \emph{symplectic} ($USp$) repulsion at $38\sigma$ against $SO(\mathrm{even})$ ($\widehat{W}_{\mathrm{emp}}(0)=0.286\pm 0.040$ vs.\ $1.823$).
+Fifth, we isolate composite irreducible Artin components $L_4^{\mathrm{new}}, L_6^{\mathrm{new}}, L_8^{\mathrm{new}}, L_9^{\mathrm{new}}$ via M\"obius inversion and compute a low-resolution prime-side spectrum of degree-$10$ $L_{11}(s)$ ($N_{11}=2^{10}\cdot 11^{11}\approx 2.92\times 10^{14}$), whose Weil integral zero count agrees with Riemann--von Mangoldt to $0.2\%$ ($21.78$ vs.\ $21.83$ on $[0,6]$) and isolates the lowest peak near $\gamma_1\approx 0.753$.
 \end{abstract}
 
 \section{Introduction and High-Speed Binary-Clock Engine}
@@ -86,17 +86,17 @@ where $\psi=\Gamma'/\Gamma$ is the digamma function and the sum runs over all no
 N_{\mathrm{RvM}}(T) &\;=\; \frac{T}{2\pi}\log N + \frac{r_C}{\pi}\!\left(\ImPart\log\Gamma\!\left(\tfrac{1}{2}+iT\right) - T\log(2\pi)\right).\nonumber
 \end{align}
 
-\section{Settling the Crowded Zeros of \texorpdfstring{$L_5$}{L5} and \texorpdfstring{$L_7$}{L7} without \texorpdfstring{$\sigma < 0.5$}{sigma < 0.5}}
+\section{Joint Multi-Zero Faddeeva Fits for \texorpdfstring{$L_5$}{L5} and \texorpdfstring{$L_7$}{L7} without \texorpdfstring{$\sigma < 0.5$}{sigma < 0.5}}
 \label{sec:faddeeva}
 
-In Section~4 of~\cite{donofrio2026}, single-zero Faddeeva fits on isolated peaks of $L_2$ and $L_3$ pinned $\hat{\beta}$ within $0.034$ of $1/2$ across $\sigma\in\{0.3,0.4,0.5,0.6,0.7\}$ and stayed tight even when dropping the truncation-sensitive $\sigma<0.5$ slices. On the higher-degree $L_5$ ($\deg 4$, $N_5=50{,}000$) and $L_7$ ($\deg 6$, $N_7=52{,}706{,}752$), however, single-zero fits drifted downward when $\sigma<0.5$ was removed (mean $\hat{\beta}=0.422$, $\max|\hat{\beta}-\frac{1}{2}|=0.320$ in our $X=2\times 10^7$ replication), leaving those six crowded zeros unsettled without $\sigma<0.5$.
+In Section~4 of~\cite{donofrio2026}, single-zero Faddeeva fits on isolated peaks of $L_2$ and $L_3$ yielded $\hat{\beta}$ within $0.034$ of $1/2$ across $\sigma\in\{0.3,0.4,0.5,0.6,0.7\}$ and remained stable when dropping the truncation-sensitive $\sigma<0.5$ slices. On the higher-degree $L_5$ ($\deg 4$, $N_5=50{,}000$) and $L_7$ ($\deg 6$, $N_7=52{,}706{,}752$), however, single-zero fits drifted downward when $\sigma<0.5$ was removed (mean $\hat{\beta}=0.422$, $\max|\hat{\beta}-\frac{1}{2}|=0.320$ in our $X=2\times 10^7$ replication), leaving those crowded $\hat{\beta}$ estimates unreliable without $\sigma<0.5$.
 
 \paragraph{Diagnosis and guard-banded joint multi-zero fitting.}
-Two mechanisms cause single-zero bias on crowded spectra: (i) the slow $1/(t-\gamma_j)$ Cauchy wing of neighboring Faddeeva profiles at spacing $\Delta\gamma\approx 0.4\text{--}0.7$ mimics a broader ($\beta<0.5$) single peak when fit independently; and (ii) unresolved close doublets distort both their own $\hat{\beta}$ (upward) and adjacent peaks (downward). Our standalone solver (\texttt{faddeeva\_zero\_detector.py}) resolves both by fitting all $M$ zeros $\{\beta_j+i\gamma_j\}_{j=1}^M$ \emph{simultaneously} over a wide band $[t_{\mathrm{lo}},t_{\mathrm{hi}}]$ together with a guard band of upper zeros (fixed at $\beta=0.5$), conjugate tails $\beta_j-i\gamma_j$, and an analytically variable-projected complex quadratic background per $\sigma$-slice, using \emph{only} the truncation-safe set $\sigma\in\{0.5,0.6,0.7\}$ ($U=7.5$ at $X=10^8$, where $e^{-(u_{\max}/U)^2}=2.4\times 10^{-3}$).
+Two mechanisms cause single-zero bias on crowded spectra: (i) the slow $1/(t-\gamma_j)$ Cauchy wing of neighboring Faddeeva profiles at spacing $\Delta\gamma\approx 0.4\text{--}0.7$ mimics a broader ($\beta<0.5$) single peak when fit independently; and (ii) unresolved close doublets distort both their own $\hat{\beta}$ (upward) and adjacent peaks (downward). Our standalone solver (\texttt{tools/faddeeva\_superres.py}) mitigates both by fitting all $M$ zeros $\{\beta_j+i\gamma_j\}_{j=1}^M$ \emph{simultaneously} over a wide band $[t_{\mathrm{lo}},t_{\mathrm{hi}}]$ together with a guard band of upper zeros (fixed at $\beta=0.5$), conjugate tails $\beta_j-i\gamma_j$, and an analytically variable-projected complex quadratic background per $\sigma$-slice, using \emph{only} the truncation-safe set $\sigma\in\{0.5,0.6,0.7\}$ ($U=7.5$ at $X=10^8$, where $e^{-(u_{\max}/U)^2}=2.4\times 10^{-3}$).
 
 \begin{table}[htbp]
 \centering
-\caption{Joint multi-zero Faddeeva settlement of all $12$ consecutive low zeros of $L_5$ ($[1.5,9.0]$) and all $10$ consecutive low zeros of $L_7$ ($[1.0,5.6]$) using \emph{only} $\sigma\in\{0.5,0.6,0.7\}$ ($U=7.5$ at $X=10^8$; $U=6.5$ at $X=2\times 10^7$), contrasted with the single-zero baseline and full $\sigma\in[0.3,0.7]$ joint fits. Bottom: planted off-line acid-test controls injected directly inside the crowded $L_5$ window.}
+\caption{Joint multi-zero Faddeeva real-part fits for $12$ consecutive low zeros of $L_5$ ($[1.5,9.0]$) and $10$ consecutive low zeros of $L_7$ ($[1.0,5.6]$) using \emph{only} $\sigma\in\{0.5,0.6,0.7\}$ ($U=7.5$ at $X=10^8$; $U=6.5$ at $X=2\times 10^7$), contrasted with the single-zero baseline and full $\sigma\in[0.3,0.7]$ joint fits. Bottom: planted off-line validation controls injected directly inside the crowded $L_5$ window.}
 \label{tab:faddeeva}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -115,7 +115,7 @@ $L_7$ joint ($X=2\times 10^7$, doublet split) & 10 & 0.5096 & 0.0344 & 0.0798 & 
 $L_7$ joint ($X=10^8$, first 8 simple) & 8 & 0.5026 & 0.0067 & 0.0107 & 0.0090 & $\{0.5,0.6,0.7\}$ \\
 $L_7$ joint ($X=10^8$, doublet split) & 10 & 0.4985 & 0.0038 & 0.0083 & --- & $\{0.3,\dots,0.7\}$ \\
 \midrule
-\multicolumn{7}{@{}p{0.94\textwidth}@{}}{\emph{Acid-test planted off-line controls inside crowded $L_5$ at $\gamma_0=6.38$ ($X=10^8$, $\sigma\in\{0.5,0.6,0.7\}$ only):}
+\multicolumn{7}{@{}p{0.94\textwidth}@{}}{\emph{Planted off-line validation controls inside crowded $L_5$ at $\gamma_0=6.38$ ($X=10^8$, $\sigma\in\{0.5,0.6,0.7\}$ only):}
 $\beta_0=0.45\to \hat{\beta}=0.4547$, \;
 $\beta_0=0.52\to \hat{\beta}=0.5215$, \;
 $\beta_0=0.55\to \hat{\beta}=0.5506$, \;
@@ -124,13 +124,13 @@ $\beta_0=0.60\to \hat{\beta}=0.5999$.} \\
 \end{tabular}
 \end{table}
 
-\paragraph{Results and super-resolution of the $L_7$ doublet.}
-Table~\ref{tab:faddeeva} and Figure~\ref{fig:fig1} summarize the outcome. On $L_5$, joint fitting cuts the $\sigma\ge 0.5$ maximum deviation by more than $17\times$ even at the original $X=2\times 10^7$ ($\max|\hat{\beta}-\frac{1}{2}|=0.0186$), tightening further to $0.0156$ ($\hat{\beta}=0.4987\pm 0.0087$, normalized RMS $1.48\%$ of a single peak) at $X=10^8$. On $L_7$, the high-resolution peak at $\gamma\approx 5.32$ carries roughly double a single-zero height and initially fits to $\hat{\beta}=0.541$ (RMS $0.01458$); splitting it into two joint Faddeeva lines yields $\gamma_9=5.1615$ and $\gamma_{10}=5.3789$ ($\Delta\gamma=0.217$), slashing the multi-$\sigma$ RMS by $38.6\%$ to $0.00895$ and snapping all $10$ consecutive zeros onto the critical line ($\hat{\beta}=0.4993\pm 0.0125$, with $\max|\hat{\beta}-\frac{1}{2}|=0.0107$ across the $8$ simple zeros). Crucially, the four planted controls inside the crowded $L_5$ window ($\beta_0\in\{0.45,0.52,0.55,0.60\}$) are all recovered to within $0.005$ using only $\sigma\ge 0.5$, proving that joint fitting introduces no artificial pull toward $1/2$. On $L_2$ at $X=10^8$ ($\sigma\ge 0.5$ only), mirror-pair vs.\ single-line discrimination separates planted $0.53/0.47$ pairs from simple zeros by $12\times$ in RMS ($0.0062$ vs.\ $0.0736$), while real zeros at $7.63,12.31,17.02$ favor the single-line model by $55\times\text{--}275\times$ ($0.0010\text{--}0.0050$ vs.\ $0.275\text{--}0.281$).
+\paragraph{Planted controls, $L_5/L_7$ fits, and the $L_7$ doublet.}
+Because these estimates come from a truncated explicit formula rather than a certified argument-principle verification, the strongest test of the fitter is whether it accurately recovers known off-line perturbations in the same crowded environment. Injecting four synthetic off-line controls ($\beta_0\in\{0.45,0.52,0.55,0.60\}$) directly into the crowded $L_5$ spectrum at $\gamma_0=6.38$ ($X=10^8$, $\sigma\in\{0.5,0.6,0.7\}$ only), the joint fitter recovers every control to within $0.005$ ($\hat{\beta}=0.4547, 0.5215, 0.5506, 0.5999$; Table~\ref{tab:faddeeva}), demonstrating no measurable pull toward $\beta=\frac{1}{2}$ at this truncation level. Applied to the unperturbed spectra (Table~\ref{tab:faddeeva} and Figure~\ref{fig:fig1}), joint fitting reduces the $\sigma\ge 0.5$ maximum deviation on $L_5$ by more than $17\times$ even at $X=2\times 10^7$ ($\max|\hat{\beta}-\frac{1}{2}|=0.0186$), and at $X=10^8$ yields estimates consistent with $\beta=\frac{1}{2}$ to within $0.016$ ($\hat{\beta}=0.4987\pm 0.0087$, normalized RMS $1.48\%$ of a single peak). On $L_7$, the peak near $\gamma\approx 5.32$ carries roughly double a single-zero height and fits to $\hat{\beta}=0.541$ (RMS $0.01458$) as a single line; splitting it into two joint Faddeeva components yields $\gamma_9\approx 5.1615$ and $\gamma_{10}\approx 5.3789$ ($\Delta\gamma=0.217$), reducing the multi-$\sigma$ RMS by $38.6\%$ to $0.00895$ and leaving all $10$ fitted real parts consistent with $\beta=\frac{1}{2}$ ($\hat{\beta}=0.4993\pm 0.0125$, with $\max|\hat{\beta}-\frac{1}{2}|=0.0107$ across the $8$ simple zeros). On $L_2$ at $X=10^8$ ($\sigma\ge 0.5$ only), mirror-pair vs.\ single-line discrimination separates planted $0.53/0.47$ pairs from simple zeros by $12\times$ in RMS ($0.0062$ vs.\ $0.0736$), while the measured peaks at $7.63,12.31,17.02$ favor the single-line model by $55\times\text{--}275\times$ ($0.0010\text{--}0.0050$ vs.\ $0.275\text{--}0.281$).
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/apps_fig1_l5_l7_settled.pdf}
-\caption{Joint multi-zero Faddeeva settlement of $L_5$ and $L_7$ without $\sigma<0.5$ ($X=10^8$, $U=7.5$). (a) All $12$ low zeros of $L_5$ and $10$ low zeros of $L_7$ lie tightly on $\beta=1/2$, while four off-line controls planted inside $L_5$ at $\gamma_0=6.38$ are recovered accurately. (b) Multi-$\sigma$ fit to $L_7$ super-resolving the close doublet $\gamma=5.162,5.379$ ($-38.6\%$ RMS vs.\ single-zero model).}
+\includegraphics[width=\textwidth]{figures/apps_fig1_l5_l7_joint_fits.pdf}
+\caption{Joint multi-zero Faddeeva fits for $L_5$ and $L_7$ without $\sigma<0.5$ ($X=10^8$, $U=7.5$). (a) Fitted real parts $\hat{\beta}$ for $12$ low zeros of $L_5$ and $10$ low zeros of $L_7$ (consistent with $\beta=1/2$ to within $0.016$ on $L_5$ and $0.033$ on $L_7$), alongside four off-line controls planted inside $L_5$ at $\gamma_0=6.38$ and recovered to within $0.005$. (b) Multi-$\sigma$ fit to $L_7$ resolving the close doublet $\gamma\approx 5.162,5.379$ ($-38.6\%$ RMS vs.\ single-zero model).}
 \label{fig:fig1}
 \end{figure}
 
@@ -163,8 +163,8 @@ N_2(x) - A\pi(x) \;\sim\; +A\,\frac{\sqrt{x}}{\log x} + \text{oscillations}.
 Multiplying $-\frac{1}{q}a_q(\ell)$ by $\prod_{p\ne q}(1-\frac{1}{p(p-1)})=\frac{A}{1-1/(q(q-1))}$ gives $w_q=-\frac{(q-1)A}{q^2-q-1}$ for odd $q$ and $w_2=-A$. For the cross-term $a_2a_3=a_6^{\mathrm{new}}$, $(-\frac{1}{2}a_2)(-\frac{1}{3}a_3)\cdot\frac{12}{5}A = +\frac{2}{5}A\,a_6^{\mathrm{new}}$. Since $\sum_{\ell\le x}a_L(\ell)\sim -\frac{\sqrt{x}}{\log x}\mathcal{O}_L(\log x)$, every sign flips in~\eqref{eq:hooley_spec}. Finally, for each squarefree $k$, the prime-square bias of $\pi_{K_k}^{\mathrm{split}}(x)-\frac{1}{|G_k|}\Li(x)$ is $-\frac{\#\{g\in G_k:g^2=1\}}{|G_k|}\frac{\sqrt{x}}{\log x}$; by inclusion--exclusion over the direct product $G_k=\prod_{q\mid k}G_q$, the total bias of $N_2(x)-A\Li(x)$ is $-\prod_q\bigl(1-\frac{\#\{g\in G_q:g^2=1\}}{|G_q|}\bigr)\frac{\sqrt{x}}{\log x}=0$, because $G_2=\mathbb{Z}/2\mathbb{Z}$ has $\#\{g^2=1\}=2=|G_2|$ (no prime square can have $(2/\ell^2)=-1$). Subtracting $A(\pi(x)-\Li(x))\sim -A\frac{\sqrt{x}}{\log x}$ gives~\eqref{eq:artin_bias}.
 \end{proof}
 
-\paragraph{Empirical verification up to $X=10^8$.}
-On $u\in[11,\log 10^8]$, we observe mean normalized $(N_2(x)-A\pi(x))$ of $+0.251$ (and $+0.287$ on $u\ge 7$; log-density $P(N_2>A\pi)=0.691$), and at $x=10^8$ the observed excess $N_2(10^8)/\pi_{\mathrm{odd}}(10^8)-A=+3.54\times 10^{-5}$ matches the prediction $+A\sqrt{10^8}/(\pi(10^8)\log 10^8)=+3.52\times 10^{-5}$ to three digits. Table~\ref{tab:hooley} and Figure~\ref{fig:fig2}(a) document the incremental reconstruction of $\widetilde{E}_2(u)$ using zeros extracted solely from our binary-clock FFTs (plus the first $30$ zeros of $\zeta$ and prime-sieved $\chi_{-3},\chi_{-24}$). Strikingly, adding the non-abelian tensor product $L_6^{\mathrm{new}}=L_2\otimes L_3$ (whose lowest zero lies at $\gamma_1=1.141$) with its predicted negative cofactor $-2A/5=-0.1496$ lifts the correlation from $+0.459$ to $+0.602$ ($+15.0\%$ variance explained), and direct component-wise OLS regressions confirm both the signs and magnitudes of all five leading cofactors ($\zeta, L_2, L_3, L_6^{\mathrm{new}}, L_5$), reaching $r=+0.6947$ ($R^2_{\mathrm{osc}}=0.4755$).
+\paragraph{Empirical test up to $X=10^8$.}
+On $u\in[11,\log 10^8]$, we observe mean normalized $(N_2(x)-A\pi(x))$ of $+0.251$ (and $+0.287$ on $u\ge 7$; log-density $P(N_2>A\pi)=0.691$), and at $x=10^8$ the endpoint excess $N_2(10^8)/\pi_{\mathrm{odd}}(10^8)-A=+3.54\times 10^{-5}$ is consistent with the leading prime-square bias $+A\sqrt{10^8}/(\pi(10^8)\log 10^8)=+3.52\times 10^{-5}$ (noting that individual-point oscillations have scale $\sim \mathrm{std}(\widetilde{E}_2)\sqrt{x}/(\pi(x)\log x)\approx 5\times 10^{-5}$). Table~\ref{tab:hooley} and Figure~\ref{fig:fig2}(a) document the incremental reconstruction of $\widetilde{E}_2(u)$ using zeros extracted solely from our binary-clock FFTs (plus the first $30$ zeros of $\zeta$ and prime-sieved $\chi_{-3},\chi_{-24}$). Notably, adding the non-abelian tensor product $L_6^{\mathrm{new}}=L_2\otimes L_3$ (whose lowest zero lies near $\gamma_1\approx 1.141$) with its predicted negative cofactor $-2A/5=-0.1496$ lifts the correlation from $+0.459$ to $+0.602$ ($+15.0\%$ variance explained), and direct component-wise OLS regressions recover both the signs and magnitudes of all five leading cofactors ($\zeta, L_2, L_3, L_6^{\mathrm{new}}, L_5$), reaching $r=+0.6947$ ($R^2_{\mathrm{osc}}=0.4755$).
 
 \begin{table}[htbp]
 \centering
@@ -282,10 +282,10 @@ Table~\ref{tab:ks} and Figure~\ref{fig:fig3} display decisive symplectic repulsi
 \label{fig:fig3}
 \end{figure}
 
-\section{Pushing Beyond the Conductor Wall: \texorpdfstring{$L_7$}{L7}, \texorpdfstring{$L_{11}$}{L11}, and Composite \texorpdfstring{$n$}{n}}
+\section{High-Conductor Prime-Side Spectra: \texorpdfstring{$L_7$}{L7}, \texorpdfstring{$L_{11}$}{L11}, and Composite \texorpdfstring{$n$}{n}}
 \label{sec:wall}
 
-Standard functional-equation zero finders (e.g.\ \texttt{lfunzeros}) require $O(\sqrt{N})$ Dirichlet coefficients and hit a hard computational wall near $N\sim 10^{12}$. By contrast, the binary-clock transform~\eqref{eq:Fsigma} is linear in $X$ and independent of $N$ at fixed prime budget, while the Weil baseline~\eqref{eq:weil_baseline} prevents the $-\frac{1}{2}\log N$ drowning effect.
+Direct approximate-functional-equation (AFE) zero finders (e.g.\ \texttt{lfunzeros}) require $O(\sqrt{N})$ Dirichlet coefficients to certify individual zeros at high precision, which becomes prohibitive once $N\gtrsim 10^{12}$. By contrast, the prime-side transform~\eqref{eq:Fsigma} costs $O(X)$ independent of $N$, while the Weil baseline~\eqref{eq:weil_baseline} removes the $-\frac{1}{2}\log N$ offset. The trade-off is resolution: at fixed prime cutoff $X$, the Gaussian kernel has FWHM $\approx 3.33/U$, so a smoothed prime sum cannot replace AFE for certifying dense individual zeros when the mean spacing $2\pi/\log N$ drops below $\sim 2/U$. It does, however, provide an inexpensive zero-count check, conductor estimate, and lowest-zero probe in conductor regimes where direct AFE evaluation is unavailable.
 
 \paragraph{Composite irreducible Artin components ($n=4,6,8,9$).}
 From the single $X=10^8$ clock table, M\"obius inversion on the subgroup lattice of $\mathbb{Q}(2^{1/n})$ isolates four primitive non-abelian Artin $L$-functions:
@@ -295,12 +295,12 @@ $L_8^{\mathrm{new}}$ ($a_8-a_4$, $\deg 4$, $N=2^{20}=1{,}048{,}576$), and
 $L_9^{\mathrm{new}}$ ($a_9-a_3$, $\deg 6$, $N=2^6\cdot 3^{15}=918{,}330{,}048$).
 Every one of these has purely complex archimedean factors ($r_C=\deg/2$). As shown in Table~\ref{tab:frontier} and Figure~\ref{fig:fig4}(a), all four obey the Weil zero-count conservation law~\eqref{eq:weil_integral} to within $0.2\text{--}1.1\%$, with $X=2\times 10^7$ vs.\ $X=10^8$ spectral reproducibility $r=0.980\text{--}0.9999$.
 
-\paragraph{First binary-clock spectrum of $L_{11}(s)$ ($N_{11}\approx 2.92\times 10^{14}$).}
-For $p=11$, the degree-$10$ Artin $L$-function $L_{11}(s)=\zeta_{\mathbb{Q}(2^{1/11})}(s)/\zeta(s)$ ($r_C=5$) has Artin conductor $N_{11}=2^{10}\cdot 11^{11}=292{,}159{,}150{,}705{,}664\approx 2.92\times 10^{14}$, far past the reach of direct approximate-functional-equation evaluation. At $X=10^8$ ($U=12.5$, single-zero Weil height $\frac{\sqrt{\pi}}{2}U=11.08$), the Weil-baselined binary-clock spectrum $\Wspec_{12.5}(t)$ (Figure~\ref{fig:fig4}(b)) reproduces between $X=2\times 10^7$ and $X=10^8$ at $r=+0.9845$ on $[0.4,6.0]$, satisfies the exact integral zero-count law to $0.2\%$ on $[0,6]$ ($21.78$ vs.\ $N_{\mathrm{RvM}}(6)=21.83$) and $0.5\%$ on $[0,10]$ ($44.26$ vs.\ $44.50$), and cleanly resolves the isolated lowest zero at $\gamma_1\approx 0.753$ (height $10.76 = 0.97\times$ the theoretical single-zero peak) alongside a second isolated simple zero at $\gamma\approx 1.897$ ($0.89\times$) and higher multi-zero clusters ($1.3\text{--}2.15\times$ height, consistent with mean spacing $0.275$ vs.\ FWHM $0.266$).
+\paragraph{Prime-side clock spectrum of $L_{11}(s)$ ($N_{11}\approx 2.92\times 10^{14}$).}
+For $p=11$, the degree-$10$ Artin $L$-function $L_{11}(s)=\zeta_{\mathbb{Q}(2^{1/11})}(s)/\zeta(s)$ ($r_C=5$) has Artin conductor $N_{11}=2^{10}\cdot 11^{11}=292{,}159{,}150{,}705{,}664\approx 2.92\times 10^{14}$. At $X=10^8$ ($U=12.5$, single-zero Weil height $\frac{\sqrt{\pi}}{2}U=11.08$), the Weil-baselined binary-clock spectrum $\Wspec_{12.5}(t)$ (Figure~\ref{fig:fig4}(b)) reproduces between $X=2\times 10^7$ and $X=10^8$ at $r=+0.9845$ on $[0.4,6.0]$, satisfies the integral zero-count law to $0.2\%$ on $[0,6]$ ($21.78$ vs.\ $N_{\mathrm{RvM}}(6)=21.83$) and $0.5\%$ on $[0,10]$ ($44.26$ vs.\ $44.50$), and isolates a lowest peak near $\gamma_1\approx 0.753$ (height $10.76 = 0.97\times$ the theoretical single-zero peak) alongside a second isolated peak near $\gamma\approx 1.897$ ($0.89\times$) and higher multi-zero clusters ($1.3\text{--}2.15\times$ height, consistent with mean spacing $0.275$ vs.\ FWHM $0.266$).
 
 \begin{table}[htbp]
 \centering
-\caption{High-conductor Artin spectra extracted from the single $X=10^8$ binary-clock table ($1.05\,\mathrm{s}$): Weil integral zero-count audit $\frac{1}{\pi}\int_0^T\Wspec_U(t)\,dt$ vs.\ $N_{\mathrm{RvM}}(T)$, reproducibility $r(2\times 10^7,10^8)$, and lowest resolved peaks.}
+\caption{High-conductor Artin spectra extracted from the single $X=10^8$ binary-clock table: Weil integral zero-count audit $\frac{1}{\pi}\int_0^T\Wspec_U(t)\,dt$ vs.\ $N_{\mathrm{RvM}}(T)$, reproducibility $r(2\times 10^7,10^8)$, and lowest resolved peaks.}
 \label{tab:frontier}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -322,22 +322,18 @@ $L_{11}$ (extended) & 10 & $2.92\times 10^{14}$ & $[0,10]$ & 44.26 & 44.50 & ---
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/apps_fig4_conductor_wall.pdf}
-\caption{Pushing beyond the conductor wall with the Weil baseline ($X=10^8$). (a) M\"obius-inverted composite irreducible Artin spectra $L_4^{\mathrm{new}},L_6^{\mathrm{new}},L_8^{\mathrm{new}},L_9^{\mathrm{new}}$, each agreeing with $N_{\mathrm{RvM}}$ to $0.2\text{--}1.1\%$. (b) Direct binary-clock spectrum of degree-$10$ $L_{11}$ ($N_{11}\approx 2.92\times 10^{14}$) at $X=10^8$ vs.\ $X=2\times 10^7$ ($r=0.985$), resolving the isolated first zero $\gamma_1\approx 0.753$ and matching $N_{\mathrm{RvM}}(6)=21.83$ to $0.2\%$.}
+\caption{High-conductor Artin spectra with the Weil baseline ($X=10^8$). (a) M\"obius-inverted composite irreducible Artin spectra $L_4^{\mathrm{new}},L_6^{\mathrm{new}},L_8^{\mathrm{new}},L_9^{\mathrm{new}}$, each agreeing with $N_{\mathrm{RvM}}$ to $0.2\text{--}1.1\%$. (b) Direct prime-side binary-clock spectrum of degree-$10$ $L_{11}$ ($N_{11}\approx 2.92\times 10^{14}$) at $X=10^8$ vs.\ $X=2\times 10^7$ ($r=0.985$), isolating the lowest peak near $\gamma_1\approx 0.753$ and matching $N_{\mathrm{RvM}}(6)=21.83$ to $0.2\%$.}
 \label{fig:fig4}
 \end{figure}
 
 \section{Reproducibility}
 \label{sec:repro}
 
-All numerical results, tables, and vector figures in this companion paper are reproduced from scratch in under $45\,\mathrm{s}$ on a $16$-core workstation with no external $L$-function packages via four scripts in the repository root:
+All numerical tables and tool outputs are reproduced from scratch via the standalone repository \texttt{textureai/clocks-of-1-over-ell} with no external $L$-function packages:
 \begin{verbatim}
-cc -O3 -Wall -Wextra -pthread clocks_engine.c -lm -o clocks_engine
-./clocks_engine base2 100000000 && ./clocks_engine multibase 200
-python3 faddeeva_zero_detector.py
-python3 hooley_and_races_lab.py
-python3 katz_sarnak_and_frontier_lab.py
-python3 generate_applications_figures.py
+make all
 \end{verbatim}
+which compiles \texttt{src/clocks\_engine.c}, runs the \texttt{base2}, \texttt{multibase}, and \texttt{cyclic} modes, executes all five Python tools in \texttt{tools/}, and verifies the quantitative checks in \texttt{tests/test\_suite.py}.
 
 \begin{thebibliography}{9}
 \bibitem{donofrio2026}

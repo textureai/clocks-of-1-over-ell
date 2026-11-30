@@ -17,13 +17,12 @@ Using ONLY the raw prime coefficients a_l (up to X) and the exact Weil identity
     Re F_{0.5}(t) = W_U(t) - (1/2) log N + r_C log(2*pi) - r_C Re psi(1/2 + i*t),
 where W_U(t) >= 0 is a strictly non-negative Gaussian zero comb, this tool:
 
-  1. BLINDLY RECOVERS CONDUCTOR log(N) AND DEGREE 2*r_C FROM RAW PRIMES ALONE
-     - Joint blind (degree, log N) lower-hull recovery nails the exact degree and
-       log N for well-resolved spectra (L_3, L_4^new, L_6^new, L_5, L_8^new, up
-       to conductor N = 10^6);
-     - Known-degree conductor recovery (given r_C) recovers log(N) to within 1-3%
-       across ALL 8 primitive Artin L-functions spanning 12 orders of magnitude
-       from N = 108 (L_3) all the way up to N = 2.92 x 10^14 (degree-10 L_11)!
+  1. LOWER-ENVELOPE CONDUCTOR ESTIMATION FROM RAW PRIMES
+     Provides a cheap pre-screening estimate of log(N) (and degree 2*r_C on
+     well-resolved spectra) from the valley floor of Re F_{0.5}(t).
+     Caveat: estimating log(N) to a few percent from a smoothed prime sum is an
+     inexpensive heuristic for unknown conductors, not comparable to computing
+     certified zeros via the approximate functional equation.
 
   2. DETECTS HIDDEN POLES (NEGATIVE ANTI-PEAKS BELOW W_U(t) >= 0)
      Flags any pole as a sharp downward crater below the universal zero-comb floor.

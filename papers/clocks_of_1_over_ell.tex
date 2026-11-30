@@ -87,7 +87,7 @@ $7$ & Hecke $L(s, \psi_7)$ of $\Q(\zeta_7)$, induced & $6$ & $52{,}706{,}752$ & 
 \label{tab:family}
 \end{table}
 
-The conductors match $2^{n-1} n^n$, and degrees $n - 1$, as computed by PARI/GP. GRH is a theorem only for the $n = 2$ row, by the announced proof~\cite{Alpoge2026}. The $n = 3, 5$, and $7$ rows are non-abelian over $\Q$, but each is induced. For prime $p$, the Galois group of $x^p - 2$ is $C_p \rtimes C_{p-1}$, and its degree-$(p - 1)$ representation is induced from an order-$p$ character of the cyclic subgroup. So $L_p = L(s, \psi_p)$ for a finite-order Hecke character $\psi_p$ of $\Q(\zeta_p)$. Automorphic induction from the cyclic extension $\Q(\zeta_p)/\Q$ (Arthur--Clozel, Henniart) makes $L_5$ and $L_7$ automorphic on $\GL_4$ and $\GL_6$. For $p = 3$ the same induction gives the weight-$1$ form $\eta(6z)\eta(18z)$. GRH for all three is open: the Dirichlet proof does not cover Hecke characters of $\Q(\zeta_p)$.
+The conductors match $2^{n-1} n^n$, and degrees $n - 1$, as computed by PARI/GP. GRH is a theorem only for the $n = 2$ row, by the announced proof~\cite{Alpoge2026}. The $n = 3, 5$, and $7$ rows are non-abelian over $\Q$, but each is induced. For prime $p$, the Galois group of $x^p - 2$ is $C_p \rtimes C_{p-1}$, and its degree-$(p - 1)$ representation is induced from an order-$p$ character of the cyclic subgroup. So $L_p = L(s, \psi_p)$ for a finite-order Hecke character $\psi_p$ of $\Q(\zeta_p)$. Automorphic induction from the cyclic extension $\Q(\zeta_p)/\Q$ (Arthur--Clozel, Henniart) makes $L_5$ and $L_7$ automorphic on $\GL_4$ and $\GL_6$. For $p = 3$ the same induction gives the weight-$1$ form $\eta(6z)\eta(18z)$. GRH for all three remains open: neither the Dirichlet proof~\cite{Alpoge2026} nor the recent conditional Lean~4 formalization of ERH for totally real and CM fields~\cite{AxiomERH2026} reaches $L_p = L(s, \psi_p)$. Specifically, $\psi_p$ lives on the CM field $\Q(\zeta_p)$ rather than a totally real field, is not a norm twist $\chi \circ N_{\Q(\zeta_p)/\Q}$ of a Dirichlet character, and the non-abelian splitting field $\Q(\zeta_p, 2^{1/p})$ does not admit a central complex conjugation.
 
 \paragraph{The clock decides every coefficient.}
 Take $q = \ell^m$ with $\ell \neq n$ odd.
@@ -332,6 +332,9 @@ The PARI Group, \emph{PARI/GP}, $L$-function package (\texttt{lfuncreate}, \text
 
 \bibitem{Alpoge2026}
 L.~Alp\"oge, announced Lean-formalized proof, 20 Nov 2026 (GRH formalization:\\ \href{https://github.com/lsernau/grh-lean}{\texttt{github.com/lsernau/grh-lean}}). Its statement covers $L_2 = L(s, \chi_8)$.
+
+\bibitem{AxiomERH2026}
+Axiom Math, \emph{The extended Riemann hypothesis for Dedekind zeta functions of totally real fields}, Lean~4 formalization conditional on Yuan--Zhang, Dasgupta--Kakde, and Dasgupta--Kakde--Silliman--Wang, 29 Nov 2026 (\href{https://github.com/AxiomMath/erh-totally-real}{\texttt{github.com/AxiomMath/erh-totally-real}}). Covers totally real fields, CM Dedekind zeta functions, norm twists, and fields with central complex conjugation, but does not cover $\psi_p$ on $\Q(\zeta_p)$ or the non-abelian splitting fields $\Q(\zeta_p, 2^{1/p})$.
 
 \end{thebibliography}
 

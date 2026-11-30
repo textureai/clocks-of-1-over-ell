@@ -25,8 +25,9 @@ INDIVIDUAL ZEROS:
 
   2. SYMMETRY-TYPE CLASSIFIER (USp vs SO(even) vs U(N))
      Measures central zero repulsion W_emp(0) directly against Gaussian-smoothed
-     Katz-Sarnak predictions, confirming symplectic USp repulsion and rejecting
-     orthogonal SO(even) attraction at >38 sigma (200 fields) / >100 sigma (1,000 fields)!
+     Katz-Sarnak predictions, confirming symplectic USp repulsion (consistent with
+     Yang and Cho-Kim) and rejecting orthogonal SO(even) attraction at >38 sigma
+     (200 fields) / >70 sigma (1,000 fields).
 
   3. EXTREME-ZERO ANOMALY TRIAGE
      Ranks every field in the family by its unfolded lowest-zero coordinate

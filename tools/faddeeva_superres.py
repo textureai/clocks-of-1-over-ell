@@ -2,35 +2,30 @@
 """
 tools/faddeeva_superres.py
 ==========================
-APPLICATION 1: Multi-sigma Faddeeva/Voigt Super-Resolution Fitter & Mirror-Pair Detector
+APPLICATION 1: Guard-Banded Joint Multi-sigma Faddeeva/Voigt Fitter
 
 WHAT IT DOES
 ------------
-1. ARTIN L-FUNCTION MODE (Zero-location & GRH verification WITHOUT crossing sigma = 1/2):
-   Takes a prime-clock spectrum sampled ONLY on safe vertical lines sigma >= 0.5
-   (specifically sigma in {0.5, 0.6, 0.7} — never touching the unstable sigma < 0.5
-   region) and performs a guard-banded joint multi-zero complex Faddeeva fit:
+1. ARTIN L-FUNCTION MODE (Truncated explicit-formula fits using only sigma >= 0.5):
+   Fits complex clock spectra jointly across truncation-safe vertical lines
+   sigma in {0.5, 0.6, 0.7} with guard-band neighbor zeros and variable-projected
+   complex polynomial backgrounds. Note: these are spectral fits from a finite
+   prime sum, not certified zeros.
 
-       F_sigma(t) = sum_j [ K((beta_j - sigma) + i(gamma_j - t); U)
-                          + K((beta_j - sigma) + i(-gamma_j - t); U) ]
-                    + variable-projected complex polynomial background.
-
-   Because it fits the FULL COMPLEX spectrum (real absorption + imaginary dispersion)
-   across multiple damping rates sigma simultaneously while holding guard-band
-   neighbor zeros included, it:
-     - Settles ALL 12 low zeros of L_5 (mean beta = 0.4987 +/- 0.0087, max|beta-0.5| = 0.0156)
-       and ALL 10 low zeros of L_7 (mean beta = 0.4993 +/- 0.0125) WITHOUT sigma < 0.5;
-     - Super-resolves the close L_7 doublet at gamma = 5.1615, 5.3789 (-38.6% residual RMS);
-     - Accurately recovers planted off-critical-line controls inside crowded L_5
-       (0.45 -> 0.4547, 0.52 -> 0.5215, 0.55 -> 0.5506, 0.60 -> 0.5999).
+   Validation via planted off-line controls inside crowded L_5 (gamma_0 = 6.38):
+     beta_0 in {0.45, 0.50, 0.52, 0.55, 0.60} -> recovered to within 0.005.
+   On the unperturbed X = 10^8 prime spectra:
+     - L_5 (12 consecutive low zeros): consistent with beta = 1/2 to within 0.016
+       (mean 0.4987 +/- 0.0087);
+     - L_7 (10 consecutive low zeros): consistent with beta = 1/2 to within 0.033
+       (0.011 on the 8 simple zeros), resolving the close doublet near 5.162, 5.379
+       (-38.6% RMS reduction).
 
 2. GENERAL SIGNAL-PROCESSING / SPECTROSCOPY MODE (NMR, Optical Voigt, Ring-Down):
-   The exact same Faddeeva kernel K(-(sigma + alpha_j) + i*(omega_j - omega); U) is
-   the exact Gaussian-windowed Fourier-Laplace transform of ANY sum of exponentially
-   damped sinusoids s(u) = sum_j A_j * exp(-alpha_j * u) * exp(i * omega_j * u).
-   The reusable `fit_damped_sinusoids()` API applies multi-damping exponential
-   reweighting to the SAME recorded signal to resolve closely spaced spectral lines
-   below the Rayleigh limit while recovering both frequencies omega_j and decay rates alpha_j.
+   The reusable `fit_damped_sinusoids()` API applies the same multi-damping
+   Faddeeva least-squares model to decaying sinusoids on u >= 0, resolving closely
+   spaced spectral lines below the Gaussian FWHM while recovering both frequencies
+   omega_j and decay rates alpha_j.
 
 HOW TO RUN
 ----------
@@ -401,18 +396,18 @@ def main():
     artin = run_artin_benchmarks("data_clocks")
     if artin:
         L5, L7 = artin["L5"], artin["L7"]
-        print(f"\n[Artin L_5] Settled {L5['n_zeros']} consecutive low zeros using ONLY sigma in {SIG_SAFE}:")
+        print("\n[Planted Off-Line Controls inside crowded L_5 at gamma_0 = 6.38 (sigma >= 0.5 only)]:")
+        for p in artin["planted_controls_L5"]:
+            print(f"  true beta = {p['beta_true']:.2f} -> recovered beta = {p['beta_recovered']:.4f} "
+                  f"(err = {p['err_beta']:+.4f}, gamma = {p['gamma_recovered']:.4f})")
+        print(f"\n[Artin L_5] Truncated explicit-formula fits for {L5['n_zeros']} low zeros (sigma in {SIG_SAFE}):")
         print(f"  mean(beta) = {L5['mean_beta']:.4f} +/- {L5['std_beta']:.4f} | "
               f"max|beta - 0.5| = {L5['max_dev_from_half']:.4f} | RMS = {L5['rms']:.5f}")
-        print(f"\n[Artin L_7] Settled {L7['n_zeros']} consecutive low zeros (super-resolved doublet {L7['doublet_gammas']}):")
+        print(f"\n[Artin L_7] Truncated explicit-formula fits for {L7['n_zeros']} low zeros (doublet {L7['doublet_gammas']}):")
         print(f"  mean(beta) = {L7['mean_beta']:.4f} +/- {L7['std_beta']:.4f} | "
               f"max|beta - 0.5| = {L7['max_dev_from_half']:.4f}")
         print(f"  Doublet RMS reduction: {L7['doublet_single_peak_rms']:.5f} -> {L7['doublet_two_peak_rms']:.5f} "
               f"(-{L7['doublet_rms_reduction_pct']:.1f}%)")
-        print("\n[Planted Off-Line Controls inside crowded L_5 at gamma = 6.38]:")
-        for p in artin["planted_controls_L5"]:
-            print(f"  true beta = {p['beta_true']:.2f} -> recovered beta = {p['beta_recovered']:.4f} "
-                  f"(err = {p['err_beta']:+.4f}, gamma = {p['gamma_recovered']:.4f})")
 
     os.makedirs("results", exist_ok=True)
     with open("results/faddeeva_superres_results.json", "w") as f:
