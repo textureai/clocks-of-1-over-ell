@@ -98,18 +98,18 @@
       "heights_by_U": [
         {
           "U": 4.5,
-          "h_U": -0.1808
+          "h_U": 0.0495
         },
         {
           "U": 6.0,
-          "h_U": -0.056
+          "h_U": 0.0613
         },
         {
           "U": 7.5,
-          "h_U": -0.0021
+          "h_U": 0.0652
         }
       ],
-      "drop_U_lo_to_hi": -0.1787,
+      "drop_U_lo_to_hi": -0.0157,
       "estimated_rank": 0,
       "near_zero_impostor_flag": false
     },
@@ -117,18 +117,18 @@
       "heights_by_U": [
         {
           "U": 4.5,
-          "h_U": 1.8192
+          "h_U": 2.0495
         },
         {
           "U": 6.0,
-          "h_U": 1.944
+          "h_U": 2.0613
         },
         {
           "U": 7.5,
-          "h_U": 1.9979
+          "h_U": 2.0652
         }
       ],
-      "drop_U_lo_to_hi": -0.1787,
+      "drop_U_lo_to_hi": -0.0157,
       "estimated_rank": 2,
       "near_zero_impostor_flag": false
     },
@@ -136,18 +136,18 @@
       "heights_by_U": [
         {
           "U": 4.5,
-          "h_U": 1.3846
+          "h_U": 1.6149
         },
         {
           "U": 6.0,
-          "h_U": 1.2378
+          "h_U": 1.355
         },
         {
           "U": 7.5,
-          "h_U": 1.0105
+          "h_U": 1.0778
         }
       ],
-      "drop_U_lo_to_hi": 0.3741,
+      "drop_U_lo_to_hi": 0.5371,
       "estimated_rank": 0,
       "near_zero_impostor_flag": true
     }

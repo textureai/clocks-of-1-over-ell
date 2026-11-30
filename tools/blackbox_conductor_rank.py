@@ -47,7 +47,7 @@ from scipy.special import digamma
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tools.core_spectra import (
     DU, U_BINS, N_LIST,
-    faddeeva_K, compute_spectrum_fft, weil_baseline,
+    faddeeva_K, compute_spectrum_fft, weil_baseline, weil_baseline_convolved,
 )
 
 
@@ -143,7 +143,7 @@ def estimate_analytic_rank(
     heights = []
     for U in U_list:
         _, F = compute_spectrum_fft(grid_u, U=U, du=du, u_cut=u_cut)
-        W0 = float(F[0].real + weil_baseline(np.array([0.0]), N_cond, r_C)[0])
+        W0 = float(F[0].real + weil_baseline_convolved(np.array([0.0]), N_cond, r_C, U)[0])
         H1 = 0.5 * math.sqrt(math.pi) * U
         if inject_central_zeros > 0:
             W0 += inject_central_zeros * H1

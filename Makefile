@@ -2,7 +2,7 @@ CC = cc
 CFLAGS = -O3 -Wall -Wextra -pthread
 LDFLAGS = -lm
 
-.PHONY: all build data data-200 run-all test clean
+.PHONY: all build data data-200 run-all run-followups test clean
 
 all: build data run-all test
 
@@ -28,6 +28,16 @@ run-all:
 	python3 tools/missed_zero_radar.py
 	python3 tools/family_triage_scanner.py
 	python3 tools/hooley_races_and_crypto.py
+	python3 tools/equal_conductor_pairs.py
+	python3 tools/baseline_and_edge_refinements.py
+	python3 tools/blind_auditor_benchmark.py
+	python3 tools/solver_budget_study.py
+
+run-followups:
+	python3 tools/equal_conductor_pairs.py
+	python3 tools/baseline_and_edge_refinements.py
+	python3 tools/blind_auditor_benchmark.py
+	python3 tools/solver_budget_study.py
 
 test:
 	python3 tests/test_suite.py

@@ -4,34 +4,36 @@
       0.0,
       13.667
     ],
-    "n_candidates_in_band": 9,
-    "n_weil_integral": 9.08,
+    "n_weil_integral": 9.079,
+    "n_model_integral": 9.079,
+    "matched_mass_deficit": 0.0,
     "n_rvm_expected": 9.22,
-    "missing_mass_est": 0.08,
     "missing_flags": [],
     "spurious_flags": [],
+    "displacement_flags": [],
     "clean_audit": true
   },
   "L3_deleted_zero": {
-    "deleted": 8.6462,
+    "deleted": 8.6454,
     "audit": {
       "scan_band": [
         0.0,
         13.667
       ],
-      "n_candidates_in_band": 8,
-      "n_weil_integral": 9.08,
+      "n_weil_integral": 9.079,
+      "n_model_integral": 8.079,
+      "matched_mass_deficit": 1.0,
       "n_rvm_expected": 9.22,
-      "missing_mass_est": 1.08,
       "missing_flags": [
         {
           "t_flagged": 8.6462,
-          "height_zero_units": 1.007,
+          "height_zero_units": 1.006,
           "estimated_missing_count": 1,
           "diagnosis": "MISSED_SIMPLE_ZERO"
         }
       ],
       "spurious_flags": [],
+      "displacement_flags": [],
       "clean_audit": false
     }
   },
@@ -42,16 +44,45 @@
         0.0,
         13.667
       ],
-      "n_candidates_in_band": 10,
-      "n_weil_integral": 9.08,
+      "n_weil_integral": 9.079,
+      "n_model_integral": 10.079,
+      "matched_mass_deficit": -1.0,
       "n_rvm_expected": 9.22,
-      "missing_mass_est": -0.92,
       "missing_flags": [],
       "spurious_flags": [
         {
-          "t_flagged": 6.499,
-          "depth_zero_units": -1.0,
+          "t_flagged": 6.4977,
+          "depth_zero_units": -1.006,
           "diagnosis": "SPURIOUS_OR_DUPLICATE_ZERO"
+        }
+      ],
+      "displacement_flags": [],
+      "clean_audit": false
+    }
+  },
+  "L3_displaced_zero": {
+    "true": 7.2066,
+    "shift": 0.14,
+    "audit": {
+      "scan_band": [
+        0.0,
+        13.667
+      ],
+      "n_weil_integral": 9.079,
+      "n_model_integral": 9.079,
+      "matched_mass_deficit": 0.0,
+      "n_rvm_expected": 9.22,
+      "missing_flags": [],
+      "spurious_flags": [],
+      "displacement_flags": [
+        {
+          "t_midpoint": 7.2738,
+          "t_pos_lobe": 7.0803,
+          "t_neg_lobe": 7.4673,
+          "dipole_amp_zero_units": 0.434,
+          "estimated_shift_mag": 0.1348,
+          "direction_to_true_zero": "SHIFT_DOWN",
+          "diagnosis": "DISPLACED_ZERO_REFINE_ORDINATE"
         }
       ],
       "clean_audit": false
@@ -62,12 +93,13 @@
       0.0,
       6.467
     ],
-    "n_candidates_in_band": 12,
-    "n_weil_integral": 12.25,
+    "n_weil_integral": 12.257,
+    "n_model_integral": 12.27,
+    "matched_mass_deficit": -0.0129,
     "n_rvm_expected": 12.31,
-    "missing_mass_est": 0.25,
     "missing_flags": [],
     "spurious_flags": [],
+    "displacement_flags": [],
     "clean_audit": true
   },
   "L7_missed_doublet": {
@@ -75,10 +107,10 @@
       0.0,
       6.467
     ],
-    "n_candidates_in_band": 10,
-    "n_weil_integral": 12.25,
+    "n_weil_integral": 12.257,
+    "n_model_integral": 10.27,
+    "matched_mass_deficit": 1.9871,
     "n_rvm_expected": 12.31,
-    "missing_mass_est": 2.25,
     "missing_flags": [
       {
         "t_flagged": 5.292,
@@ -88,6 +120,7 @@
       }
     ],
     "spurious_flags": [],
+    "displacement_flags": [],
     "clean_audit": false
   },
   "L7_merged_doublet": {
@@ -95,10 +128,10 @@
       0.0,
       6.467
     ],
-    "n_candidates_in_band": 11,
-    "n_weil_integral": 12.25,
+    "n_weil_integral": 12.257,
+    "n_model_integral": 11.27,
+    "matched_mass_deficit": 0.9871,
     "n_rvm_expected": 12.31,
-    "missing_mass_est": 1.25,
     "missing_flags": [
       {
         "t_flagged": 5.4035,
@@ -108,6 +141,7 @@
       }
     ],
     "spurious_flags": [],
+    "displacement_flags": [],
     "clean_audit": false
   }
 }

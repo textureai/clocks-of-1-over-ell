@@ -1,0 +1,137 @@
+{
+  "gamma_convolution": {
+    "rC1_delta_table": [
+      {
+        "U": 4.5,
+        "H1": 3.988,
+        "delta_B_at_0": 0.45932,
+        "delta_H1_units_by_t": {
+          "0.0": 0.11518,
+          "0.25": 0.05163,
+          "0.5": -0.0145,
+          "1.0": -0.0183,
+          "2.0": -0.0035,
+          "5.0": -0.0005
+        }
+      },
+      {
+        "U": 6.2,
+        "H1": 5.4946,
+        "delta_B_at_0": 0.29744,
+        "delta_H1_units_by_t": {
+          "0.0": 0.05413,
+          "0.25": 0.01975,
+          "0.5": -0.00993,
+          "1.0": -0.00687,
+          "2.0": -0.00131,
+          "5.0": -0.00019
+        }
+      },
+      {
+        "U": 7.5,
+        "H1": 6.6467,
+        "delta_B_at_0": 0.2234,
+        "delta_H1_units_by_t": {
+          "0.0": 0.03361,
+          "0.25": 0.01078,
+          "0.5": -0.00676,
+          "1.0": -0.00381,
+          "2.0": -0.00073,
+          "5.0": -0.00011
+        }
+      },
+      {
+        "U": 8.2,
+        "H1": 7.2671,
+        "delta_B_at_0": 0.19405,
+        "delta_H1_units_by_t": {
+          "0.0": 0.0267,
+          "0.25": 0.00807,
+          "0.5": -0.0055,
+          "1.0": -0.00289,
+          "2.0": -0.00056,
+          "5.0": -8e-05
+        }
+      },
+      {
+        "U": 10.0,
+        "H1": 8.8623,
+        "delta_B_at_0": 0.1399,
+        "delta_H1_units_by_t": {
+          "0.0": 0.01579,
+          "0.25": 0.0042,
+          "0.5": -0.00335,
+          "1.0": -0.00157,
+          "2.0": -0.00031,
+          "5.0": -5e-05
+        }
+      }
+    ],
+    "L5_rank0_central_check": [
+      {
+        "U": 4.5,
+        "h0_pointwise": -0.1808,
+        "h0_convolved": 0.0495
+      },
+      {
+        "U": 6.0,
+        "h0_pointwise": -0.056,
+        "h0_convolved": 0.0613
+      },
+      {
+        "U": 7.5,
+        "h0_pointwise": -0.0021,
+        "h0_convolved": 0.0652
+      }
+    ]
+  },
+  "band_edge_mass": {
+    "L3_edge_zero_t": 8.645382,
+    "n_weil_integral": 4.4946,
+    "old_hard_count_inclusive_bias": -0.5054,
+    "old_hard_count_exclusive_bias": 0.4946,
+    "matched_residual_integral_complete": -0.0017,
+    "matched_residual_integral_1_deleted": 0.9983
+  },
+  "prime_powers_and_p3": {
+    "n_fields": 1000,
+    "U": 8.2,
+    "higher_pm_central_shift_H1_max_abs": 0.03286,
+    "ramified_p3_type1_central_shift_H1": -0.18147,
+    "ramified_p3_type1_count": 232,
+    "config_comparison": {
+      "0_orig_pointwise": {
+        "W_emp_0": 0.4048,
+        "W_se_0": 0.0179,
+        "top20_overlap_with_orig": 20,
+        "top50_overlap_with_orig": 50
+      },
+      "1_convolved_gamma": {
+        "W_emp_0": 0.4384,
+        "W_se_0": 0.017,
+        "top20_overlap_with_orig": 19,
+        "top50_overlap_with_orig": 49
+      },
+      "2_plus_higher_pm": {
+        "W_emp_0": 0.4004,
+        "W_se_0": 0.0171,
+        "top20_overlap_with_orig": 19,
+        "top50_overlap_with_orig": 49
+      },
+      "3_full_plus_ram_p3": {
+        "W_emp_0": 0.2948,
+        "W_se_0": 0.0172,
+        "top20_overlap_with_orig": 19,
+        "top50_overlap_with_orig": 48
+      }
+    },
+    "top50_movers_from_ramified_p3": {
+      "entered": [
+        906
+      ],
+      "exited": [
+        478
+      ]
+    }
+  }
+}

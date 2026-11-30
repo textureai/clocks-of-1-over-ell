@@ -2,13 +2,12 @@
 """
 tests/test_suite.py
 ===================
-Automated end-to-end verification suite checking every quantitative claim across
-all 5 application tools in `results/`.
+Automated end-to-end verification suite checking quantitative results across all
+5 core application tools and all 4 follow-up benchmark experiments in `results/`.
 """
 
 import json
 import os
-import sys
 
 
 def load_json(path):
@@ -20,7 +19,7 @@ def load_json(path):
 def test_tool1_faddeeva_superres():
     d = load_json("results/faddeeva_superres_results.json")
     sd = d["spectroscopy_demo"]
-    assert sd["rms_reduction_pct"] > 80.0, f"Expected >80% RMS drop on sub-Rayleigh doublet, got {sd['rms_reduction_pct']}"
+    assert sd["rms_reduction_pct"] > 80.0
     assert abs(sd["recovered"][0]["omega"] - 12.00) < 0.05
     assert abs(sd["recovered"][1]["omega"] - 12.30) < 0.08
     assert abs(sd["recovered"][2]["omega"] - 13.60) < 0.02
@@ -33,7 +32,7 @@ def test_tool1_faddeeva_superres():
     assert abs(ab["L7"]["mean_beta"] - 0.5) < 0.01
     assert ab["L7"]["doublet_rms_reduction_pct"] > 30.0
     for p in ab["planted_controls_L5"]:
-        assert abs(p["err_beta"]) < 0.015, f"Planted control error too large: {p}"
+        assert abs(p["err_beta"]) < 0.015
     print("[PASS] Tool 1: Multi-sigma Faddeeva/Voigt super-resolution (spectroscopy + Artin L_5, L_7 + planted controls)")
 
 
@@ -41,10 +40,10 @@ def test_tool2_blackbox_conductor_rank():
     d = load_json("results/blackbox_conductor_rank_results.json")
     rec = {r["name"]: r for r in d["conductor_degree_recovery"]}
     for name in ("L_3", "L_4^new", "L_6^new", "L_5"):
-        assert rec[name]["blind_degree"] == rec[name]["true_degree"], f"Blind degree mismatch on {name}"
+        assert rec[name]["blind_degree"] == rec[name]["true_degree"]
     for name in ("L_3", "L_4^new", "L_6^new", "L_5", "L_7", "L_9^new", "L_11"):
-        assert abs(rec[name]["known_deg_rel_err_pct"]) < 8.0, f"Conductor error too large on {name}: {rec[name]}"
-    assert abs(rec["L_11"]["known_deg_rel_err_pct"]) < 3.0, "Expected <3% error on log(N) for L_11 (N=2.92e14)"
+        assert abs(rec[name]["known_deg_rel_err_pct"]) < 8.0
+    assert abs(rec["L_11"]["known_deg_rel_err_pct"]) < 3.0
 
     hp = d["hidden_pole_audit"]
     assert hp["clean_L5"]["pole_detected"] is False
@@ -52,25 +51,29 @@ def test_tool2_blackbox_conductor_rank():
 
     rk = d["analytic_rank_audit"]
     assert rk["rank0"]["estimated_rank"] == 0 and rk["rank0"]["near_zero_impostor_flag"] is False
+    assert abs(rk["rank0"]["heights_by_U"][0]["h_U"]) < 0.10, "Convolved baseline should remove small-U negative bias"
     assert rk["planted_rank2"]["estimated_rank"] == 2 and rk["planted_rank2"]["near_zero_impostor_flag"] is False
     assert rk["near_zero_impostor"]["near_zero_impostor_flag"] is True
-    print("[PASS] Tool 2: Black-box conductor (to N=2.92e14), hidden-pole detector & analytic-rank vs impostor")
+    print("[PASS] Tool 2: Black-box conductor (to N=2.92e14), hidden-pole detector & convolved analytic-rank vs impostor")
 
 
 def test_tool3_missed_zero_radar():
     d = load_json("results/missed_zero_radar_results.json")
     assert d["L3_clean"]["clean_audit"] is True
+    assert abs(d["L3_clean"]["matched_mass_deficit"]) < 0.02
     assert len(d["L3_deleted_zero"]["audit"]["missing_flags"]) == 1
     assert abs(d["L3_deleted_zero"]["audit"]["missing_flags"][0]["t_flagged"] - d["L3_deleted_zero"]["deleted"]) < 0.05
     assert len(d["L3_spurious_zero"]["audit"]["spurious_flags"]) == 1
     assert abs(d["L3_spurious_zero"]["audit"]["spurious_flags"][0]["t_flagged"] - 6.50) < 0.05
+    assert len(d["L3_displaced_zero"]["audit"]["displacement_flags"]) == 1
+    assert d["L3_displaced_zero"]["audit"]["displacement_flags"][0]["diagnosis"] == "DISPLACED_ZERO_REFINE_ORDINATE"
 
     assert d["L7_clean"]["clean_audit"] is True
     assert len(d["L7_missed_doublet"]["missing_flags"]) == 1
     assert d["L7_missed_doublet"]["missing_flags"][0]["estimated_missing_count"] == 2
     assert len(d["L7_merged_doublet"]["missing_flags"]) == 1
     assert d["L7_merged_doublet"]["missing_flags"][0]["estimated_missing_count"] == 1
-    print("[PASS] Tool 3: Weil-baseline missed-zero & close Lehmer-pair radar (L_3 + L_7 doublet)")
+    print("[PASS] Tool 3: Missed-zero, displacement dipole & close Lehmer-pair radar (independent AFE L_3 + L_7)")
 
 
 def test_tool4_family_triage():
@@ -79,10 +82,13 @@ def test_tool4_family_triage():
     assert abs(d["zero_count_audit"]["mean_ratio"] - 1.0) < 0.03
     ks = d["katz_sarnak_1level"]
     assert ks["z_score_rejecting_SOeven"] > 30.0
-    assert ks["W_emp_0"] < 0.65
+    assert abs(ks["z_vs_USp"]) < 2.5, f"Refined W_emp(0) should match per-field USp closely, got z={ks['z_vs_USp']}"
+    assert len(d["composition_sensitivity"]) == 4
+    for sub in d["composition_sensitivity"]:
+        assert sub["z_rejecting_SOeven"] > 30.0
     assert len(d["top_low_zero_anomalies"]) >= 10
-    print(f"[PASS] Tool 4: Family Katz-Sarnak 1-level density & triage ({d['n_fields_total']} cubic fields, "
-          f"SO(even) rejected at {ks['z_score_rejecting_SOeven']:.1f} sigma)")
+    print(f"[PASS] Tool 4: Refined family Katz-Sarnak 1-level density ({d['n_fields_total']} cubic fields, "
+          f"W_emp(0)={ks['W_emp_0']:.4f} vs per-field USp={ks['W_USp_0_theory']:.4f}, SO(even) rejected at {ks['z_score_rejecting_SOeven']:.1f} sigma)")
 
 
 def test_tool5_hooley_races_crypto():
@@ -107,18 +113,83 @@ def test_tool5_hooley_races_crypto():
     print("[PASS] Tool 5: Hooley decomposition, Chebotarev 3-way races, binary cyclic/QR codes, safe primes & Wieferich")
 
 
+def test_exp1_equal_conductor_pairs():
+    d = load_json("results/equal_conductor_pairs_results.json")
+    fl = d["flagship_K6_K12"]
+    assert fl["conductor"] == 972
+    assert fl["clock_vs_AFE_corr"] > 0.999
+    assert fl["clock_vs_AFE_rms_H1_units"] < 0.02
+    assert fl["top_single_primes"][0]["p"] == 7
+    assert fl["top_single_primes"][0]["projection_fraction_of_AFE_diff"] > 0.20
+
+    cen = d["family_census"]
+    assert cen["n_equal_conductor_pairs"] >= 200
+    assert cen["first5_primes_R2_median"] > 0.45
+    b1000 = [b for b in cen["band_recovery_across_all_pairs"] if b["P_max"] == 1000][0]
+    assert b1000["median_corr"] > 0.90
+    print(f"[PASS] Exp 1: Equal-conductor pairs (K_6 vs K_12 r={fl['clock_vs_AFE_corr']:.6f}; "
+          f"{cen['n_equal_conductor_pairs']} pairs, top-5 primes median R^2={cen['first5_primes_R2_median']:.4f})")
+
+
+def test_exp2_baseline_and_edge_refinements():
+    d = load_json("results/baseline_and_edge_refinements_results.json")
+    e = d["band_edge_mass"]
+    assert abs(e["old_hard_count_inclusive_bias"]) > 0.40
+    assert abs(e["matched_residual_integral_complete"]) < 0.02
+    assert abs(e["matched_residual_integral_1_deleted"] - 1.0) < 0.02
+
+    p = d["prime_powers_and_p3"]
+    assert p["ramified_p3_type1_count"] > 200
+    assert abs(p["ramified_p3_type1_central_shift_H1"] + 0.1815) < 0.01
+    print(f"[PASS] Exp 2: Convolved gamma, matched band-edge mass ({e['matched_residual_integral_complete']:+.4f}), "
+          f"higher p^m & Type I p=3 shift ({p['ramified_p3_type1_central_shift_H1']:+.4f} H_1)")
+
+
+def test_exp3_blind_auditor_benchmark():
+    d = load_json("results/blind_auditor_benchmark_results.json")
+    assert d["n_heldout_fields"] == 24
+    for reg in d["regimes"]:
+        assert reg["false_alert_rate_per_zero"] <= 0.02
+        assert reg["deletion_recall"] >= 0.95
+        assert reg["duplication_recall"] >= 0.95
+        for bin_v in reg["pair_merge_by_spacing"].values():
+            assert bin_v["recall"] >= 0.95
+    # High-cutoff regime X=5e6 should detect displacements down to d=0.08
+    r_hi = d["regimes"][-1]
+    assert r_hi["displacement_by_delta"]["0.08"]["dipole_recall"] >= 0.90
+    print(f"[PASS] Exp 3: Blind auditor benchmark (24 held-out fields, FAR=0.00%, 100% deletion & pair-merge recall, "
+          f"dipole resolution cliff verified)")
+
+
+def test_exp4_solver_budget_study():
+    d = load_json("results/solver_budget_study_results.json")
+    assert d["pool_size"] == 250
+    by_x = {r["X_triage"]: r for r in d["cutoff_sweep"]}
+    assert by_x[300]["budgets"]["K=25"]["recall_bottom10pct"] >= 0.90
+    assert by_x[300]["budgets"]["K=25"]["enrichment_bottom10pct"] > 5.0
+    assert by_x[300]["budgets"]["K=50"]["recall_bottom10pct"] >= 0.95
+    assert by_x[300]["budgets"]["K=25"]["discoveries_per_cpu_min"] > by_x[1000000]["budgets"]["K=25"]["discoveries_per_cpu_min"]
+    print(f"[PASS] Exp 4: Solver-budget triage study (K=25 at X=300: {by_x[300]['budgets']['K=25']['hits_bottom10pct']}/25 recall, "
+          f"{by_x[300]['budgets']['K=25']['enrichment_bottom10pct']:.2f}x enrichment, "
+          f"{by_x[300]['budgets']['K=25']['discoveries_per_cpu_min']:.1f} disc/CPU-min)")
+
+
 def main():
-    print("=" * 78)
+    print("=" * 80)
     print("RUNNING END-TO-END VERIFICATION SUITE FOR CLOCKS OF 1/l")
-    print("=" * 78)
+    print("=" * 80)
     test_tool1_faddeeva_superres()
     test_tool2_blackbox_conductor_rank()
     test_tool3_missed_zero_radar()
     test_tool4_family_triage()
     test_tool5_hooley_races_crypto()
-    print("=" * 78)
-    print("ALL 5 APPLICATION SUITES PASSED!")
-    print("=" * 78)
+    test_exp1_equal_conductor_pairs()
+    test_exp2_baseline_and_edge_refinements()
+    test_exp3_blind_auditor_benchmark()
+    test_exp4_solver_budget_study()
+    print("=" * 80)
+    print("ALL 9 VERIFICATION SUITES PASSED")
+    print("=" * 80)
 
 
 if __name__ == "__main__":

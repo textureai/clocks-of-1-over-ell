@@ -48,13 +48,36 @@ def compute_spectrum_fft(grid_u: np.ndarray, U: float, du: float = DU,
 
 def weil_baseline(t: np.ndarray, N_cond: float, r_C: int) -> np.ndarray:
     """
-    Exact Weil conductor-digamma baseline for a degree 2*r_C L-function with
+    Pointwise Weil conductor-digamma baseline for a degree 2*r_C L-function with
     completed Gamma factor Gamma_C(s)^{r_C}:
         B(t) = 0.5*log(N) - r_C*log(2*pi) + r_C*Re(psi(0.5 + i*t)).
-    Adding B(t) to Re F_{0.5}(t) produces the universal positive zero comb
-        W_U(t) = (sqrt(pi)*U/2) * sum_gamma exp(-(t - gamma)^2 * U^2 / 4).
     """
     return 0.5 * math.log(N_cond) - r_C * math.log(2.0 * math.pi) + r_C * digamma(0.5 + 1j * t).real
+
+
+_GH_X, _GH_W = np.polynomial.hermite.hermgauss(32)
+_GH_W_NORM = _GH_W / math.sqrt(math.pi)
+
+
+def weil_baseline_convolved(t: np.ndarray, N_cond: float, r_C: int, U: float) -> np.ndarray:
+    """
+    Exact Gaussian-convolved Weil conductor-digamma baseline matching the
+    Gaussian prime-sum taper exp(-(u/U)^2):
+        B_U(t) = 0.5*log(N) - r_C*log(2*pi)
+                 + r_C * int_{-inf}^{inf} Re(psi(0.5 + i*(t - tau))) * (U / (2*sqrt(pi))) * exp(-tau^2 U^2 / 4) dtau.
+    Evaluated to machine precision via 32-point Gauss-Hermite quadrature.
+    """
+    t_arr = np.asarray(t, dtype=np.float64)
+    # tau_k = 2 * x_k / U -> evaluate Re psi(0.5 + i*(t - tau_k))
+    tau = (2.0 / U) * _GH_X  # (32,)
+    # Chunk if t_arr is large to keep peak memory small
+    psi_avg = np.empty_like(t_arr)
+    chunk = 16384
+    for start in range(0, len(t_arr), chunk):
+        tc = t_arr[start:start + chunk]
+        arg = 0.5 + 1j * (tc[:, None] - tau[None, :])
+        psi_avg[start:start + chunk] = digamma(arg).real @ _GH_W_NORM
+    return 0.5 * math.log(N_cond) - r_C * math.log(2.0 * math.pi) + r_C * psi_avg
 
 
 def weil_baseline_real_dirichlet(t: np.ndarray, N_cond: float, parity: int = 0) -> np.ndarray:
