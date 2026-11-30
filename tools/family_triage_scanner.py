@@ -13,9 +13,9 @@ cubic fields Q(b^{1/3}) — running a full approximate functional equation on ev
 single field is overkill when 99% of the family is statistically typical.
 
 With the binary-clock engine (`clocks_engine multibase`: 200 cubic fields in 0.87s,
-or 1,000 cubic fields in ~8s!) and the exact Weil baseline, you get the exact
-continuous 1-level density across the entire family WITHOUT EVEN HAVING TO LOCATE
-INDIVIDUAL ZEROS:
+or 1,000 cubic fields in ~8s) and the Weil baseline, you get the smoothed
+continuous 1-level density across the entire family without having to locate
+individual zeros:
 
   1. ZERO-LOSS CONTINUOUS 1-LEVEL DENSITY (NO PEAK PICKING)
      Adds the exact Weil conductor-digamma baseline B_b(t) to every field's prime

@@ -11,7 +11,7 @@ Standard $L$-function packages (`lcalc`, PARI/GP, `Arb`) evaluate individual $L$
 The **Clocks of $1/\ell$** toolkit evaluates the prime-side Weil explicit formula directly via a Gaussian-tapered FFT of prime-splitting coefficients. Because it requires only local prime data $a_\ell$ (no functional equation, root number, or root-finding loop), it is complementary to AFE in three specific regimes:
 
 1. **Family-scale continuous 1-level density without individual zero-finding:**
-   The multi-base C99 engine computes prime spectra for **200 pure cubic fields $\mathbb{Q}(b^{1/3})$ in 0.87 seconds** (or 1,000 fields in 8.3 seconds of C and 1.6 seconds of Python). **With the Weil baseline, you get the exact continuous 1-level density across the entire family without even having to locate individual zeros.**
+   The multi-base C99 engine computes prime spectra for **200 pure cubic fields $\mathbb{Q}(b^{1/3})$ in 0.87 seconds** (or 1,000 fields in 8.3 seconds of C and 1.6 seconds of Python). **With the Weil baseline, you get the smoothed continuous 1-level density across the entire family without even having to locate individual zeros.**
 2. **Independent completeness auditing of zero tables (missed-zero and Lehmer-pair radar):**
    Subtracting a candidate zero list (e.g. from LMFDB, `lcalc`, or PARI/GP) from the Weil-baselined comb $\mathcal{W}_U(t)$ leaves a residual normalized in single-zero units, flagging missed simple zeros ($\approx +1\times$), missed close Lehmer pairs ($\approx +2\times$), and spurious entries ($\approx -1\times$) together with their coordinates for local re-verification.
 3. **Low-cost black-box pre-screening from raw prime coefficients:**
