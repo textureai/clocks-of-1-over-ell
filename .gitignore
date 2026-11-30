@@ -1,0 +1,11 @@
+bin/
+data_clocks/
+__pycache__/
+*.pyc
+.DS_Store
+papers/*.aux
+papers/*.log
+papers/*.out
+papers/*.toc
+papers/*.fls
+papers/*.fdb_latexmk

@@ -1,0 +1,204 @@
+{
+  "spectroscopy_demo": {
+    "U": 5.0,
+    "gaussian_fwhm": 0.666,
+    "doublet_spacing": 0.3,
+    "noise_sigma": 0.005,
+    "truth": [
+      {
+        "omega": 12.0,
+        "alpha": 0.08,
+        "amp": 1.0,
+        "phase": 0.3
+      },
+      {
+        "omega": 12.3,
+        "alpha": 0.24,
+        "amp": 0.85,
+        "phase": -0.4
+      },
+      {
+        "omega": 13.6,
+        "alpha": 0.14,
+        "amp": 0.9,
+        "phase": 0.1
+      }
+    ],
+    "fit_2_lines_rms": 0.020358759864751007,
+    "fit_3_lines_rms": 0.0011715939646637123,
+    "rms_reduction_pct": 94.25,
+    "recovered": [
+      {
+        "omega": 11.97309,
+        "alpha": 0.09199,
+        "amplitude": 0.9483,
+        "phase_rad": 0.5621
+      },
+      {
+        "omega": 12.24076,
+        "alpha": 0.27817,
+        "amplitude": 1.1121,
+        "phase_rad": -0.5171
+      },
+      {
+        "omega": 13.59774,
+        "alpha": 0.13655,
+        "amplitude": 0.8913,
+        "phase_rad": 0.1126
+      }
+    ]
+  },
+  "artin_benchmarks": {
+    "U": 7.5,
+    "X": 100000000.0,
+    "sigmas_used": [
+      0.5,
+      0.6,
+      0.7
+    ],
+    "L5": {
+      "n_zeros": 12,
+      "zeros": [
+        {
+          "gamma": 1.7521,
+          "beta": 0.4989
+        },
+        {
+          "gamma": 2.7376,
+          "beta": 0.5064
+        },
+        {
+          "gamma": 3.4214,
+          "beta": 0.4874
+        },
+        {
+          "gamma": 4.2312,
+          "beta": 0.5141
+        },
+        {
+          "gamma": 4.9568,
+          "beta": 0.4967
+        },
+        {
+          "gamma": 5.4475,
+          "beta": 0.5077
+        },
+        {
+          "gamma": 6.0249,
+          "beta": 0.5047
+        },
+        {
+          "gamma": 6.7052,
+          "beta": 0.4964
+        },
+        {
+          "gamma": 7.2796,
+          "beta": 0.505
+        },
+        {
+          "gamma": 7.7437,
+          "beta": 0.4844
+        },
+        {
+          "gamma": 8.2911,
+          "beta": 0.4902
+        },
+        {
+          "gamma": 8.792,
+          "beta": 0.4925
+        }
+      ],
+      "mean_beta": 0.4987,
+      "std_beta": 0.0087,
+      "max_dev_from_half": 0.0156,
+      "rms": 0.0148
+    },
+    "L7": {
+      "n_zeros": 10,
+      "zeros": [
+        {
+          "gamma": 1.3098,
+          "beta": 0.4909
+        },
+        {
+          "gamma": 1.9399,
+          "beta": 0.4997
+        },
+        {
+          "gamma": 2.4694,
+          "beta": 0.499
+        },
+        {
+          "gamma": 3.0626,
+          "beta": 0.5107
+        },
+        {
+          "gamma": 3.4002,
+          "beta": 0.5093
+        },
+        {
+          "gamma": 3.8862,
+          "beta": 0.5105
+        },
+        {
+          "gamma": 4.2735,
+          "beta": 0.5048
+        },
+        {
+          "gamma": 4.6395,
+          "beta": 0.5059
+        },
+        {
+          "gamma": 5.1615,
+          "beta": 0.4672
+        },
+        {
+          "gamma": 5.3789,
+          "beta": 0.4949
+        }
+      ],
+      "mean_beta": 0.4993,
+      "std_beta": 0.0125,
+      "max_dev_from_half": 0.0328,
+      "doublet_gammas": [
+        5.1615,
+        5.3789
+      ],
+      "doublet_single_peak_rms": 0.01458,
+      "doublet_two_peak_rms": 0.00895,
+      "doublet_rms_reduction_pct": 38.62
+    },
+    "planted_controls_L5": [
+      {
+        "beta_true": 0.45,
+        "beta_recovered": 0.4547,
+        "gamma_recovered": 6.3557,
+        "err_beta": 0.0047
+      },
+      {
+        "beta_true": 0.5,
+        "beta_recovered": 0.5022,
+        "gamma_recovered": 6.3633,
+        "err_beta": 0.0022
+      },
+      {
+        "beta_true": 0.52,
+        "beta_recovered": 0.5215,
+        "gamma_recovered": 6.3659,
+        "err_beta": 0.0015
+      },
+      {
+        "beta_true": 0.55,
+        "beta_recovered": 0.5506,
+        "gamma_recovered": 6.3693,
+        "err_beta": 0.0006
+      },
+      {
+        "beta_true": 0.6,
+        "beta_recovered": 0.5999,
+        "gamma_recovered": 6.3736,
+        "err_beta": -0.0001
+      }
+    ]
+  }
+}

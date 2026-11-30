@@ -1,0 +1,113 @@
+{
+  "L3_clean": {
+    "scan_band": [
+      0.0,
+      13.667
+    ],
+    "n_candidates_in_band": 9,
+    "n_weil_integral": 9.08,
+    "n_rvm_expected": 9.22,
+    "missing_mass_est": 0.08,
+    "missing_flags": [],
+    "spurious_flags": [],
+    "clean_audit": true
+  },
+  "L3_deleted_zero": {
+    "deleted": 8.6462,
+    "audit": {
+      "scan_band": [
+        0.0,
+        13.667
+      ],
+      "n_candidates_in_band": 8,
+      "n_weil_integral": 9.08,
+      "n_rvm_expected": 9.22,
+      "missing_mass_est": 1.08,
+      "missing_flags": [
+        {
+          "t_flagged": 8.6462,
+          "height_zero_units": 1.007,
+          "estimated_missing_count": 1,
+          "diagnosis": "MISSED_SIMPLE_ZERO"
+        }
+      ],
+      "spurious_flags": [],
+      "clean_audit": false
+    }
+  },
+  "L3_spurious_zero": {
+    "added": 6.5,
+    "audit": {
+      "scan_band": [
+        0.0,
+        13.667
+      ],
+      "n_candidates_in_band": 10,
+      "n_weil_integral": 9.08,
+      "n_rvm_expected": 9.22,
+      "missing_mass_est": -0.92,
+      "missing_flags": [],
+      "spurious_flags": [
+        {
+          "t_flagged": 6.499,
+          "depth_zero_units": -1.0,
+          "diagnosis": "SPURIOUS_OR_DUPLICATE_ZERO"
+        }
+      ],
+      "clean_audit": false
+    }
+  },
+  "L7_clean": {
+    "scan_band": [
+      0.0,
+      6.467
+    ],
+    "n_candidates_in_band": 12,
+    "n_weil_integral": 12.25,
+    "n_rvm_expected": 12.31,
+    "missing_mass_est": 0.25,
+    "missing_flags": [],
+    "spurious_flags": [],
+    "clean_audit": true
+  },
+  "L7_missed_doublet": {
+    "scan_band": [
+      0.0,
+      6.467
+    ],
+    "n_candidates_in_band": 10,
+    "n_weil_integral": 12.25,
+    "n_rvm_expected": 12.31,
+    "missing_mass_est": 2.25,
+    "missing_flags": [
+      {
+        "t_flagged": 5.292,
+        "height_zero_units": 1.624,
+        "estimated_missing_count": 2,
+        "diagnosis": "MISSED_CLOSE_PAIR_OR_MULT_2"
+      }
+    ],
+    "spurious_flags": [],
+    "clean_audit": false
+  },
+  "L7_merged_doublet": {
+    "scan_band": [
+      0.0,
+      6.467
+    ],
+    "n_candidates_in_band": 11,
+    "n_weil_integral": 12.25,
+    "n_rvm_expected": 12.31,
+    "missing_mass_est": 1.25,
+    "missing_flags": [
+      {
+        "t_flagged": 5.4035,
+        "height_zero_units": 0.677,
+        "estimated_missing_count": 1,
+        "diagnosis": "MISSED_SIMPLE_ZERO"
+      }
+    ],
+    "spurious_flags": [],
+    "clean_audit": false
+  }
+}

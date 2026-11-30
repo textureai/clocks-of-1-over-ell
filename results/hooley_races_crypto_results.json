@@ -1,0 +1,220 @@
+{
+  "hooley": {
+    "mean_E_li_hi": -0.2519,
+    "mean_E_pi_hi": 0.2512,
+    "theory_E_pi_bias": 0.374,
+    "obs_N2_over_pi_minus_A_at_1e8": 3.52e-05,
+    "pred_bias_at_1e8": 3.52e-05,
+    "L6new_theory_weight": -0.1496,
+    "L6new_ols_weight": -0.1171,
+    "L6new_corr": -0.3253,
+    "full_reconstruction_corr": 0.649,
+    "full_reconstruction_R2": 0.421
+  },
+  "chebotarev_races": {
+    "p=3": {
+      "mean_D_split": -5.511,
+      "theory_split": -3.0,
+      "mean_D_inert1": -1.35,
+      "theory_inert1": 0.0,
+      "mean_D_non1": -0.433,
+      "theory_non1": 1.0,
+      "clock_zero_corr": 0.9351,
+      "emp_density": 0.9468,
+      "RS_density": 0.8899
+    },
+    "p=5": {
+      "mean_D_split": -7.687,
+      "theory_split": -5.0,
+      "mean_D_inert1": -1.5,
+      "theory_inert1": 0.0,
+      "mean_D_non1": -1.201,
+      "theory_non1": 0.333,
+      "clock_zero_corr": 0.9421,
+      "emp_density": 0.7838,
+      "RS_density": 0.7701
+    },
+    "p=7": {
+      "mean_D_split": -10.904,
+      "theory_split": -7.0,
+      "mean_D_inert1": -1.715,
+      "theory_inert1": 0.0,
+      "mean_D_non1": -1.297,
+      "theory_non1": 0.2,
+      "clock_zero_corr": 0.8927,
+      "emp_density": 0.7345,
+      "RS_density": 0.7089
+    }
+  },
+  "cyclic_and_crypto": {
+    "limit": 100000000,
+    "wall_sec": 1.543,
+    "odd_primes": 5761454,
+    "primroot_primes": 2154733,
+    "safe_primes": 229568,
+    "safe_primes_base2_gen": 114723,
+    "qr_2factor_codes": 1615897,
+    "small_order_le32": 35,
+    "sample_small_order": [
+      [
+        3,
+        2
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        17,
+        8
+      ],
+      [
+        19,
+        18
+      ],
+      [
+        23,
+        11
+      ],
+      [
+        29,
+        28
+      ],
+      [
+        31,
+        5
+      ],
+      [
+        41,
+        20
+      ],
+      [
+        43,
+        14
+      ],
+      [
+        47,
+        23
+      ],
+      [
+        73,
+        9
+      ],
+      [
+        89,
+        11
+      ],
+      [
+        113,
+        28
+      ],
+      [
+        127,
+        7
+      ],
+      [
+        151,
+        15
+      ],
+      [
+        233,
+        29
+      ],
+      [
+        241,
+        24
+      ],
+      [
+        257,
+        16
+      ],
+      [
+        331,
+        30
+      ],
+      [
+        337,
+        21
+      ],
+      [
+        601,
+        25
+      ],
+      [
+        683,
+        22
+      ],
+      [
+        1103,
+        29
+      ],
+      [
+        1801,
+        25
+      ],
+      [
+        2089,
+        29
+      ],
+      [
+        2731,
+        26
+      ],
+      [
+        8191,
+        13
+      ],
+      [
+        65537,
+        32
+      ],
+      [
+        131071,
+        17
+      ],
+      [
+        178481,
+        23
+      ],
+      [
+        262657,
+        27
+      ],
+      [
+        524287,
+        19
+      ]
+    ],
+    "qr_density_obs": 0.280467,
+    "qr_density_theory_3_4_A": 0.280467,
+    "safe_prime_base2_gen_frac": 0.4997
+  },
+  "wieferich_verification": [
+    {
+      "p": 1093,
+      "ord_p": 364,
+      "ord_p2": 364,
+      "clock_drop_factor": 1.0,
+      "wieferich": true
+    },
+    {
+      "p": 3511,
+      "ord_p": 1755,
+      "ord_p2": 1755,
+      "clock_drop_factor": 1.0,
+      "wieferich": true
+    }
+  ]
+}
