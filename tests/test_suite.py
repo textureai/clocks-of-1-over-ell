@@ -332,6 +332,78 @@ def test_exp15_two_fault_auditor():
           f"36/36 PRIME_AP+DISPLACED_ZERO both repaired, 0 phantom alarms, refined |delta_err|={s3['mean_delta_err_refined']:.4f})")
 
 
+def test_exp16_12_for_12_trade_diagnosis():
+    d = load_json("results/diagnose_12_for_12_trade.json")
+    tr = d["trade_12_for_12_T25"]
+    assert tr["baseline_no_oracle"]["model_misspec_curves"] == 20
+    assert tr["baseline_no_oracle"]["search_trap_curves"] == 0
+    assert tr["A_reveal_only_a37"]["model_misspec_curves"] == 15
+    assert tr["A_reveal_only_a37"]["search_trap_curves"] == 0
+    assert tr["B_reveal_a31_and_a37"]["model_misspec_curves"] == 0
+    assert tr["B_reveal_a31_and_a37"]["search_trap_curves"] == 3
+    assert d["right_edge_leakage_T25"]["median_right_edge_energy_frac"] > 0.99
+    ab = d["ablation_matrix_T25"]
+    assert ab["orig_model_harm_search"]["B(31+37)"]["exact"] == 200
+    assert ab["fixed_model_orig_search"]["BLIND"]["exact"] == 195
+    assert ab["fixed_model_full_search"]["BLIND"]["exact"] == 200
+    assert ab["fixed_model_full_search"]["BLIND"]["exact_curves"] == 20
+    assert d["higher_primes_T25_blind"]["p_le_31_Pfit_41"]["exact"] >= 205
+    print(f"[PASS] Exp 16 (12-for-12 Trade Diagnosis): Model-vs-Search cleanly separated "
+          f"(orig blind MM=20/20 -> 0/20 via Hann null u_max; B's 3 ST curves fixed by harmonic pairs; "
+          f"blind T=25 jumps 166/200 -> 200/200 [20/20 curves], p<=31 reaches 210/220 blind)")
+
+
+def test_exp17_exact_sphere_audit_and_unseen():
+    d = load_json("results/exact_sphere_audit_and_unseen.json")
+    p1 = d["part1_dev20_exact_audit"]
+    # Dev-20 T=25 p<=31: all 20 (incl. all 5 heuristic-unresolved) uniquely globally exact!
+    d31 = p1["T25_p31_Pfit41"]
+    assert d31["blind_exact_sphere"]["exact"] == 220 and d31["blind_exact_sphere"]["exact_curves"] == 20
+    assert d31["global_outcomes"] == {"UNIQUE_TRUE": 20, "TIE_OR_NEAR_TIE": 0, "WRONG_BEATS_TRUE": 0}
+    assert d31["min_unique_ratio_W_over_T"] > 5.0
+    # Dev-20 T=20 p<=29: exact audit distinguishes 17 UNIQUE_TRUE vs 3 WRONG_BEATS_TRUE (0 ties)
+    d20 = p1["T20_p29_Pfit37"]
+    assert d20["blind_exact_sphere"]["exact"] == 197 and d20["blind_exact_sphere"]["exact_curves"] == 17
+    assert d20["global_outcomes"] == {"UNIQUE_TRUE": 17, "TIE_OR_NEAR_TIE": 0, "WRONG_BEATS_TRUE": 3}
+    # Dev-20 T=25 p<=37 (exact prime-power null q_next=49=7^2): 240/240 exact!
+    d37 = p1["T25_p37_Pfit47"]
+    assert d37["q_next_prime_power"] == 49
+    assert d37["blind_exact_sphere"]["exact"] == 240 and d37["global_outcomes"]["UNIQUE_TRUE"] == 20
+    # Unseen-20 frozen out-of-sample (ranks 0,1,2,3 incl. additive reduction & 5077a1): 100% exact!
+    p2 = d["part2_unseen20_frozen"]
+    assert p2["T25_p29_Pfit37"]["heuristic"]["exact"] == 200
+    assert p2["T25_p29_Pfit37"]["blind_exact_sphere"]["exact"] == 200
+    assert p2["T25_p31_Pfit41"]["blind_exact_sphere"]["exact"] == 220
+    assert p2["T25_p31_Pfit41"]["global_outcomes"]["UNIQUE_TRUE"] == 20
+    assert p2["T25_p37_Pfit47"]["blind_exact_sphere"]["exact"] == 240
+    assert p2["T25_p37_Pfit47"]["global_outcomes"]["UNIQUE_TRUE"] == 20
+    print(f"[PASS] Exp 17 (Exact Sphere Audit + Frozen Unseen-20): Dev-20 T=25 p<=31 20/20 UNIQUE_TRUE "
+          f"(min W/T={d31['min_unique_ratio_W_over_T']:.2f}x), T=20 p<=29 17 UNIQUE_TRUE / 3 WRONG_BEATS_TRUE; "
+          f"Frozen Unseen-20 (r=0..3): 200/200 (p<=29), 220/220 (p<=31), 240/240 (p<=37) blind!")
+
+
+def test_exp18_zero_precision_stress():
+    d = load_json("results/zero_precision_stress_test.json")
+    assert d["n_curves"] == 40
+    det = d["deterministic_rounding"]
+    mc = d["monte_carlo_uniform_jitter"]
+    # p<=29 and p<=31: 100% deterministic down to 2dp, 800/800 Monte Carlo down to 3dp
+    for rname in ("p_le_29", "p_le_31"):
+        for dk in ("full(~11)", "6dp", "5dp", "4dp", "3dp", "2dp"):
+            assert det[rname][dk]["exact_curves"] == 40
+        for dk in ("5dp", "4dp", "3dp"):
+            assert mc[rname][dk]["exact_curves"] == 800
+    # p<=37: 800/800 Monte Carlo at 5dp & 4dp; 64a1 begins flipping under 3dp jitter (all caught by gap<0.02); degrades at 2dp
+    for dk in ("5dp", "4dp"):
+        assert mc["p_le_37"][dk]["exact_curves"] == 800
+    assert mc["p_le_37"]["3dp"]["c64a1_exact"] < 20
+    assert mc["p_le_37"]["3dp"]["err_caught_gap_lt_0p02"] == mc["p_le_37"]["3dp"]["err_total"]
+    assert det["p_le_37"]["2dp"]["exact_curves"] < 40
+    print(f"[PASS] Exp 18 (Zero-Precision Stress Test, 40 curves): p<=29 & p<=31 800/800 MC exact at >=3dp; "
+          f"p<=37 800/800 MC exact at >=4dp (at 3dp 64a1 flips {20 - mc['p_le_37']['3dp']['c64a1_exact']}/20, "
+          f"all {mc['p_le_37']['3dp']['err_caught_gap_lt_0p02']}/{mc['p_le_37']['3dp']['err_total']} flagged by blind gap<0.02)")
+
+
 def main():
     print("=" * 84)
     print("RUNNING END-TO-END VERIFICATION SUITE FOR CLOCKS OF 1/l")
@@ -356,8 +428,11 @@ def main():
     test_exp13_single_record_auditor()
     test_exp14_elliptic_lattice_inversion()
     test_exp15_two_fault_auditor()
+    test_exp16_12_for_12_trade_diagnosis()
+    test_exp17_exact_sphere_audit_and_unseen()
+    test_exp18_zero_precision_stress()
     print("=" * 84)
-    print("ALL 20 VERIFICATION SUITES PASSED")
+    print("ALL 23 VERIFICATION SUITES PASSED")
     print("=" * 84)
 
 
