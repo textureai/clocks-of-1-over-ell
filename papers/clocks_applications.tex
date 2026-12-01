@@ -26,9 +26,9 @@
 \newcommand{\ImPart}{\operatorname{Im}}
 \newcommand{\Wspec}{\mathcal{W}}
 
-\title{\textbf{Five Spectral Applications of the Clocks of $1/\ell$}\\[4pt]
-\large Joint Faddeeva Fits for $L_5$ and $L_7$, Hooley Primitive-Root Duality,\\
-Chebotarev Races, Symplectic Pure Cubic Families, and High-Conductor Spectra}
+\title{\textbf{Spectral Applications of the Clocks of $1/\ell$}\\[4pt]
+\large Joint Faddeeva Fits, Hooley Duality, Chebotarev Races, Ramified $p=3$ Positivity Bands,\\
+Inverse Multiplet Decoding, Blind Zero-Table Auditing, and Two-Pass Low-Zero Triage}
 \author{Computational Companion to D'Onofrio (2026)\\
 \small Repository: \texttt{textureai/clocks-of-1-over-ell}}
 \date{November 30, 2026}
@@ -37,12 +37,12 @@ Chebotarev Races, Symplectic Pure Cubic Families, and High-Conductor Spectra}
 \maketitle
 
 \begin{abstract}
-Building directly on the binary-clock construction $c(\ell)=\ord_\ell(2)$ of D'Onofrio (2026), we scale the clock table to $X=10^8$ ($5{,}761{,}454$ odd primes in $\sim 1\text{--}2\,\mathrm{s}$ in C99; $0$ mismatches in Gauss's $\ell=x^2+27y^2$ criterion across all $2{,}880{,}517$ primes $\ell\equiv 1\pmod{3}$) and execute five applications without invoking any external $L$-function package.
-First, introducing a guard-banded \emph{joint multi-zero} Faddeeva/Voigt fitter with variable-projected backgrounds and using \emph{only} the truncation-safe vertical lines $\sigma\in\{0.5,0.6,0.7\}$, we validate sensitivity via four off-line controls planted inside the crowded $L_5$ spectrum ($\beta_0\in\{0.45,0.52,0.55,0.60\}$, each recovered to within $0.005$); on the actual prime data, the truncated explicit-formula fits are consistent with $\beta=\frac{1}{2}$ to within $0.016$ across $12$ consecutive low zeros of $L_5$ ($[1.5,9.0]$) and within $0.033$ across $10$ consecutive low zeros of $L_7$ ($[1.0,5.6]$, $0.011$ on the $8$ simple zeros), while resolving the close $L_7$ doublet at $\gamma\approx 5.162, 5.379$ ($-38.6\%$ RMS reduction). These are spectral fits from a finite prime sum, not certified zeros.
-Second, we derive and empirically test the Hooley spectral decomposition of Artin's primitive-root error $\frac{\log x}{\sqrt{x}}(N_2(x)-A\Li(x))$: we prove its prime-square Chebyshev bias vanishes identically (explaining the persistent $+A\sqrt{x}/\log x$ excess of $N_2(x)$ over $A\pi(x)$), identify the opposite-sign non-abelian tensor component $L_6^{\mathrm{new}}=L_2\otimes L_3$ with cofactor $-2A/5$, and reconstruct the error curve from clock-extracted zeros alone ($r=+0.695$, $R^2_{\mathrm{osc}}=0.476$).
-Third, we analyze the Chebotarev three-way prime races in $\mathbb{Q}(2^{1/p})$ for $p=3,5,7$, confirming the group-theoretic bias hierarchy $\text{Split}\,(-p)<\text{Inert-1}\,(0)<\text{Non-1}\,(+1/(p-2))$, achieving $r=0.917\text{--}0.954$ against explicit $L_p$ clock-zero sums, matching Rubinstein--Sarnak logarithmic densities ($0.784$ vs.\ $0.769$ at $p=5$; $0.735$ vs.\ $0.708$ at $p=7$), and checking the $p^2$ Wieferich conductor drop at $p=1093, 3511$.
-Fourth, computing base-$b$ cubic clocks across $200$ distinct pure cubic fields $\mathbb{Q}(b^{1/3})$ ($N_b\in[108,1{,}811{,}187]$, $0.87\,\mathrm{s}$ in C99) and introducing the Weil conductor--digamma baseline $\Wspec_U(t)$, we obtain a continuous $1$-level density without locating individual zeros, confirming \emph{symplectic} ($USp$) repulsion at $38\sigma$ against $SO(\mathrm{even})$ ($\widehat{W}_{\mathrm{emp}}(0)=0.286\pm 0.040$ vs.\ $1.823$).
-Fifth, we isolate composite irreducible Artin components $L_4^{\mathrm{new}}, L_6^{\mathrm{new}}, L_8^{\mathrm{new}}, L_9^{\mathrm{new}}$ via M\"obius inversion and compute a low-resolution prime-side spectrum of degree-$10$ $L_{11}(s)$ ($N_{11}=2^{10}\cdot 11^{11}\approx 2.92\times 10^{14}$), whose Weil integral zero count agrees with Riemann--von Mangoldt to $0.2\%$ ($21.78$ vs.\ $21.83$ on $[0,6]$) and isolates the lowest peak near $\gamma_1\approx 0.753$.
+Building directly on the binary-clock construction $c(\ell)=\ord_\ell(2)$ of D'Onofrio (2026), we scale the clock table to $X=10^8$ ($5{,}761{,}454$ odd primes in $\sim 1\text{--}2\,\mathrm{s}$ in C99; $0$ mismatches in Gauss's $\ell=x^2+27y^2$ criterion across all $2{,}880{,}517$ primes $\ell\equiv 1\pmod{3}$) and develop prime-side spectral applications benchmarked against an independent vectorized Lavrik approximate functional equation (AFE) solver with argument-principle contour zero-count verification ($452/452$ benchmark field intervals exact).
+First, a guard-banded \emph{joint multi-zero} Faddeeva/Voigt fitter using \emph{only} $\sigma\in\{0.5,0.6,0.7\}$ recovers four off-line controls planted inside crowded $L_5$ ($\beta_0\in\{0.45,0.52,0.55,0.60\}$) to within $0.005$, yields truncated explicit-formula fits consistent with $\beta=\frac{1}{2}$ to within $0.016$ on $L_5$ ($12$ zeros) and $0.033$ on $L_7$ ($10$ zeros, $0.011$ on the $8$ simple zeros), and resolves the close $L_7$ doublet at $\gamma\approx 5.162, 5.379$ ($-38.6\%$ RMS).
+Second, we derive and test the Hooley spectral decomposition of Artin's primitive-root error ($r=+0.695$, $R^2_{\mathrm{osc}}=0.476$), prove its prime-square bias vanishes identically, and confirm the Chebotarev three-way race hierarchy in $\mathbb{Q}(2^{1/p})$ ($r=0.917\text{--}0.954$) and Wieferich conductor drops at $p=1093, 3511$.
+Third, refining the $1{,}000$-field pure cubic family $\mathbb{Q}(b^{1/3})$ with a Gaussian-convolved digamma baseline, higher prime powers $p^m\le X$, exact Type~I ramified $p=3$ Euler factors, and per-field averaged Katz--Sarnak theory brings $\widehat{W}_{\mathrm{emp}}(0)$ to $0.2948\pm 0.0172$ (within $0.95\sigma$ of $USp=0.2785$; $SO(\mathrm{even})$ rejected at $83.1\sigma$). Comparing $75$ conductor-matched Type~I/II pairs reconstructed from independent AFE zeros shows that the zero-free-parameter $p=3$ waveform $C_3(t)$ predicts the off-center rebound peak ($+0.32\sigma$) and second trough ($-0.20\sigma$), while at $t=0$ Weil positivity ($\widehat{W}_{\mathrm{I}}(0)\ge 0$) forces $82.8\%$ of the observed compensating weight ($0.3367$ of $0.4067$), which concentrates empirically in a conductor-relative band around the square-root scale ($N^{0.35}$ to $N^{0.65}$, peaking near $N^{0.60}$ in low-$N$ fields).
+Fourth, inverting equal-conductor AFE zero differences across $70$ pairs recovers the first distinguishing prime and trace sign in $56/70$ cases at $T=10$, $66/70$ at $T=14$, and $70/70$ at $T=22$ ($p\le 43$ precision $91.8\%$, recall $91.4\%$); decoding whole size-$\ge 3$ multiplets jointly ($15$ multiplets, $57$ fields) enforces exact $2$-partition structure, lifting exact partition recovery from $42.0\%$ to $75.4\%$ at $T=14$ and pinpointing a single mislabeled Euler factor at $p\in\{7,13,19\}$ in $144/144$ trials with $0/38$ clean false alarms.
+Fifth, we benchmark a blind zero-table auditor with matched band-edge mass integration and dipole displacement diagnosis ($0.00\%$ FAR across $24$ held-out fields; $100\%$ deletion and close-pair merge recall), separate prime-cutoff from smoothing-width losses on a fresh $200$-field pool, and validate a frozen two-pass low-zero cascade on $200$ unseen fields ($N\in[2.94\times 10^6, 8.56\times 10^6]$), recovering $18/20$ bottom-$10\%$ outliers using $20/200$ full AFE solves ($5.13\,\mathrm{s}$ vs.\ $51.29\,\mathrm{s}$).
 \end{abstract}
 
 \section{Introduction and High-Speed Binary-Clock Engine}
@@ -70,21 +70,31 @@ K(z; U) \;=\; \int_0^\infty e^{zu}\,e^{-(u/U)^2}\,du \;=\; \frac{\sqrt{\pi}\,U}{
 where $w(z)=e^{-z^2}\operatorname{erfc}(-iz)$, with $F_\sigma(t)\approx \sum_\rho K(\rho-\sigma-it; U)$ up to smooth archimedean and conductor terms.
 
 \paragraph{Computational engine and exact benchmarks.}
-To execute all five applications at high resolution, we implemented a $16$-thread C99 engine (\texttt{clocks\_engine.c}) using a smallest-prime-factor table on odd integers up to $X=10^8$. In \texttt{base2} mode ($1.05\,\mathrm{s}$ wall time on $16$ cores), the engine computes $c(\ell)$ for all $5{,}761{,}454$ odd primes $\ell<10^8$, simultaneously accumulating $u$-binned weighted densities ($\Delta u = 2\times 10^{-4}$, $m\in\{1,2,3\}$) for $n\in\{2,3,4,5,6,7,8,9,11\}$ at $\sigma=0.5$ and for $n\in\{2,3,5,7\}$ across $\sigma\in\{0.3,0.4,0.5,0.6,0.7\}$ at both $X=2\times 10^7$ and $X=10^8$, together with dense $4000$-bin $\log x$ cumulative profiles for Artin's primitive-root count $N_2(x)$ and the Chebotarev splitting classes of $\mathbb{Q}(2^{1/p})$ ($p=3,5,7$). At the $X=2\times 10^7$ snapshot we reproduce the exact counts of~\cite{donofrio2026}: $1{,}270{,}606$ odd primes, $635{,}126$ primes $\ell\equiv 1\pmod 3$, and $0$ mismatches in Gauss's $x^2+27y^2$ criterion. At $X=10^8$ we verify $0$ Gauss mismatches across all $2{,}880{,}517$ primes $\ell\equiv 1\pmod 3$, count $2{,}154{,}733$ primitive-root primes ($N_2(10^8)/\pi_{\mathrm{odd}}(10^8)=0.3739912$ vs.\ Artin's constant $A=0.3739558\dots$), and confirm that $1093$ and $3511$ are the sole Wieferich primes below $10^8$. In \texttt{multibase} mode ($0.87\,\mathrm{s}$), the engine computes $a_{3,b}(\ell^m)$ ($m\le 4$, $X=5\times 10^6$) across $200$ canonical cube-free pure cubic fields $\mathbb{Q}(b^{1/3})$.
+To execute these applications at high resolution, we implemented a $16$-thread C99 engine (\texttt{clocks\_engine.c}) using a smallest-prime-factor table on odd integers up to $X=10^8$. In \texttt{base2} mode ($1.05\text{--}2.4\,\mathrm{s}$ wall time on $16$ cores), the engine computes $c(\ell)$ for all $5{,}761{,}454$ odd primes $\ell<10^8$, simultaneously accumulating $u$-binned weighted densities ($\Delta u = 2\times 10^{-4}$, $m\in\{1,2,3\}$) for $n\in\{2,3,4,5,6,7,8,9,11\}$ at $\sigma=0.5$ and for $n\in\{2,3,5,7\}$ across $\sigma\in\{0.3,0.4,0.5,0.6,0.7\}$ at both $X=2\times 10^7$ and $X=10^8$, together with dense $4000$-bin $\log x$ cumulative profiles for Artin's primitive-root count $N_2(x)$ and the Chebotarev splitting classes of $\mathbb{Q}(2^{1/p})$ ($p=3,5,7$). At $X=2\times 10^7$ we reproduce the exact counts of~\cite{donofrio2026}: $1{,}270{,}606$ odd primes, $635{,}126$ primes $\ell\equiv 1\pmod 3$, and $0$ mismatches in Gauss's $x^2+27y^2$ criterion. At $X=10^8$ we verify $0$ Gauss mismatches across all $2{,}880{,}517$ primes $\ell\equiv 1\pmod 3$, count $2{,}154{,}733$ primitive-root primes ($N_2(10^8)/\pi_{\mathrm{odd}}(10^8)=0.3739912$ vs.\ Artin's constant $A=0.3739558\dots$), and confirm that $1093$ and $3511$ are the sole Wieferich primes below $10^8$. In \texttt{multibase} mode, the engine computes $a_{3,b}(\ell^m)$ ($m\le 4$, $X=5\times 10^6$) across $200$ canonical cube-free pure cubic fields $\mathbb{Q}(b^{1/3})$ in $0.87\,\mathrm{s}$, or $1{,}000$ fields in $8.3\,\mathrm{s}$.
 
-\paragraph{The Weil conductor--digamma baseline.}
-A central analytical observation emerges when pushing~\eqref{eq:Fsigma} to high conductors $N$ (Sections~\ref{sec:ks} and~\ref{sec:wall}). For a degree-$d$ Artin $L$-function whose completed function $\Lambda(s)=N^{s/2}\Gamma_{\mathbb{C}}(s)^{r_C}L(s)$ has $r_C=d/2$ complex factors $\Gamma_{\mathbb{C}}(s)=2(2\pi)^{-s}\Gamma(s)$, Weil's explicit formula with test function $g(u)=e^{-(u/U)^2}$ yields
+\paragraph{The Gaussian-convolved Weil conductor--digamma baseline.}
+For a degree-$d$ Artin $L$-function whose completed function $\Lambda(s)=N^{s/2}\Gamma_{\mathbb{C}}(s)^{r_C}L(s)$ has $r_C=d/2$ complex factors $\Gamma_{\mathbb{C}}(s)=2(2\pi)^{-s}\Gamma(s)$, Weil's explicit formula with test function $g(u)=e^{-(u/U)^2}$ yields
 \begin{equation}
 \label{eq:weil_baseline}
-\Wspec_U(t) \;:=\; \RePart F_{0.5}(t) + \frac{1}{2}\log N - r_C\log(2\pi) + r_C\,\RePart\psi\!\left(\tfrac{1}{2}+it\right)
-\;=\; \frac{\sqrt{\pi}\,U}{2}\sum_{\gamma} e^{-(t-\gamma)^2 U^2 / 4},
+\Wspec_U(t) \;:=\; \RePart F_{0.5}(t) + B_U(t)
+\;=\; H_1\sum_{\gamma} e^{-(t-\gamma)^2 U^2 / 4},
+\qquad H_1 := \frac{\sqrt{\pi}\,U}{2},
 \end{equation}
-where $\psi=\Gamma'/\Gamma$ is the digamma function and the sum runs over all nontrivial zeros $\frac{1}{2}+i\gamma$ (assuming GRH). Without the closed-form baseline $\frac{1}{2}\log N - r_C\log(2\pi) + r_C\RePart\psi(\frac{1}{2}+it)$, raw $\RePart F_{0.5}(t)$ sinks by $-\frac{1}{2}\log N$ (e.g.\ $-13$ for $L_{11}$), drowning isolated simple zeros below zero. Adding the baseline restores every isolated simple zero to the \emph{universal height} $\frac{\sqrt{\pi}}{2}U$ regardless of $N$, and implies the exact integral zero-count conservation law
+where the exact archimedean--conductor baseline matched to the Gaussian taper is the convolution
+\begin{equation}
+\label{eq:weil_convolved}
+B_U(t) \;=\; \frac{1}{2}\log N - r_C\log(2\pi)
++ r_C\int_{-\infty}^{\infty}\RePart\psi\!\left(\tfrac{1}{2}+i(t-\tau)\right)\frac{U}{2\sqrt{\pi}}\,e^{-\tau^2 U^2/4}\,d\tau,
+\end{equation}
+evaluated to machine precision by $32$-point Gauss--Hermite quadrature (\texttt{weil\_baseline\_convolved} in \texttt{tools/core\_spectra.py}). Replacing the pointwise digamma $B_{\mathrm{pt}}(t)=\frac{1}{2}\log N - r_C\log(2\pi) + r_C\RePart\psi(\frac{1}{2}+it)$ by $B_U(t)$ adds $+0.1152\,H_1$ ($r_C=1, U=4.5$), $+0.0336\,H_1$ ($U=7.5$), and $+0.0267\,H_1$ ($U=8.2$) at $t=0$, removing the negative small-$U$ central offset on rank-$0$ $L_5$ ($r_C=2$: $[-0.1808,-0.0560,-0.0021]\to [+0.0495,+0.0613,+0.0652]$ at $U=4.5,6.0,7.5$). Without the baseline, raw $\RePart F_{0.5}(t)$ sinks by $-\frac{1}{2}\log N$ (e.g.\ $-13$ for $L_{11}$); adding $B_U(t)$ restores every isolated simple zero to the universal height $H_1$ and implies the integral zero-count conservation law
 \begin{align}
 \label{eq:weil_integral}
 \frac{1}{\pi}\int_0^T \Wspec_U(t)\,dt &\;=\; N_{\mathrm{RvM}}(T) + O(1), \\
 N_{\mathrm{RvM}}(T) &\;=\; \frac{T}{2\pi}\log N + \frac{r_C}{\pi}\!\left(\ImPart\log\Gamma\!\left(\tfrac{1}{2}+iT\right) - T\log(2\pi)\right).\nonumber
 \end{align}
+
+\paragraph{Independent Lavrik AFE reference solver.}
+To evaluate our prime-side spectra, density gaps, inverse prime decoders, zero-table auditor, and low-zero triage screens without circularity, we implemented a self-contained vectorized Lavrik incomplete-Gamma AFE solver (\texttt{tools/lavrik\_afe.py}) for pure cubic Artin $L$-functions $L_{3,b}(s)=\zeta_{\mathbb{Q}(b^{1/3})}(s)/\zeta(s)$ using exact multiplicative Dirichlet coefficients (including all ramified $p\mid b$ and the exact Type~I/II $p=3$ Euler factor). The vectorized complex incomplete-Gamma routine agrees with $30$-digit \texttt{mpmath.gammainc} to $2.67\times 10^{-14}$ relative error. Critical-line zeros are bracketed by sign-change scanning augmented with adaptive local-extremum subdivision (to catch close pairs that a coarse grid step could step over) and refined to $10^{-12}$ via Brent's method. Because a root-finder tolerance alone does not prove interval completeness, \texttt{argument\_principle\_zero\_count} independently tracks $\frac{1}{\pi}\Delta\arg L_{3,b}(s)$ around the half-strip contour $[2\to 2+iT\to \frac{1}{2}+iT]$; across all $452/452$ field intervals tested in Sections~\ref{sec:ks}, \ref{sec:inverse}, and~\ref{sec:auditor_triage}, the number of found zeros matched the exact integer argument-principle count ($\mathrm{dist\_to\_int}\le 10^{-4}$). Throughout, we refer to these as \emph{independently computed, argument-principle count-verified numerical zeros} rather than rigorous interval-arithmetic certifications.
 
 \section{Joint Multi-Zero Faddeeva Fits for \texorpdfstring{$L_5$}{L5} and \texorpdfstring{$L_7$}{L7} without \texorpdfstring{$\sigma < 0.5$}{sigma < 0.5}}
 \label{sec:faddeeva}
@@ -239,7 +249,7 @@ By Dedekind--Westlund discriminant theory for pure prime-degree fields $\mathbb{
 \label{fig:fig2}
 \end{figure}
 
-\section{Multi-Base Katz--Sarnak Symmetry of Pure Cubic Fields}
+\section{Pure Cubic Families: Symplectic Symmetry and the Ramified \texorpdfstring{$p=3$}{p=3} Positivity Band}
 \label{sec:ks}
 
 Replacing base $2$ by any cube-free integer $b=rs^2\ge 2$ (with $r,s$ squarefree and coprime, taking the canonical minimum representative in $\{b, b^2/\text{cube}\}$) generates an infinite family of distinct pure cubic fields $\mathbb{Q}(b^{1/3})$ whose Artin $L$-functions $L_{3,b}(s)=\zeta_{\mathbb{Q}(b^{1/3})}(s)/\zeta(s)$ have exact Dedekind conductors
@@ -252,12 +262,19 @@ N_b \;=\; |\disc(\mathbb{Q}(b^{1/3}))| \;=\; \begin{cases}
 \end{equation}
 Although every $L_{3,b}(s)$ has even root number $\varepsilon=+1$, the family average of prime-square traces satisfies $\mathbb{E}_b[a_{3,b}(\ell^2)]=+2$ for $\ell\equiv 2\pmod 3$ and $0$ for $\ell\equiv 1\pmod 3$, giving mean $+1$ (the Frobenius--Schur indicator of the $2$-dimensional representation of $S_3$). In the Katz--Sarnak explicit formula this enters with a minus sign, predicting \emph{symplectic} ($USp$) symmetry, $W_{USp}(x)=1-\frac{\sin(2\pi x)}{2\pi x}$~\cite{katz1999,yang2009,chokim2015}---repulsion from the central point $s=1/2$, opposite to $SO(\mathrm{even})$.
 
-\paragraph{Zero-loss continuous Weil $1$-level density across $200$ fields.}
-We computed base-$b$ cubic clocks ($X=5\times 10^6$, $m\le 4$, $U=8.2$) for the first $200$ distinct pure cubic fields ($b\in[2,261]$, $46$ Type~I and $154$ Type~II, $N_b\in[108,1{,}811{,}187]$). Applying the exact Weil conductor--digamma baseline~\eqref{eq:weil_baseline} yields a zero-count audit $\frac{1}{\pi}\int_0^6\Wspec_b(t)\,dt/N_{\mathrm{RvM}}(6;N_b)=0.9899\pm 0.0273$ across all $200$ fields. Restricting continuous unfolding $x=N_{\mathrm{RvM}}(t;N_b)$ to the $177$ fields with $N_b\ge 10^4$ (where the local smooth density $\rho_b(0)>0.25$ is strictly positive everywhere) avoids peak-picking loss completely: averaging $\Wspec_b(t_b(x))/(\pi\rho_b(t_b(x)))$ directly produces $\widehat{W}_{\mathrm{emp}}(x)$ with effective unfolded Gaussian resolution $\bar{\sigma}_x=0.1797$.
+\subsection{Continuous Weil \texorpdfstring{$1$}{1}-Level Density, Refinements, and Composition Splits}
+
+On our initial $200$-field sweep ($b\in[2,261]$, $177$ fields with $N_b\ge 10^4$, $0.87\,\mathrm{s}$ in C99), continuous unfolding $x=N_{\mathrm{RvM}}(t;N_b)$ yields $\widehat{W}_{\mathrm{emp}}(0)=0.286\pm 0.040$ vs.\ $SO(\mathrm{even})*G(0)=1.823$ ($38\sigma$; Table~\ref{tab:ks} and Figure~\ref{fig:fig3}). Scaling to $1{,}000$ fields ($977$ with $N_b\ge 10^4$) and testing three explicit-formula refinements separately (\texttt{tools/baseline\_and\_edge\_refinements.py}, \texttt{tools/family\_triage\_scanner.py}) exposes an instructive systematic effect:
+\begin{enumerate}
+\item \emph{Convolved digamma baseline~\eqref{eq:weil_convolved}:} shifts $\widehat{W}_{\mathrm{emp}}(0)$ from $0.4048\pm 0.0179$ to $0.4384\pm 0.0170$.
+\item \emph{Higher prime powers $m\ge 5$ ($p^m\le 5\times 10^6$):} shifts individual $W_b(0)/H_1$ by at most $0.0329\,H_1$ and brings $\widehat{W}_{\mathrm{emp}}(0)$ to $0.4004\pm 0.0171$.
+\item \emph{Field-specific ramified $p=3$ Euler factor:} For Type~II fields, $(3)=\mathfrak{p}_3^3$ so $L_{3,b,3}(s)=1$ ($a(3^m)=0$). For Type~I fields ($b\equiv \pm 1\pmod 9$, $232$ of the $1{,}000$ fields), $(3)=\mathfrak{p}_3^2\mathfrak{q}_3$ leaves $L_{3,b,3}(s)=(1-3^{-s})^{-1}$, giving $a(3^m)=+1$ for all $m\ge 1$. Restoring this single prime shifts each Type~I field by $-0.1815\,H_1$ at $U=8.2$ (verified to $<10^{-3}\,H_1$ against independent AFE zeros) and moves the $977$-field central density to $\widehat{W}_{\mathrm{emp}}(0)=0.2948\pm 0.0172$ (zero-count ratio $0.9905\pm 0.0213$).
+\end{enumerate}
+In top-$50$ lowest-zero rankings, restoring $p=3$ alone leaves $49/50$ fields unchanged (\texttt{entered=[906]}, \texttt{exited=[478]}), while all three refinements cumulatively leave $48/50$ unchanged (\texttt{entered=[906, 1190]}, \texttt{exited=[478, 975]}). Rather than comparing against theory smoothed at a single median width ($\mathrm{USp}_{\mathrm{med}}=0.2859$), convolving $W_{USp}$ and $W_{SO(\mathrm{even})}$ analytically at each field's own unfolding width $\sigma_{x,b}$ via $\operatorname{erf}(\sqrt{2}\pi\sigma_{x,b})/(2\sqrt{2\pi}\sigma_{x,b})$ and averaging with identical weights gives $W_{USp}^{\mathrm{avg}}(0)=0.2785$ ($z=+0.95\sigma$) while rejecting $W_{SO(\mathrm{even})}^{\mathrm{avg}}(0)=1.7215$ at $83.1\sigma$. Across four composition splits, $SO(\mathrm{even})$ remains rejected at $49.6\text{--}95.7\sigma$ (Lower-$N$ half: $0.1979$ vs.\ $USp=0.2187$, $z=-0.94$, $71.7\sigma$ from $SO(\mathrm{even})$; Upper-$N$ half: $0.3924$ vs.\ $0.3387$, $z=+2.10$, $49.6\sigma$; Type~I: $0.0817$ vs.\ $0.2250$, $z=-8.10$, $95.7\sigma$; Type~II: $0.3572$ vs.\ $0.2941$, $z=+2.99$, $64.0\sigma$).
 
 \begin{table}[htbp]
 \centering
-\caption{Zero-loss continuous Weil $1$-level density test $D(\phi_a)=\mathbb{E}_b[\int \phi_a(x)\Wspec_b(x)\,dx]$ for $\phi_a(x)=e^{-(x/a)^2}$ across $177$ pure cubic fields ($N_b\ge 10^4$), compared against exact resolution-convolved Katz--Sarnak ensembles ($USp*G$, $U*G$, $SO(\mathrm{even})*G$, $SO(\mathrm{odd})*G$).}
+\caption{Zero-loss continuous Weil $1$-level density test $D(\phi_a)=\mathbb{E}_b[\int \phi_a(x)\Wspec_b(x)\,dx]$ for $\phi_a(x)=e^{-(x/a)^2}$ across $177$ pure cubic fields ($N_b\ge 10^4$), compared against resolution-convolved Katz--Sarnak ensembles.}
 \label{tab:ks}
 \small
 \begin{tabular}{@{}ccccccc@{}}
@@ -268,12 +285,10 @@ Width $a$ & Empirical ($177$ fields) & $USp*G$ & $U*G$ & $SO(\mathrm{even})*G$ &
 0.35 & $0.3574 \pm 0.0223$ & \textbf{0.2385} & 0.6204 & 1.0023 & 1.0477 & \textbf{$USp$} \\
 0.50 & $0.6342 \pm 0.0271$ & \textbf{0.4468} & 0.8862 & 1.3257 & 1.3372 & \textbf{$USp$} \\
 \midrule
-\multicolumn{7}{@{}p{0.94\textwidth}@{}}{\emph{Central density \& curve RMS on $x\in[0,3]$:} $\widehat{W}_{\mathrm{emp}}(0)=0.286\pm 0.040$ vs.\ $USp*G(0)=0.177$ and $SO(\mathrm{even})*G(0)=1.823$ ($38\sigma$). Curve RMS: $USp*G=0.1814 < U*G=0.2393 < SO(\mathrm{even})*G=0.4462$. Lowest zero: $\bar{x}_1=0.686$, $\mathrm{med}(x_1)=0.622$, $P(x_1<0.25)=0.023$.} \\
+\multicolumn{7}{@{}p{0.94\textwidth}@{}}{\emph{1,000-field refined scan ($977$ with $N_b\ge 10^4$, convolved baseline + $m\ge 5$ + Type~I $p=3$):} $\widehat{W}_{\mathrm{emp}}(0)=0.2948\pm 0.0172$ vs.\ per-field averaged $USp=0.2785$ ($z=+0.95\sigma$) and $SO(\mathrm{even})=1.7215$ ($83.1\sigma$).} \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-Table~\ref{tab:ks} and Figure~\ref{fig:fig3} display decisive symplectic repulsion from $s=1/2$: at $x=0$, $\widehat{W}_{\mathrm{emp}}(0)=0.286\pm 0.040$ rejects $SO(\mathrm{even})$ ($1.823$) at $38\sigma$, and only $2.3\%$ of fields have an unfolded lowest zero $x_1<0.25$. Moreover, the modest positive finite-conductor excess above asymptotic $USp(\infty)$ and the accentuated unit-period ripples at $x\approx 0.6, 1.6, 2.6$ reflect the known $O(1/\log N_b)$ prime-sum and finite-matrix $USp(2M)$ ($2M\sim \log N_b$) corrections at $N_b\sim 10^5\text{--}10^6$.
 
 \begin{figure}[htbp]
 \centering
@@ -282,25 +297,47 @@ Table~\ref{tab:ks} and Figure~\ref{fig:fig3} display decisive symplectic repulsi
 \label{fig:fig3}
 \end{figure}
 
+\subsection{Zero-Free-Parameter \texorpdfstring{$C_3(t)$}{C3(t)} Waveform, Positivity Bound, and Conductor-Scale Band}
+\label{sec:p3_positivity}
+
+Splitting the family by ramification type exposes a sharper test than the pooled average, because Type~I ($-0.1433$ below its per-field $USp$ prediction) and Type~II ($+0.0631$ above) partially cancel in the pool. In our unnormalized $\Wspec_b(t)$ convention, the Type~I $p=3$ Euler factor produces the exact, zero-free-parameter prediction
+\begin{equation}
+\label{eq:C3}
+C_3(t;U,X) \;=\; -(\log 3)\sum_{3^m\le X} 3^{-m/2}\exp\!\left[-\left(\frac{m\log 3}{U}\right)^2\right]\cos(mt\log 3),
+\end{equation}
+with fixed amplitude, sign, and period $2\pi/\log 3\approx 5.719$. Matching $75$ Type~I and Type~II pairs $1$-to-$1$ in $\log N$ across $N\in[10{,}092, 878{,}043]$ (median $|\Delta\log N|=0.0198$), we reconstructed $\Delta_{\mathrm{obs}}^{\mathrm{AFE}}(t)=\overline{W}_{\mathrm{I}}^{\mathrm{AFE}}(t)-\overline{W}_{\mathrm{II}}^{\mathrm{AFE}}(t)$ purely from independent AFE zeros ($150/150$ argument-principle counts verified; \texttt{tools/type1\_type2\_p3\_shape\_test.py}) and normalized $C_3(t;U)$ with the identical per-field $1/(\pi\rho_b(t))$ weights (Figure~\ref{fig:p3_shape}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/type1_type2_p3_shape.pdf}
+\caption{Zero-free-parameter $C_3(t)$ shape and $1/\log N$ scaling test. (a) Conductor-matched Type~I minus Type~II density reconstructed purely from independent AFE zeros ($75$ pairs, $150/150$ argument-principle verified, $U=7.5$) vs.\ predicted $C_3(t)/(\pi\rho_b)$ and residual $\Delta_{\mathrm{obs}}-C_3$ ($r=0.757$, $R^2=0.564$). (b) Same comparison in unfolded coordinates $x=N_b(t)$. (c) Fixed-unfolded-width ($\sigma_x=0.25$) central gap across four conductor bands ($977$ fields), showing the positivity clamp in Band~1 relaxing onto $C_3(0)$ above $N\sim 10^6$.}
+\label{fig:p3_shape}
+\end{figure}
+
+Two distinct phenomena emerge:
+\begin{enumerate}
+\item \textbf{Off-center waveform match and exact central positivity bound.} Away from $t=0$, $C_3(t)$ matches the independent AFE waveform with zero fitted parameters: at the first positive rebound peak $t=\pi/\log 3\approx 2.86$, $\Delta_{\mathrm{obs}}^{\mathrm{AFE}}=+0.0991\pm 0.0686$ vs.\ $C_3=+0.0775$ ($+0.32\sigma$); at the second negative trough $t=2\pi/\log 3\approx 5.72$, $\Delta_{\mathrm{obs}}^{\mathrm{AFE}}=-0.2320\pm 0.0617$ vs.\ $C_3=-0.2196$ ($-0.20\sigma$; overall $r=0.7567$, $R^2=0.5644$; adding the small secondary $p=2$ unramified-fraction difference changes $R^2$ only to $0.5743$). Right at $t=0$, however, $C_3(0)/(\pi\rho_b)=-0.56943$, whereas $\widehat{W}_{\mathrm{II}}^{\mathrm{AFE}}(0)=0.23272\pm 0.05326$ and $\widehat{W}_{\mathrm{I}}^{\mathrm{AFE}}(0)=0.06998\pm 0.02513$ (\texttt{tools/positivity\_scale\_test.py}). Because Weil positivity $\widehat{W}_{\mathrm{I}}(0)\ge 0$ requires $\Delta_{\mathrm{I-II}}(0)\ge -\widehat{W}_{\mathrm{II}}(0)=-0.23272$, the remaining primes $p\neq 3$ \emph{must} supply at least $R_{\min}=-C_3(0)-\widehat{W}_{\mathrm{II}}(0)=+0.33671$. We observe $R_{\mathrm{obs}}=+0.40669\pm 0.05909$, leaving an excess $R_{\mathrm{obs}}-R_{\min}=\widehat{W}_{\mathrm{I}}(0)=+0.06998$: positivity alone forces $82.8\%$ of the observed compensation, displacing the central dip outward to $t\approx 0.45$ (Figure~\ref{fig:p3_shape}(a)). As $N$ rises past $10^6$ at fixed unfolded width $\sigma_x=0.25$ (Figure~\ref{fig:p3_shape}(c)), the clamp relaxes and the observed gap locks onto $C_3(0)$ (Band~3: $-0.3538\pm 0.0783$ vs.\ $-0.3438$, $-0.13\sigma$; Band~4: $-0.2502\pm 0.0795$ vs.\ $-0.3213$, $+0.89\sigma$), connecting directly to lower-order $1/\log N$ terms in cubic-field $1$-level densities~\cite{chokim2015,sst2019}.
+\item \textbf{Empirical conductor-relative compensating band.} Positivity bounds the total compensation but does not specify which primes supply it. Binning each field's $p\neq 3$ central compensation in both conductor-scaled coordinates $v=\log p/\log N_b$ and taper-scaled coordinates $w=\log p/U$ across three conductor bands ($[10^4,2\times 10^5]$, $[2\times 10^5,1.5\times 10^6]$, $[1.5\times 10^6,10^7]$) while varying $U\in\{4.5,6.0,7.5,9.0\}$ within every band separates the two scales (Figure~\ref{fig:v_vs_w}). In the low-$N$ group ($47$ pairs), where saturation is strongest, doubling $U$ from $4.5$ to $9.0$ leaves $91.4\text{--}97.6\%$ of the positive compensating weight inside the same conductor-relative band $N^{0.35}$ to $N^{0.65}$ ($\bar{v}=0.512\text{--}0.595$, peaking near $N^{0.60}$ and turning negative near $N^{0.90}$), while the taper-scaled center $\bar{w}$ shifts nearly $2\times$ ($1.135\to 0.651$). Across all three bands, the peak remains anchored in a conductor-relative band around the square-root scale ($v\approx 0.60\text{--}0.72$), rather than tracking the Gaussian taper $w$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/positivity_scale_v_vs_w.pdf}
+\caption{Decisive conductor-scale ($v=\log p/\log N_b$, top row) vs.\ taper-scale ($w=\log p/U$, bottom row) decomposition of the $p\neq 3$ Type~I minus Type~II central compensation across three conductor bands and four taper widths $U\in\{4.5,6.0,7.5,9.0\}$. In Low-$N$, $91\text{--}98\%$ of compensating weight stays inside the conductor-relative band $N^{0.35}$ to $N^{0.65}$ (peaking near $N^{0.60}$) as $U$ doubles, while $w$ shifts by nearly $2\times$.}
+\label{fig:v_vs_w}
+\end{figure}
+
 \section{High-Conductor Prime-Side Spectra: \texorpdfstring{$L_7$}{L7}, \texorpdfstring{$L_{11}$}{L11}, and Composite \texorpdfstring{$n$}{n}}
 \label{sec:wall}
 
-Direct approximate-functional-equation (AFE) zero finders (e.g.\ \texttt{lfunzeros}) require $O(\sqrt{N})$ Dirichlet coefficients to certify individual zeros at high precision, which becomes prohibitive once $N\gtrsim 10^{12}$. By contrast, the prime-side transform~\eqref{eq:Fsigma} costs $O(X)$ independent of $N$, while the Weil baseline~\eqref{eq:weil_baseline} removes the $-\frac{1}{2}\log N$ offset. The trade-off is resolution: at fixed prime cutoff $X$, the Gaussian kernel has FWHM $\approx 3.33/U$, so a smoothed prime sum cannot replace AFE for certifying dense individual zeros when the mean spacing $2\pi/\log N$ drops below $\sim 2/U$. It does, however, provide an inexpensive zero-count check, conductor estimate, and lowest-zero probe in conductor regimes where direct AFE evaluation is unavailable.
+Direct AFE zero finders require $O(\sqrt{N})$ Dirichlet coefficients, which becomes prohibitive once $N\gtrsim 10^{12}$. By contrast, the prime-side transform~\eqref{eq:Fsigma} costs $O(X)$ independent of $N$, while the Weil baseline~\eqref{eq:weil_baseline} removes the $-\frac{1}{2}\log N$ offset. At fixed prime cutoff $X$, resolution is bounded by the Gaussian kernel width $\mathrm{FWHM}\approx 3.33/U$, so a smoothed prime sum cannot replace AFE for dense individual zeros once the mean spacing $2\pi/\log N$ falls below $\sim 2/U$; it does, however, provide an inexpensive zero-count check, rough conductor pre-screen, and lowest-peak probe in high-conductor regimes.
 
-\paragraph{Composite irreducible Artin components ($n=4,6,8,9$).}
-From the single $X=10^8$ clock table, M\"obius inversion on the subgroup lattice of $\mathbb{Q}(2^{1/n})$ isolates four primitive non-abelian Artin $L$-functions:
-$L_4^{\mathrm{new}}$ ($a_4-a_2$, $D_4$-quartic, $\deg 2$, $N=256$),
-$L_6^{\mathrm{new}}$ ($a_6-a_3-a_2=a_2a_3$, $\deg 2$, $N=1{,}728$),
-$L_8^{\mathrm{new}}$ ($a_8-a_4$, $\deg 4$, $N=2^{20}=1{,}048{,}576$), and
-$L_9^{\mathrm{new}}$ ($a_9-a_3$, $\deg 6$, $N=2^6\cdot 3^{15}=918{,}330{,}048$).
-Every one of these has purely complex archimedean factors ($r_C=\deg/2$). As shown in Table~\ref{tab:frontier} and Figure~\ref{fig:fig4}(a), all four obey the Weil zero-count conservation law~\eqref{eq:weil_integral} to within $0.2\text{--}1.1\%$, with $X=2\times 10^7$ vs.\ $X=10^8$ spectral reproducibility $r=0.980\text{--}0.9999$.
-
-\paragraph{Prime-side clock spectrum of $L_{11}(s)$ ($N_{11}\approx 2.92\times 10^{14}$).}
-For $p=11$, the degree-$10$ Artin $L$-function $L_{11}(s)=\zeta_{\mathbb{Q}(2^{1/11})}(s)/\zeta(s)$ ($r_C=5$) has Artin conductor $N_{11}=2^{10}\cdot 11^{11}=292{,}159{,}150{,}705{,}664\approx 2.92\times 10^{14}$. At $X=10^8$ ($U=12.5$, single-zero Weil height $\frac{\sqrt{\pi}}{2}U=11.08$), the Weil-baselined binary-clock spectrum $\Wspec_{12.5}(t)$ (Figure~\ref{fig:fig4}(b)) reproduces between $X=2\times 10^7$ and $X=10^8$ at $r=+0.9845$ on $[0.4,6.0]$, satisfies the integral zero-count law to $0.2\%$ on $[0,6]$ ($21.78$ vs.\ $N_{\mathrm{RvM}}(6)=21.83$) and $0.5\%$ on $[0,10]$ ($44.26$ vs.\ $44.50$), and isolates a lowest peak near $\gamma_1\approx 0.753$ (height $10.76 = 0.97\times$ the theoretical single-zero peak) alongside a second isolated peak near $\gamma\approx 1.897$ ($0.89\times$) and higher multi-zero clusters ($1.3\text{--}2.15\times$ height, consistent with mean spacing $0.275$ vs.\ FWHM $0.266$).
+\paragraph{Composite irreducible Artin components ($n=4,6,8,9$) and degree-$10$ $L_{11}(s)$.}
+From the single $X=10^8$ clock table, M\"obius inversion isolates $L_4^{\mathrm{new}}$ ($N=256$), $L_6^{\mathrm{new}}$ ($N=1{,}728$), $L_8^{\mathrm{new}}$ ($N=2^{20}$), and $L_9^{\mathrm{new}}$ ($N=2^6\cdot 3^{15}$), all obeying~\eqref{eq:weil_integral} to $0.2\text{--}1.1\%$ with $X=2\times 10^7$ vs.\ $10^8$ reproducibility $r=0.980\text{--}0.9999$ (Table~\ref{tab:frontier} and Figure~\ref{fig:fig4}). For degree-$10$ $L_{11}(s)$ ($N_{11}=2^{10}\cdot 11^{11}\approx 2.92\times 10^{14}$, $r_C=5$) at $U=12.5$, $\Wspec_{12.5}(t)$ reproduces at $r=+0.9845$ on $[0.4,6.0]$, matches $N_{\mathrm{RvM}}(6)=21.83$ to $0.2\%$ ($21.78$) and $N_{\mathrm{RvM}}(10)=44.50$ to $0.5\%$ ($44.26$), and isolates a lowest peak near $\gamma_1\approx 0.753$ ($0.97\,H_1$).
 
 \begin{table}[htbp]
 \centering
-\caption{High-conductor Artin spectra extracted from the single $X=10^8$ binary-clock table: Weil integral zero-count audit $\frac{1}{\pi}\int_0^T\Wspec_U(t)\,dt$ vs.\ $N_{\mathrm{RvM}}(T)$, reproducibility $r(2\times 10^7,10^8)$, and lowest resolved peaks.}
+\caption{High-conductor Artin spectra from the single $X=10^8$ binary-clock table: Weil integral zero-count audit $\frac{1}{\pi}\int_0^T\Wspec_U(t)\,dt$ vs.\ $N_{\mathrm{RvM}}(T)$, reproducibility $r(2\times 10^7,10^8)$, and lowest resolved peaks.}
 \label{tab:frontier}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -326,14 +363,95 @@ $L_{11}$ (extended) & 10 & $2.92\times 10^{14}$ & $[0,10]$ & 44.26 & 44.50 & ---
 \label{fig:fig4}
 \end{figure}
 
+\section{Equal-Conductor Pairs, Blind Inverse Recovery, and Joint Multiplet Decoding}
+\label{sec:inverse}
+
+Distinct pure cubic fields of the same conductor and type share identical archimedean and conductor baselines $B_U(t)$ as well as identical ramified prime sets ($\mathrm{rad}(b_1)=\mathrm{rad}(b_2)$), so subtracting their spectra cancels the baseline algebraically and isolates only unramified primes $p\equiv 1\pmod 3$ where $a_{b_1}(p)-a_{b_2}(p)\in\{-3,0,+3\}$.
+
+\paragraph{Forward equal-conductor controlled experiment.}
+For the flagship pair $K_6=\mathbb{Q}(6^{1/3})$ and $K_{12}=\mathbb{Q}(12^{1/3})$ ($N=972$, Type~II; \texttt{tools/equal\_conductor\_pairs.py}), the prime-clock difference matches the independent Lavrik AFE zero-sum difference at $r=0.999878$ ($\mathrm{RMS}=0.0078\,H_1$). At $p=7$, $6$ is a cube modulo $7$ ($a_6(7)=+2$) while $12\equiv 5\pmod 7$ is not ($a_{12}(7)=-1$). Explicitly separating the two variance metrics, the single prime $p=7$ carries signed projection share $\langle D,S_7\rangle/\|D\|^2=25.24\%$ at $U=5.8$ ($17.83\%$ at $U=7.0$) and $L^2$ explained variance $1-\|D-S_7\|^2/\|D\|^2=12.41\%$ at $U=7.0$; adding primes through $p\le 100$ lifts $L^2\ R^2$ to $58.91\%$ ($67.5\%$ at $U=5.8$), and $p\le 1{,}000$ reaches $87.16\%$ ($89.5\%$ at $U=5.8$). Across all $117$ equal-conductor multiplets ($204$ pairs) in our $1{,}000$-field family, the first $5$ distinguishing primes explain a median $L^2\ R^2=54.18\%$ against the full prime-grid spectrum (max $83.83\%$ for $b\in\{321,963\}$), and on an independent AFE-backed census of all $70$ pairs with $N\le 500{,}000$ ($31$ multiplets, $78/78$ argument-principle counts verified; \texttt{tools/invert\_equal\_conductor\_pairs.py}), the first $5$ distinguishing primes give median $L^2\ R^2=49.03\%$ directly against AFE zero sums ($p\le 100$: $51.13\%$; $p\le 300$: $70.93\%$; $p\le 1{,}000$: $84.66\%$).
+
+\paragraph{Blind pairwise inverse recovery (zeros $\to$ distinguishing primes).}
+Inverting the problem, we blind all prime labels and construct $D_{\mathrm{AFE}}(t)=W_1^{\mathrm{AFE}}(t)-W_2^{\mathrm{AFE}}(t)$ purely from independent AFE zeros in $(0,T]$ for $T\in\{6,10,14,18,22\}$, then jointly fit harmonic templates $\phi_p(t)$ ($m\in\{1,2,4,5,7\}$) over all $p\le 43, p\equiv 1\pmod 3$ plus inert null-control primes $p\in\{5,11,17,23,29,41\}$ (where $\Delta a_p=0$ identically), constrained to $\Delta a_p\in\{-3,0,+3\}$. On $K_6$ vs.\ $K_{12}$, $p=7$ ($\Delta a_7=+3$) is recovered by $T=10$ ($9$ zeros per field), and all four distinguishing primes through $43$ ($7:+3,13:-3,19:-3,37:+3$) are recovered with $0/6$ null false positives by $T=14$ ($14\text{--}15$ zeros). Across all $70$ pairs (Table~\ref{tab:inverse}, top), first-prime plus exact-sign recovery climbs from $54.3\%$ ($T=6$) to $80.0\%$ ($T=10$), $94.3\%$ ($T=14$), and $100.0\%$ ($70/70$, $0$ sign flips) at $T=22$, where full $p\le 43$ recovery reaches $91.8\%$ precision and $91.4\%$ recall ($7.6\%$ null $2\bmod 3$ FPR).
+
+\paragraph{Joint multiplet $2$-partition decoding and single-error record auditing.}
+Pairwise decoding ignores the exact cocycle identity $\Delta a_{ij}(p)+\Delta a_{jk}(p)+\Delta a_{ki}(p)=0$ and the stronger constraint that every unramified $p\equiv 1\pmod 3$ induces a single binary partition $s^{(p)}\in\{0,1\}^m$ across a size-$m$ multiplet ($\Delta a_{ij}=3(s_i-s_j)$, with all-equal traces explicitly flagged as \texttt{ALL\_EQUAL\_INVISIBLE}). Exploiting the centered identity $\frac{1}{m}\sum_{i<j}\|D_{ij}-\sum_p 3(s_i^{(p)}-s_j^{(p)})\phi_p\|_2^2 = \sum_{i=1}^m\|R_i-\sum_p 3(s_i^{(p)}-\bar{s}^{(p)})\phi_p\|_2^2$ ($R_i=W_i-\bar{W}$), \texttt{tools/multiplet\_joint\_decoder.py} enumerates all $2^m-1$ valid partitions per prime inside joint coordinate descent. Across all $15$ size-$\ge 3$ multiplets with $N\le 1.2\times 10^6$ ($4$ triplets, $10$ quadruplets, $1$ quintuplet; $57$ fields, $82$ pairs; $57/57$ argument-principle verified, SEs grouped by multiplet; Table~\ref{tab:inverse}, bottom), joint decoding eliminates all pairwise cocycle violations ($34.4\text{--}67.8\%\to 0\%$) and lifts exact oriented $2$-partition recovery by $+22.1\pm 4.1\%$ at $T=10$ ($50.8\%$ vs.\ $28.7\%$) and $+33.4\pm 5.4\%$ at $T=14$ ($75.4\%$ vs.\ $42.0\%$).
+
+Crucially, reconstructing an entire table from scratch is harder than auditing one bad entry in an otherwise accurate table. On the narrower fault-localization task—deliberately flipping one field's trace label at $p\in\{7,13,19\}$ inside each multiplet—the joint decoder uniquely pinpoints the single corrupted field in $102/144$ ($70.8\%$) trials at $T=10$ and in \textbf{$144/144$ ($100.0\%$)} trials at both $T=14$ and $T=18$, while raising \textbf{$0/38$ ($0.0\%$)} false alarms on uncorrupted controls at $T\ge 14$.
+
+\begin{table}[htbp]
+\centering
+\caption{Blind inverse local-factor recovery from independent AFE zero tables alone. Top: pairwise recovery across $70$ equal-conductor pairs ($N\le 500{,}000$, $78/78$ arg-principle verified). Bottom: joint multiplet $2$-partition decoder vs.\ separate pairwise decoding across $15$ size-$\ge 3$ multiplets ($57/57$ arg-principle verified, multiplet-grouped SE), together with single-record fault localization at $p\in\{7,13,19\}$.}
+\label{tab:inverse}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Pairwise blind recovery across $70$ equal-conductor pairs ($p\le 43$)}} \\
+\midrule
+$T$ & 1st Prime + Sign & Prec ($p\le 43$) & Rec ($p\le 43$) & Eq-Trace FPR & Null $2\bmod 3$ FPR & Sign Flips \\
+\midrule
+$6.0$  & $54.3\%$ ($38/70$) & $52.3\%$ & $44.0\%$ & $44.5\%$ & $40.0\%$ & 21 \\
+$10.0$ & $80.0\%$ ($56/70$) & $72.8\%$ & $64.7\%$ & $29.3\%$ & $29.1\%$ & 3 \\
+$14.0$ & $94.3\%$ ($66/70$) & $79.1\%$ & $75.0\%$ & $24.5\%$ & $24.5\%$ & 0 \\
+$18.0$ & $98.6\%$ ($69/70$) & $88.3\%$ & $81.0\%$ & $13.3\%$ & $15.2\%$ & 0 \\
+\textbf{$22.0$} & \textbf{$100.0\%$ ($70/70$)} & \textbf{$91.8\%$} & \textbf{$91.4\%$} & \textbf{$10.1\%$} & \textbf{$7.6\%$} & \textbf{0} \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Joint multiplet $2$-partition decoder vs.\ pairwise across $15$ size-$\ge 3$ multiplets ($57$ fields, $82$ pairs)}} \\
+\midrule
+$T$ & Joint Part.\ (SE) & Pairwise Part.\ (SE) & Paired Gain (SE) & Pair Cocycle Viol. & 1-Mislabel Pinpoint & Clean FAs \\
+\midrule
+$6.0$  & $37.7\pm 4.7\%$ & $18.7\pm 4.7\%$ & $+19.0\pm 4.3\%$ & $67.8\%$ & --- & --- \\
+$10.0$ & $50.8\pm 4.7\%$ & $28.7\pm 4.6\%$ & $+22.1\pm 4.1\%$ & $56.7\%$ & $70.8\%$ ($102/144$) & $28.9\%$ ($11/38$) \\
+\textbf{$14.0$} & \textbf{$75.4\pm 3.4\%$} & $42.0\pm 5.6\%$ & \textbf{$+33.4\pm 5.4\%$} & $52.2\%$ & \textbf{$100.0\%$ ($144/144$)} & \textbf{$0.0\%$ ($0/38$)} \\
+$18.0$ & $73.1\pm 4.2\%$ & $58.4\pm 4.1\%$ & $+14.7\pm 4.0\%$ & $34.4\%$ & \textbf{$100.0\%$ ($144/144$)} & \textbf{$0.0\%$ ($0/38$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Blind Zero-Table Auditor and Two-Pass Low-Zero Triage}
+\label{sec:auditor_triage}
+
+\subsection{Matched Band-Edge Mass and Blind Zero-Table Auditor Benchmark}
+
+Subtracting a candidate zero table's Gaussian model $M_{\mathrm{cand}}(t)$ from $\Wspec_U(t)$ leaves a residual normalized in single-zero units $H_1$ (\texttt{tools/missed\_zero\_radar.py}). Integrating $\Wspec_U$ over $[t_{\mathrm{lo}},t_{\mathrm{hi}}]$ and subtracting a hard count of candidate centers introduces a $\pm 0.50$ bias whenever a zero lies on the band boundary ($-0.5054$ inclusive / $+0.4946$ exclusive on $L_3$ with $t_{\mathrm{hi}}$ placed directly on $\gamma_5=8.645382$); integrating the modeled residual $\frac{1}{\pi}\int(\Wspec_U-M_{\mathrm{cand}})\,dt$ with candidates supplied beyond the edges removes this bias ($-0.0017$ complete; $+0.9983$ with one interior deletion). Moreover, a slightly displaced zero leaves an adjacent positive--negative dipole; pairing opposite-sign lobes emits a single diagnostic (\texttt{DISPLACED\_ZERO\_REFINE\_ORDINATE}) with midpoint, shift estimate, and direction rather than two disconnected alarms.
+
+To benchmark the auditor non-circularly (\texttt{tools/blind\_auditor\_benchmark.py}), we held out $24$ pure cubic fields ($N\in[108,59{,}643]$, $24/24$ argument-principle counts verified, $313\text{--}320$ independent AFE zeros) with thresholds fixed a priori in $H_1$ units, and blindly injected deletions, duplications/spurious insertions, displacements $\delta\in\{0.05,0.08,0.12,0.18,0.25\}$, and close-pair merges across four prime cutoffs $X\in\{5\times 10^3, 5\times 10^4, 5\times 10^5, 5\times 10^6\}$ ($U=4.6,5.8,7.0,8.0$). On clean unedited tables, the false-alert rate is \textbf{$0.00\%$ ($0$ false alarms)} at every cutoff. Deletion recall is $100.0\%$ ($72/72$), duplication recall is $97.2\text{--}100.0\%$, and close-pair merge recall is $100.0\%$ across all four spacing bins (including tight pairs $\Delta\gamma<0.25$) even at $X=5\times 10^3$. Dipole displacement diagnosis exhibits a sharp resolution cliff at $\delta\approx 0.6/U$: $100\%$ recall turns on at $\delta=0.18$ for $X=5\times 10^3$, $\delta=0.12$ for $X=5\times 10^4$, and $\delta=0.08$ for $X=5\times 10^6$ ($38\%$ at $X=5\times 10^5$).
+
+\subsection{Crossed \texorpdfstring{$X\times U$}{X x U} Study and Frozen Two-Pass Low-Zero Cascade}
+
+Ranking fields by central Weil density $\Wspec_b(0)/(\pi\rho_b(0))$ requires no FFT---only a single dot product at $t=0$. On an initial $250$-field pool ($N\in[10^4,8.78\times 10^5]$; \texttt{tools/solver\_budget\_study.py}), scoring with $X=300$ ($62$ primes, $U=3.1$, $1.6\,\mathrm{ms}$ total) recovered $24/25$ ($96.0\%$) bottom-$10\%$ low-zero outliers at budget $K=25$ ($6.34\times$ enrichment over conductor-matched random). To separate prime-cutoff loss from smoothing-width loss, \texttt{tools/crossed\_X\_U\_triage\_study.py} ran a crossed $X\times U$ grid ($X\in[30,10^5]$, $U\in[1.8,6.8]$) on a fresh disjoint $200$-field pool ($N\in[8.94\times 10^5,2.93\times 10^6]$, $200/200$ argument-principle verified) alongside the exact AFE-side oracle score at each $U$. Smoothing width $U$ drives the observable loss (AFE-oracle Spearman vs.\ $-x_1$ rises from $0.8166$ at $U=1.8$ to $0.9954$ at $U=5.2$, with $K=20$ recall rising from $35\%$ to $95\%$), while once $U$ is matched, finite-prime loss vanishes rapidly ($X=100\text{--}1{,}000$ reaches Spearman $0.976\text{--}0.999$ against the infinite-prime AFE oracle; over-large $U=6.8$ with under-matched $X=10^4$ degrades to $0.762$ via truncation ripple).
+
+\begin{table}[htbp]
+\centering
+\caption{Frozen two-pass low-zero cascade evaluated once on $200$ brand-new unseen fields ($N\in[2.94\times 10^6,8.56\times 10^6]$, $200/200$ arg-principle verified, $20$ true bottom-$10\%$ outliers with $x_1\le 0.3652$, AFE $=256.4\,\mathrm{ms}$/field). Shortlist sweep (bottom) separates true-outlier discovery from reproducing Pass~2's exact top-$20$.}
+\label{tab:cascade}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Strategy (Budget $K=20$ of $200$ Unseen Fields) & AFE & Saved & Wall Time & Found (Recall) & Enrich & Disc/min \\
+\midrule
+\textbf{Frozen 2-Pass $(100,3.2)\!\to\!40\!\to\!(1000,5.2)\!\to\!20$} & \textbf{20} & \textbf{90.0\%} & \textbf{5.13 s} & \textbf{18/20 (90.0\%)} & \textbf{7.20$\times$} & \textbf{210.5} \\
+Single-Pass Fast $(100,3.2)\!\to\!20$ & 20 & 90.0\% & 5.13 s & 13/20 (65.0\%) & 5.50$\times$ & 152.1 \\
+Single-Pass Deep $(1000,5.2)\!\to\!20$ & 20 & 90.0\% & 5.13 s & 18/20 (90.0\%) & 7.03$\times$ & 210.4 \\
+Brute-Force Full AFE (all $200$) & 200 & 0.0\% & 51.29 s & 20/20 (100.0\%) & 1.00$\times$ & 23.4 \\
+\midrule
+\multicolumn{7}{@{}p{0.97\textwidth}@{}}{\emph{Shortlist margin $M/K$ sensitivity on the unseen pool:} $M=40$ ($2.0\times$): $18/20$ outliers, $4$ deep top-$20$ dropped in Pass~1 ($2$ true outliers at Pass-1 ranks $46, 52$); $M=50$ ($2.5\times$): $19/20$ ($95.0\%$) outliers, $2$ deep top-$20$ dropped; $M=60$ ($3.0\times$): $18/20$ outliers, \textbf{$0$} deep top-$20$ dropped (reproduces Pass~2's entire top-$20$). Projected screening time alone at $100{,}000$ fields: $0.34\,\mathrm{s}$ (cascade) vs.\ $1.87\,\mathrm{s}$ (single-pass deep), a $5.49\times$ screening speedup.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+From the crossed study we froze a two-pass operating policy—Pass~1 at $(X_1,U_1)=(100,3.2)$ shortlisting $M=2K$ fields, Pass~2 at $(X_2,U_2)=(1{,}000,5.2)$ rescoring only the shortlist, then sending top $K$ to AFE—and applied it once without retuning to $200$ completely unseen fields in $N\in[2.94\times 10^6,8.56\times 10^6]$ ($200/200$ argument-principle verified; \texttt{tools/two\_pass\_low\_zero\_search.py}; Table~\ref{tab:cascade}). Spending one-tenth of the full solve budget ($20/200$ AFE calls; $5.13\,\mathrm{s}$ vs.\ $51.29\,\mathrm{s}$) recovered nine-tenths of the true low-zero outliers ($18/20$, $7.20\times$ enrichment over conductor-matched random), matching single-pass deep ($18/20$) and outperforming single-pass fast ($13/20$) by $+25$ percentage points. Widening the shortlist to $M=50$ ($2.5\times K$) captured $19/20$ true outliers, whereas $M=60$ ($3.0\times K$) reproduced $100\%$ of Pass~2's top-$20$ choices (max Pass-1 rank among deep top-$20$ fields was $59$), clarifying the distinct margin requirements for maximizing raw outlier yield vs.\ replicating the deeper screen identically.
+
 \section{Reproducibility}
 \label{sec:repro}
 
-All numerical tables and tool outputs are reproduced from scratch via the standalone repository \texttt{textureai/clocks-of-1-over-ell} with no external $L$-function packages:
+All numerical tables, figures, and benchmark outputs are reproduced from scratch via the standalone repository \texttt{textureai/clocks-of-1-over-ell} with no external $L$-function packages:
 \begin{verbatim}
 make all
 \end{verbatim}
-which compiles \texttt{src/clocks\_engine.c}, runs the \texttt{base2}, \texttt{multibase}, and \texttt{cyclic} modes, executes all five Python tools in \texttt{tools/}, and verifies the quantitative checks in \texttt{tests/test\_suite.py}.
+which compiles \texttt{src/clocks\_engine.c}, runs the \texttt{base2}, \texttt{multibase}, and \texttt{cyclic} modes, executes all application and benchmark scripts in \texttt{tools/}, and verifies all $15$ automated suites in \texttt{tests/test\_suite.py}.
 
 \begin{thebibliography}{9}
 \bibitem{donofrio2026}
@@ -348,6 +466,8 @@ N.~M.~Katz and P.~Sarnak, \emph{Random Matrices, Frobenius Eigenvalues, and Mono
 A.~Yang, \emph{Distribution problems associated to zeta functions and invariant theory}, Ph.D.\ thesis, Princeton University, 2009.
 \bibitem{chokim2015}
 P.~J.~Cho and H.~H.~Kim, \emph{Low lying zeros of Artin $L$-functions}, Math.\ Z.\ \textbf{279} (2015), 669--688.
+\bibitem{sst2019}
+A.~Shankar, A.~S\"odergren, and N.~Templier, \emph{Sato--Tate equidistribution of certain families of Artin $L$-functions}, Forum Math.\ Sigma \textbf{7} (2019), e23.
 \end{thebibliography}
 
 \end{document}
