@@ -161,9 +161,13 @@
   },
   "part2a_curated52": {
     "X_cert": 3000,
-    "valid_bounds": 52,
+    "assumptions": "GRH for L(s, E) + compact support (exact p > X tail = 0) + numerical quadrature enclosure",
+    "eps_quad_enclosure": 0.002212,
+    "valid_grh_upper_bounds": 52,
     "total_curves": 52,
-    "exact_parity_pinned": 52
+    "parity_ub_matched_catalog_rank": 52,
+    "uniquely_determined_r_0_1": 34,
+    "matched_from_above_r_2_3_needs_lower_bound": 18
   },
   "part2b_unbiased200": {
     "rank_counts": {

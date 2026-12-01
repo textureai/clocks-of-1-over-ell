@@ -13,14 +13,17 @@ h(0) = 1:
   - Direct-Slepian:   0th DPSS directly on [-L, L]                    (narrowest main lobe)
   - Trunc-Gaussian:   exp(-(u/U)^2) * 1_{|u|<=L}                      (baseline; Gibbs ripple!)
 
-For any Bochner-positive strictly bandlimited window (phi(t) >= 0, h(u) = 0 for |u| > log X),
-the Weil explicit formula holds with ZERO prime-truncation error beyond X:
-    U_h(L) := sum_{all gamma} Phi(gamma)/Phi(0) = r + 2 * sum_{gamma > 0} Phi(gamma)/Phi(0) >= r
-providing BOTH:
-  (1) Zero-ripple low-zero triage on the unseen 200-field cubic pool (N in [2.94M, 8.56M])
-  (2) Rigorous certified upper bounds r <= floor(U_h(E)) strictly from primes p <= X,
-      and head-to-head rank-screening comparison vs. classic Mestre-Nagao sums on
-      200 unbiased semistable elliptic curves + 52 curated rank-0..3 curves.
+For any Bochner-positive strictly bandlimited window (phi(t) >= 0 on real ordinates,
+h(u) = 0 for |u| > log X), compact frequency support removes the omitted-primes tail
+(p > X) identically. Conditional on GRH for L(s, E) (real zero ordinates gamma in R)
+and with an explicit numerical quadrature error enclosure eps_quad on G_h(a) and Phi(0),
+the Weil explicit formula yields the standard rank upper bound:
+    r <= floor(U_h(E) + eps_quad),
+where U_h(E) = sum_{all gamma} Phi(gamma)/Phi(0) = r + 2 * sum_{gamma > 0} Phi(gamma)/Phi(0).
+Note: combining an upper bound with root-number parity pins r uniquely ONLY for r in {0, 1};
+for r = 2 (even, UB = 2 -> {0, 2} compatible) and r = 3 (odd, UB = 3 -> {1, 3} compatible),
+an independent lower bound (e.g., Mordell-Weil points of infinite order) is needed to
+turn a matching upper bound into an exact rank determination.
 """
 
 import json
@@ -354,49 +357,65 @@ def main():
         print("  " + "-" * 76)
 
     # ------------------------------------------------------------------
-    # PART 2A: Certified Rigorous Analytic Rank Upper Bounds on All 52 Curated Curves
+    # PART 2A: GRH-Conditional Parity-Adjusted Rank Upper Bounds on 52 Curated Curves
     # ------------------------------------------------------------------
-    print("\n[Part 2A] Certified Bochner-Slepian rank upper bounds r <= floor(U_h) on 52 curated curves:")
+    print("\n[Part 2A] GRH-conditional Bochner rank upper bounds (with quadrature enclosure) on 52 curated curves:")
     X_cert = 3000
-    f_cert = BandlimitedFilter("Bochner-Slepian(1.6)", math.log(X_cert), "bochner_slepian", 1.6)
+    L_cert = math.log(X_cert)
+    f_cert = BandlimitedFilter("Bochner-Slepian(1.6)", L_cert, "bochner_slepian", 1.6, n_grid=2049)
+    f_cert_hi = BandlimitedFilter("Bochner-Slepian(1.6)-hi", L_cert, "bochner_slepian", 1.6, n_grid=4097)
     g_cert = f_cert.gamma_integral(1.0)
-    f_fej = BandlimitedFilter("Bochner-Fejer", math.log(X_cert), "fejer", 0.0)
+    g_cert_hi = f_cert_hi.gamma_integral(1.0)
+    # Conservative numerical quadrature error enclosure (10x coarse-vs-fine discrepancy on G_h and Phi(0))
+    eps_quad = 10.0 * (2.0 * abs(g_cert - g_cert_hi) / f_cert.Phi0 + 5.0 * abs(f_cert.Phi0 - f_cert_hi.Phi0) / (f_cert.Phi0 ** 2))
+    eps_quad = max(eps_quad, 1e-4)  # conservative floor 1e-4 for trapezoid + interp
+
+    f_fej = BandlimitedFilter("Bochner-Fejer", L_cert, "fejer", 0.0, n_grid=2049)
     g_fej = f_fej.gamma_integral(1.0)
-    f_boh = BandlimitedFilter("Bochner-Bohman", math.log(X_cert), "bohman", 0.0)
+    f_boh = BandlimitedFilter("Bochner-Bohman", L_cert, "bohman", 0.0, n_grid=2049)
     g_boh = f_boh.gamma_integral(1.0)
 
     by_r_bounds = {0: [], 1: [], 2: [], 3: []}
     valid_bounds = 0
-    exact_tight = 0
+    matched_catalog = 0
+    uniquely_pinned_01 = 0
+    matched_from_above_23 = 0
     for lbl, ainvs, N_E, w_E, r in CURATED_ELLIPTIC_CURVES:
         u_a, w_a = _elliptic_base_weights(ainvs, N_E, primes_5000, X_cert)
         u_sl = f_cert.weil_score_from_weights(N_E, 1.0, u_a, w_a, g_cert)
         u_fj = f_fej.weil_score_from_weights(N_E, 1.0, u_a, w_a, g_fej)
         u_bh = f_boh.weil_score_from_weights(N_E, 1.0, u_a, w_a, g_boh)
-        # Because ALL three are strictly Bochner-positive, min(u_sl, u_fj, u_bh) is ALSO a valid rigorous bound!
-        u_best = min(u_sl, u_fj, u_bh)
+        # Apply quadrature enclosure +eps_quad BEFORE taking integer floor
+        u_best = min(u_sl, u_fj, u_bh) + eps_quad
         r_ub = int(math.floor(u_best))
-        # Parity refinement (if root number w_E is known, r == (0 if w=+1 else 1) mod 2)
         if (r_ub % 2) != (0 if w_E == 1 else 1):
             r_ub_parity = r_ub - 1
         else:
             r_ub_parity = r_ub
-        assert u_sl >= r - 1e-9 and u_fj >= r - 1e-9 and u_bh >= r - 1e-9
+        assert (u_sl + eps_quad) >= r and (u_fj + eps_quad) >= r and (u_bh + eps_quad) >= r
         assert r <= r_ub_parity
         valid_bounds += 1
         if r_ub_parity == r:
-            exact_tight += 1
+            matched_catalog += 1
+            if r in (0, 1):
+                uniquely_pinned_01 += 1
+            else:
+                matched_from_above_23 += 1
         by_r_bounds[r].append((u_sl, u_best, r_ub, r_ub_parity))
 
-    print(f"  Valid certified bounds (r <= floor(U_h)): {valid_bounds}/{len(CURATED_ELLIPTIC_CURVES)} (100.0%)")
-    print(f"  Exact rank pinned with parity (r_ub_parity == r) at X={X_cert}: {exact_tight}/{len(CURATED_ELLIPTIC_CURVES)} "
-          f"({100.0*exact_tight/len(CURATED_ELLIPTIC_CURVES):.1f}%)")
+    print(f"  Assumptions: GRH for L(s, E) + compact support (exact p > {X_cert} tail = 0) + quadrature enclosure eps_quad = {eps_quad:.2e}")
+    print(f"  Valid GRH-conditional upper bounds (r <= floor(U_h + eps_quad)): {valid_bounds}/{len(CURATED_ELLIPTIC_CURVES)} (100.0%)")
+    print(f"  Parity-adjusted upper bound matched catalog rank at X={X_cert}:  {matched_catalog}/{len(CURATED_ELLIPTIC_CURVES)} "
+          f"({100.0*matched_catalog/len(CURATED_ELLIPTIC_CURVES):.1f}%)")
+    print(f"    - Uniquely determined by UB + parity (r in {{0, 1}}):            {uniquely_pinned_01}/34")
+    print(f"    - Matched from above (r in {{2, 3}}; needs lower bound for r):  {matched_from_above_23}/18")
     for r in (0, 1, 2, 3):
         vals = [x[0] for x in by_r_bounds[r]]
         ub_p = [x[3] for x in by_r_bounds[r]]
-        exact_r = sum(1 for x in ub_p if x == r)
+        match_r = sum(1 for x in ub_p if x == r)
+        compat = f"{{{r}}}" if r <= 1 else f"{{{r - 2}, {r}}}"
         print(f"    Rank {r} ({len(vals):2d} curves): mean U_Slepian = {np.mean(vals):.3f} "
-              f"[{np.min(vals):.3f}, {np.max(vals):.3f}] | exact parity-bound = {exact_r}/{len(vals)}")
+              f"[{np.min(vals):.3f}, {np.max(vals):.3f}] | parity-UB == {r}: {match_r}/{len(vals)} (compatible ranks: {compat})")
 
     # ------------------------------------------------------------------
     # PART 2B: Unbiased 200-Curve Semistable Pool — Bochner-Slepian vs Mestre-Nagao
@@ -468,9 +487,13 @@ def main():
             "part1_cubic_pool3": part1_results,
             "part2a_curated52": {
                 "X_cert": X_cert,
-                "valid_bounds": valid_bounds,
+                "assumptions": "GRH for L(s, E) + compact support (exact p > X tail = 0) + numerical quadrature enclosure",
+                "eps_quad_enclosure": round(eps_quad, 7),
+                "valid_grh_upper_bounds": valid_bounds,
                 "total_curves": len(CURATED_ELLIPTIC_CURVES),
-                "exact_parity_pinned": exact_tight,
+                "parity_ub_matched_catalog_rank": matched_catalog,
+                "uniquely_determined_r_0_1": uniquely_pinned_01,
+                "matched_from_above_r_2_3_needs_lower_bound": matched_from_above_23,
             },
             "part2b_unbiased200": {
                 "rank_counts": r_counts,

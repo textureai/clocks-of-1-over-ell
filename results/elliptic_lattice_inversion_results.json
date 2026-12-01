@@ -347,5 +347,39 @@
         }
       }
     }
+  },
+  "p29_interference_ablation_T25": {
+    "baseline_no_oracle": {
+      "p29_exact": 0,
+      "p29_within1": 6,
+      "p29_mae": 3.05,
+      "p23_exact": 15,
+      "all10_exact": 166,
+      "all10_pct": 83.0
+    },
+    "reveal_only_a31": {
+      "p29_exact": 12,
+      "p29_within1": 16,
+      "p29_mae": 0.7,
+      "p23_exact": 17,
+      "all10_exact": 181,
+      "all10_pct": 90.5
+    },
+    "reveal_only_a37": {
+      "p29_exact": 5,
+      "p29_within1": 11,
+      "p29_mae": 1.35,
+      "p23_exact": 20,
+      "all10_exact": 185,
+      "all10_pct": 92.5
+    },
+    "reveal_a31_and_a37": {
+      "p29_exact": 17,
+      "p29_within1": 20,
+      "p29_mae": 0.15,
+      "p23_exact": 17,
+      "all10_exact": 185,
+      "all10_pct": 92.5
+    }
   }
 }

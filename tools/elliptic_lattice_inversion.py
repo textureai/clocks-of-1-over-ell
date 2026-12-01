@@ -408,6 +408,91 @@ def main():
         print(f"  {p:>4d} {lsize:>6d} | {c20_3:>6d}/20 {c20_4:>7d}/20 {c20_4 - c20_3:>+6d} | "
               f"{c25_3:>6d}/20 {c25_4:>7d}/20 {c25_4 - c25_3:>+6d}")
 
+    # Clean falsifiable test for p = 29 failure at T = 25: reveal ONLY true a_31 (and compare a_37, {31,37})
+    print("\nFalsifiable p=29 interference ablation at T = 25.0 (holding all else fixed):")
+    win25 = DualWindowT(25.0)
+    u_grid25 = np.linspace(0.35, math.log(int(primes_fit[-1])) + 0.15, 420)
+    K_mat25 = np.column_stack([win25.kernel_atom(u_grid25, int(p), 1) for p in primes_fit])
+    gram25 = K_mat25.T @ K_mat25
+    reg25 = 1e-4 * float(np.mean(np.diag(gram25)))
+    # Collect true a_31, a_37 for the 20 curves
+    extra_true = {}
+    for cd, idx in zip(curves_data, curve_indices):
+        lbl, ainvs, N_E, w_E, r = CURATED_ELLIPTIC_CURVES[idx]
+        extra_true[cd["label"]] = {31: elliptic_ap(ainvs, 31), 37: elliptic_ap(ainvs, 37)}
+
+    p29_ablation = {}
+    for oracle_ps, tag in [([], "baseline_no_oracle"), ([31], "reveal_only_a31"),
+                           ([37], "reveal_only_a37"), ([31, 37], "reveal_a31_and_a37")]:
+        hits29, w1_29, errs29, hits23, tot10 = 0, 0, [], 0, 0
+        for cd in curves_data:
+            N_E, rank, zeros = cd["N_E"], cd["rank"], cd["zeros"]
+            Y = win25.eval_Y_from_zeros(u_grid25, N_E, rank, zeros)
+            lookup = _build_atom_lookup(win25, u_grid25, primes_fit, N_E, int(primes_fit[-1]), True)
+            for op in oracle_ps:
+                v_tr = extra_true[cd["label"]][op]
+                vec_tr = _prime_harmonic_contribution(win25, u_grid25, op, N_E, v_tr, int(primes_fit[-1]), True)
+                lookup[op] = (np.array([v_tr], dtype=np.int64), np.array([vec_tr], dtype=np.float64))
+            bg = np.zeros_like(u_grid25)
+            for p_np in primes_fit:
+                p = int(p_np)
+                if N_E % p != 0 and p * p <= int(primes_fit[-1]):
+                    bg += (-float(p)) * win25.kernel_atom(u_grid25, p, 2)
+            a_init = np.linalg.solve(gram25 + reg25 * np.eye(len(primes_fit)), K_mat25.T @ (Y - bg))
+            cur_idx = {int(p): int(np.argmin(np.abs(lookup[int(p)][0] - a_init[i]))) for i, p in enumerate(primes_fit)}
+            model = sum(lookup[int(p)][1][cur_idx[int(p)]] for p in primes_fit)
+            res = Y - model
+            p_list = [int(p) for p in primes_fit]
+            for _ in range(8):
+                changed = False
+                for p in p_list:
+                    vals, vecs = lookup[p]
+                    if len(vals) <= 1:
+                        continue
+                    rw = res + vecs[cur_idx[p]]
+                    bj = int(np.argmin(np.sum((rw[None, :] - vecs) ** 2, axis=1)))
+                    if bj != cur_idx[p]:
+                        res = rw - vecs[bj]
+                        cur_idx[p] = bj
+                        changed = True
+                for k in range(len(p_list) - 1):
+                    p1, p2 = p_list[k], p_list[k + 1]
+                    v1, m1 = lookup[p1]
+                    v2, m2 = lookup[p2]
+                    if len(v1) * len(v2) <= 1 or math.log(p2 / p1) > 0.75:
+                        continue
+                    rw = res + m1[cur_idx[p1]] + m2[cur_idx[p2]]
+                    r1, r2 = m1 @ rw, m2 @ rw
+                    n1, n2 = np.sum(m1 * m1, axis=1), np.sum(m2 * m2, axis=1)
+                    sse = (n1[:, None] - 2.0 * r1[:, None]) + (n2[None, :] - 2.0 * r2[None, :]) + 2.0 * (m1 @ m2.T)
+                    j1, j2 = divmod(int(np.argmin(sse)), len(v2))
+                    if j1 != cur_idx[p1] or j2 != cur_idx[p2]:
+                        res = rw - m1[j1] - m2[j2]
+                        cur_idx[p1], cur_idx[p2] = j1, j2
+                        changed = True
+                if not changed:
+                    break
+            for p_np in primes_target:
+                pi = int(p_np)
+                pred = int(lookup[pi][0][cur_idx[pi]])
+                if pred == cd["true_ap"][pi]:
+                    tot10 += 1
+                    if pi == 29:
+                        hits29 += 1
+                    elif pi == 23:
+                        hits23 += 1
+                if pi == 29:
+                    e29 = abs(pred - cd["true_ap"][29])
+                    errs29.append(e29)
+                    if e29 <= 1:
+                        w1_29 += 1
+        p29_ablation[tag] = {
+            "p29_exact": hits29, "p29_within1": w1_29, "p29_mae": round(float(np.mean(errs29)), 3),
+            "p23_exact": hits23, "all10_exact": tot10, "all10_pct": round(0.5 * tot10, 2),
+        }
+        print(f"  {tag:<22}: p=29 exact={hits29:2d}/20 (within +-1: {w1_29:2d}/20, MAE={np.mean(errs29):.2f}) | "
+              f"p=23={hits23:2d}/20 | all10={tot10:3d}/200 ({0.5*tot10:.1f}%)")
+
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out_path = os.path.join(root, "results", "elliptic_lattice_inversion_results.json")
     with open(out_path, "w") as f:
@@ -416,6 +501,7 @@ def main():
             "primes_target": primes_target.tolist(),
             "T_list": T_list,
             "summary_by_T": summary_by_T,
+            "p29_interference_ablation_T25": p29_ablation,
         }, f, indent=2)
     print(f"\nSaved -> {out_path}")
 
