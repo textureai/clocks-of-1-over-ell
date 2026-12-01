@@ -1,0 +1,164 @@
+{
+  "N_max": 1200000,
+  "n_multiplets": 15,
+  "multiplet_sizes": {
+    "3": 4,
+    "4": 10,
+    "5": 1
+  },
+  "n_unique_fields": 57,
+  "n_pairs": 82,
+  "arg_principle_counts_verified": "57/57",
+  "joint_vs_pairwise_by_T": [
+    {
+      "T_height": 6.0,
+      "n_multiplets": 15,
+      "joint_exact_partition_rate_pooled": 0.3867,
+      "pairwise_exact_partition_rate_pooled": 0.1867,
+      "joint_partition_multiplet_mean_se": [
+        0.3767,
+        0.0473
+      ],
+      "pairwise_partition_multiplet_mean_se": [
+        0.1867,
+        0.0471
+      ],
+      "partition_gain_joint_minus_pair_mean_se": [
+        0.19,
+        0.0431
+      ],
+      "pairwise_cocycle_violation_rate": 0.6778,
+      "joint_cocycle_violation_rate": 0.0,
+      "all_equal_false_dist_prime_rate_joint": 0.4306,
+      "all_equal_false_dist_prime_rate_pair": 0.6806,
+      "null_2mod3_FPR_joint": 0.3556,
+      "null_2mod3_FPR_pair_edge": 0.3641,
+      "edge_precision_joint": 0.6226,
+      "edge_recall_joint": 0.5523,
+      "edge_precision_pair": 0.5385,
+      "edge_recall_pair": 0.4979,
+      "partition_sign_flips_joint": 0,
+      "partition_sign_flips_pair": 0
+    },
+    {
+      "T_height": 10.0,
+      "n_multiplets": 15,
+      "joint_exact_partition_rate_pooled": 0.52,
+      "pairwise_exact_partition_rate_pooled": 0.2933,
+      "joint_partition_multiplet_mean_se": [
+        0.5078,
+        0.0468
+      ],
+      "pairwise_partition_multiplet_mean_se": [
+        0.2867,
+        0.0461
+      ],
+      "partition_gain_joint_minus_pair_mean_se": [
+        0.2211,
+        0.0409
+      ],
+      "pairwise_cocycle_violation_rate": 0.5667,
+      "joint_cocycle_violation_rate": 0.0,
+      "all_equal_false_dist_prime_rate_joint": 0.3611,
+      "all_equal_false_dist_prime_rate_pair": 0.5972,
+      "null_2mod3_FPR_joint": 0.3444,
+      "null_2mod3_FPR_pair_edge": 0.2744,
+      "edge_precision_joint": 0.7466,
+      "edge_recall_joint": 0.6904,
+      "edge_precision_pair": 0.6872,
+      "edge_recall_pair": 0.6527,
+      "partition_sign_flips_joint": 0,
+      "partition_sign_flips_pair": 0
+    },
+    {
+      "T_height": 14.0,
+      "n_multiplets": 15,
+      "joint_exact_partition_rate_pooled": 0.7467,
+      "pairwise_exact_partition_rate_pooled": 0.4,
+      "joint_partition_multiplet_mean_se": [
+        0.7544,
+        0.0344
+      ],
+      "pairwise_partition_multiplet_mean_se": [
+        0.42,
+        0.0559
+      ],
+      "partition_gain_joint_minus_pair_mean_se": [
+        0.3344,
+        0.0542
+      ],
+      "pairwise_cocycle_violation_rate": 0.5222,
+      "joint_cocycle_violation_rate": 0.0,
+      "all_equal_false_dist_prime_rate_joint": 0.4028,
+      "all_equal_false_dist_prime_rate_pair": 0.5694,
+      "null_2mod3_FPR_joint": 0.2222,
+      "null_2mod3_FPR_pair_edge": 0.2633,
+      "edge_precision_joint": 0.8439,
+      "edge_recall_joint": 0.8368,
+      "edge_precision_pair": 0.7254,
+      "edge_recall_pair": 0.7406,
+      "partition_sign_flips_joint": 0,
+      "partition_sign_flips_pair": 0
+    },
+    {
+      "T_height": 18.0,
+      "n_multiplets": 15,
+      "joint_exact_partition_rate_pooled": 0.72,
+      "pairwise_exact_partition_rate_pooled": 0.5733,
+      "joint_partition_multiplet_mean_se": [
+        0.7311,
+        0.0417
+      ],
+      "pairwise_partition_multiplet_mean_se": [
+        0.5844,
+        0.0409
+      ],
+      "partition_gain_joint_minus_pair_mean_se": [
+        0.1467,
+        0.0397
+      ],
+      "pairwise_cocycle_violation_rate": 0.3444,
+      "joint_cocycle_violation_rate": 0.0,
+      "all_equal_false_dist_prime_rate_joint": 0.2361,
+      "all_equal_false_dist_prime_rate_pair": 0.4028,
+      "null_2mod3_FPR_joint": 0.2556,
+      "null_2mod3_FPR_pair_edge": 0.1581,
+      "edge_precision_joint": 0.8511,
+      "edge_recall_joint": 0.8368,
+      "edge_precision_pair": 0.8263,
+      "edge_recall_pair": 0.8159,
+      "partition_sign_flips_joint": 0,
+      "partition_sign_flips_pair": 0
+    }
+  ],
+  "mislabeled_record_localizer_by_T": [
+    {
+      "T_height": 10.0,
+      "corrupted_trials": 144,
+      "exact_single_record_pinpointed": 102,
+      "pinpoint_accuracy": 0.7083,
+      "clean_multiplet_prime_checks": 38,
+      "clean_false_alarms": 11,
+      "clean_false_alarm_rate": 0.2895
+    },
+    {
+      "T_height": 14.0,
+      "corrupted_trials": 144,
+      "exact_single_record_pinpointed": 144,
+      "pinpoint_accuracy": 1.0,
+      "clean_multiplet_prime_checks": 38,
+      "clean_false_alarms": 0,
+      "clean_false_alarm_rate": 0.0
+    },
+    {
+      "T_height": 18.0,
+      "corrupted_trials": 144,
+      "exact_single_record_pinpointed": 144,
+      "pinpoint_accuracy": 1.0,
+      "clean_multiplet_prime_checks": 38,
+      "clean_false_alarms": 0,
+      "clean_false_alarm_rate": 0.0
+    }
+  ],
+  "total_wall_sec": 51.65
+}

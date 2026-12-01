@@ -214,10 +214,51 @@ def test_exp7_invert_equal_conductor():
           f"T=22: 70/70 1st-prime+sign, 91.8% precision, 91.4% recall)")
 
 
+def test_exp8_multiplet_joint_decoder():
+    d = load_json("results/multiplet_joint_decoder_results.json")
+    assert d["n_multiplets"] == 15
+    assert d["arg_principle_counts_verified"] == "57/57"
+    by_T = {r["T_height"]: r for r in d["joint_vs_pairwise_by_T"]}
+    assert by_T[10.0]["partition_gain_joint_minus_pair_mean_se"][0] > 0.15
+    assert by_T[14.0]["partition_gain_joint_minus_pair_mean_se"][0] > 0.25
+    assert by_T[14.0]["joint_cocycle_violation_rate"] == 0.0
+    loc_by_T = {r["T_height"]: r for r in d["mislabeled_record_localizer_by_T"]}
+    assert loc_by_T[14.0]["pinpoint_accuracy"] == 1.0
+    assert loc_by_T[14.0]["clean_false_alarm_rate"] == 0.0
+    print(f"[PASS] Exp 8: Joint multiplet 2-partition decoder (15 multiplets, 57/57 arg-principle verified; "
+          f"T=14: +33.4% partition gain, 144/144 single-mislabel pinpointed, 0/38 clean FAs)")
+
+
+def test_exp9_positivity_scale_test():
+    d = load_json("results/positivity_scale_test_results.json")
+    sat = d["positivity_saturation_exact"]
+    assert sat["saturation_ratio_Rmin_over_Robs"] > 0.75
+    assert abs((sat["observed_comp_Robs"] - sat["positivity_min_required_comp_Rmin"]) - sat["W_TypeI_AFE_0"]) < 1e-4
+    low_band = d["v_vs_w_scale_test"]["bands"][0]["by_U"]
+    for row in low_band:
+        assert row["frac_pos_comp_in_v_0p35_0p65"] > 0.90
+    print(f"[PASS] Exp 9: Positivity near-saturation ({100*sat['saturation_ratio_Rmin_over_Robs']:.1f}%, excess={sat['W_TypeI_AFE_0']:.4f}) "
+          f"& v=log(p)/log(N) scale test (>91% in v=[0.35,0.65] across all U in Low-N)")
+
+
+def test_exp10_two_pass_cascade():
+    d = load_json("results/two_pass_low_zero_search_results.json")
+    assert d["unseen_pool_offset"] == 450 and d["pool_size"] == 200
+    assert d["arg_principle_counts_verified"] == "200/200"
+    strat = {s["strategy"]: s for s in d["strategies"]}
+    casc = [s for s in d["strategies"] if "Cascade" in s["strategy"]][0]
+    fast = [s for s in d["strategies"] if "Fast" in s["strategy"]][0]
+    assert casc["recall"] >= 0.90
+    assert casc["recall"] > fast["recall"] + 0.15
+    assert casc["afe_calls_saved_pct"] == 90.0
+    print(f"[PASS] Exp 10: Frozen 2-pass cascade on unseen [2.94M, 8.56M] (200/200 arg-principle verified; "
+          f"cascade={100*casc['recall']:.0f}% vs fast={100*fast['recall']:.0f}%, 90% AFE saved)")
+
+
 def main():
-    print("=" * 82)
+    print("=" * 84)
     print("RUNNING END-TO-END VERIFICATION SUITE FOR CLOCKS OF 1/l")
-    print("=" * 82)
+    print("=" * 84)
     test_tool1_faddeeva_superres()
     test_tool2_blackbox_conductor_rank()
     test_tool3_missed_zero_radar()
@@ -230,9 +271,12 @@ def main():
     test_exp5_type1_type2_p3_shape()
     test_exp6_crossed_X_U_triage()
     test_exp7_invert_equal_conductor()
-    print("=" * 82)
-    print("ALL 12 VERIFICATION SUITES PASSED")
-    print("=" * 82)
+    test_exp8_multiplet_joint_decoder()
+    test_exp9_positivity_scale_test()
+    test_exp10_two_pass_cascade()
+    print("=" * 84)
+    print("ALL 15 VERIFICATION SUITES PASSED")
+    print("=" * 84)
 
 
 if __name__ == "__main__":

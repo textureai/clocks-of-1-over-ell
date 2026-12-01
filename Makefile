@@ -35,6 +35,9 @@ run-all:
 	python3 tools/type1_type2_p3_shape_test.py
 	python3 tools/crossed_X_U_triage_study.py
 	python3 tools/invert_equal_conductor_pairs.py
+	python3 tools/multiplet_joint_decoder.py
+	python3 tools/positivity_scale_test.py
+	python3 tools/two_pass_low_zero_search.py
 
 run-followups:
 	python3 tools/equal_conductor_pairs.py
@@ -44,6 +47,9 @@ run-followups:
 	python3 tools/type1_type2_p3_shape_test.py
 	python3 tools/crossed_X_U_triage_study.py
 	python3 tools/invert_equal_conductor_pairs.py
+	python3 tools/multiplet_joint_decoder.py
+	python3 tools/positivity_scale_test.py
+	python3 tools/two_pass_low_zero_search.py
 
 test:
 	python3 tests/test_suite.py
