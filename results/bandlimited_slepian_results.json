@@ -1,0 +1,291 @@
+{
+  "identity_checks": [
+    {
+      "label": "11a1",
+      "rank": 0,
+      "U_prime": 3.2e-05,
+      "U_zeros": 1.8e-05,
+      "abs_diff": 1.48e-05
+    },
+    {
+      "label": "37a1",
+      "rank": 1,
+      "U_prime": 1.000048,
+      "U_zeros": 1.000032,
+      "abs_diff": 1.65e-05
+    },
+    {
+      "label": "389a1",
+      "rank": 2,
+      "U_prime": 2.00013,
+      "U_zeros": 2.000107,
+      "abs_diff": 2.27e-05
+    },
+    {
+      "label": "5077a1",
+      "rank": 3,
+      "U_prime": 3.000299,
+      "U_zeros": 3.000272,
+      "abs_diff": 2.62e-05
+    }
+  ],
+  "part1_cubic_pool3": {
+    "50": {
+      "TruncGauss(U=2.66)": {
+        "spearman": 0.8606,
+        "top20_recall": 9,
+        "top40_capture": 13
+      },
+      "TruncGauss-Wide(4.11)": {
+        "spearman": 0.8918,
+        "top20_recall": 11,
+        "top40_capture": 15
+      },
+      "Bochner-Fejer": {
+        "spearman": 0.8362,
+        "top20_recall": 8,
+        "top40_capture": 11
+      },
+      "Bochner-Bohman": {
+        "spearman": 0.6859,
+        "top20_recall": 7,
+        "top40_capture": 10
+      },
+      "Bochner-Slepian(1.4)": {
+        "spearman": 0.678,
+        "top20_recall": 7,
+        "top40_capture": 10
+      },
+      "Direct-Slepian(1.8)": {
+        "spearman": 0.8172,
+        "top20_recall": 8,
+        "top40_capture": 12
+      }
+    },
+    "100": {
+      "TruncGauss(U=3.13)": {
+        "spearman": 0.9212,
+        "top20_recall": 11,
+        "top40_capture": 17
+      },
+      "TruncGauss-Wide(4.84)": {
+        "spearman": 0.9468,
+        "top20_recall": 14,
+        "top40_capture": 19
+      },
+      "Bochner-Fejer": {
+        "spearman": 0.8997,
+        "top20_recall": 11,
+        "top40_capture": 16
+      },
+      "Bochner-Bohman": {
+        "spearman": 0.7833,
+        "top20_recall": 7,
+        "top40_capture": 11
+      },
+      "Bochner-Slepian(1.4)": {
+        "spearman": 0.778,
+        "top20_recall": 7,
+        "top40_capture": 11
+      },
+      "Direct-Slepian(1.8)": {
+        "spearman": 0.886,
+        "top20_recall": 9,
+        "top40_capture": 15
+      }
+    },
+    "300": {
+      "TruncGauss(U=3.88)": {
+        "spearman": 0.9787,
+        "top20_recall": 18,
+        "top40_capture": 20
+      },
+      "TruncGauss-Wide(5.99)": {
+        "spearman": 0.9692,
+        "top20_recall": 17,
+        "top40_capture": 20
+      },
+      "Bochner-Fejer": {
+        "spearman": 0.9708,
+        "top20_recall": 17,
+        "top40_capture": 20
+      },
+      "Bochner-Bohman": {
+        "spearman": 0.8793,
+        "top20_recall": 9,
+        "top40_capture": 14
+      },
+      "Bochner-Slepian(1.4)": {
+        "spearman": 0.8749,
+        "top20_recall": 10,
+        "top40_capture": 14
+      },
+      "Direct-Slepian(1.8)": {
+        "spearman": 0.9562,
+        "top20_recall": 15,
+        "top40_capture": 20
+      }
+    },
+    "1000": {
+      "TruncGauss(U=4.70)": {
+        "spearman": 0.9901,
+        "top20_recall": 19,
+        "top40_capture": 20
+      },
+      "TruncGauss-Wide(7.25)": {
+        "spearman": 0.9198,
+        "top20_recall": 18,
+        "top40_capture": 20
+      },
+      "Bochner-Fejer": {
+        "spearman": 0.9893,
+        "top20_recall": 19,
+        "top40_capture": 20
+      },
+      "Bochner-Bohman": {
+        "spearman": 0.9436,
+        "top20_recall": 14,
+        "top40_capture": 20
+      },
+      "Bochner-Slepian(1.4)": {
+        "spearman": 0.94,
+        "top20_recall": 13,
+        "top40_capture": 20
+      },
+      "Direct-Slepian(1.8)": {
+        "spearman": 0.9894,
+        "top20_recall": 20,
+        "top40_capture": 20
+      }
+    }
+  },
+  "part2a_curated52": {
+    "X_cert": 3000,
+    "valid_bounds": 52,
+    "total_curves": 52,
+    "exact_parity_pinned": 52
+  },
+  "part2b_unbiased200": {
+    "rank_counts": {
+      "0": 61,
+      "1": 107,
+      "2": 30,
+      "3": 2
+    },
+    "n_rank_ge2": 32,
+    "K_budget": 32,
+    "results": {
+      "100": {
+        "Mestre-Nagao S1": {
+          "spearman": 0.8629,
+          "topK_recall": 30,
+          "valid_ub": null
+        },
+        "Mestre-Nagao S2": {
+          "spearman": 0.8699,
+          "topK_recall": 31,
+          "valid_ub": null
+        },
+        "TruncGauss(0.68*L)": {
+          "spearman": 0.8646,
+          "topK_recall": 32,
+          "valid_ub": null
+        },
+        "Bochner-Fejer": {
+          "spearman": 0.8497,
+          "topK_recall": 32,
+          "valid_ub": 200
+        },
+        "Bochner-Bohman": {
+          "spearman": 0.774,
+          "topK_recall": 32,
+          "valid_ub": 200
+        },
+        "Bochner-Slepian(1.6)": {
+          "spearman": 0.7451,
+          "topK_recall": 32,
+          "valid_ub": 200
+        },
+        "Direct-Slepian(1.8)": {
+          "spearman": 0.8407,
+          "topK_recall": 32,
+          "valid_ub": null
+        }
+      },
+      "500": {
+        "Mestre-Nagao S1": {
+          "spearman": 0.8982,
+          "topK_recall": 31,
+          "valid_ub": null
+        },
+        "Mestre-Nagao S2": {
+          "spearman": 0.8997,
+          "topK_recall": 30,
+          "valid_ub": null
+        },
+        "TruncGauss(0.68*L)": {
+          "spearman": 0.9027,
+          "topK_recall": 32,
+          "valid_ub": null
+        },
+        "Bochner-Fejer": {
+          "spearman": 0.9029,
+          "topK_recall": 32,
+          "valid_ub": 200
+        },
+        "Bochner-Bohman": {
+          "spearman": 0.8631,
+          "topK_recall": 32,
+          "valid_ub": 200
+        },
+        "Bochner-Slepian(1.6)": {
+          "spearman": 0.8356,
+          "topK_recall": 32,
+          "valid_ub": 200
+        },
+        "Direct-Slepian(1.8)": {
+          "spearman": 0.8885,
+          "topK_recall": 32,
+          "valid_ub": null
+        }
+      },
+      "2000": {
+        "Mestre-Nagao S1": {
+          "spearman": 0.8999,
+          "topK_recall": 32,
+          "valid_ub": null
+        },
+        "Mestre-Nagao S2": {
+          "spearman": 0.8949,
+          "topK_recall": 32,
+          "valid_ub": null
+        },
+        "TruncGauss(0.68*L)": {
+          "spearman": 0.9029,
+          "topK_recall": 32,
+          "valid_ub": null
+        },
+        "Bochner-Fejer": {
+          "spearman": 0.9029,
+          "topK_recall": 32,
+          "valid_ub": 200
+        },
+        "Bochner-Bohman": {
+          "spearman": 0.8883,
+          "topK_recall": 32,
+          "valid_ub": 200
+        },
+        "Bochner-Slepian(1.6)": {
+          "spearman": 0.8883,
+          "topK_recall": 32,
+          "valid_ub": 200
+        },
+        "Direct-Slepian(1.8)": {
+          "spearman": 0.9029,
+          "topK_recall": 32,
+          "valid_ub": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "n_isolated_records": 36,
+  "n_cubic": 20,
+  "n_elliptic": 16,
+  "total_trials": 180,
+  "total_correct": 179,
+  "overall_accuracy": 0.9944,
+  "clean_false_alarm_rate": 0.0,
+  "family_accuracy": {
+    "cubic": 1.0,
+    "elliptic": 0.9875
+  },
+  "confusion_matrix": {
+    "CLEAN": {
+      "CLEAN": 36,
+      "CONDUCTOR_ERROR": 0,
+      "PRIME_AP_ERROR": 0,
+      "DELETED_ZERO": 0,
+      "DISPLACED_ZERO": 0
+    },
+    "CONDUCTOR_ERROR": {
+      "CLEAN": 0,
+      "CONDUCTOR_ERROR": 36,
+      "PRIME_AP_ERROR": 0,
+      "DELETED_ZERO": 0,
+      "DISPLACED_ZERO": 0
+    },
+    "PRIME_AP_ERROR": {
+      "CLEAN": 0,
+      "CONDUCTOR_ERROR": 0,
+      "PRIME_AP_ERROR": 35,
+      "DELETED_ZERO": 0,
+      "DISPLACED_ZERO": 1
+    },
+    "DELETED_ZERO": {
+      "CLEAN": 0,
+      "CONDUCTOR_ERROR": 0,
+      "PRIME_AP_ERROR": 0,
+      "DELETED_ZERO": 36,
+      "DISPLACED_ZERO": 0
+    },
+    "DISPLACED_ZERO": {
+      "CLEAN": 0,
+      "CONDUCTOR_ERROR": 0,
+      "PRIME_AP_ERROR": 0,
+      "DELETED_ZERO": 0,
+      "DISPLACED_ZERO": 36
+    }
+  },
+  "localization": {
+    "conductor_median_rel_err": 0.00256,
+    "prime_exact_pinpoint": "35/36",
+    "prime_median_da_err": 0.017,
+    "deleted_localized_0p05": "36/36",
+    "deleted_median_t_err": 0.00552,
+    "displaced_localized_0p10": "36/36",
+    "displaced_sign_ok": "36/36",
+    "displaced_median_delta_err": 0.0
+  }
+}

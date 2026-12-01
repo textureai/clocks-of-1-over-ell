@@ -255,6 +255,59 @@ def test_exp10_two_pass_cascade():
           f"cascade={100*casc['recall']:.0f}% vs fast={100*fast['recall']:.0f}%, 90% AFE saved)")
 
 
+def test_exp11_adaptive_afe():
+    d = load_json("results/adaptive_afe_results.json")
+    assert d["n_fields"] == 60
+    assert d["totals"]["coarse_radar"]["complete"] == 60
+    assert d["totals"]["valley_radar"]["complete"] == 60
+    assert d["speedups"]["coarse_radar_vs_uniform_evals"] > 2.3
+    assert d["speedups"]["coarse_radar_vs_blind_evals"] > 1.05
+    ts = d["tight_subset"]
+    assert ts["evals_coarse_radar"] < ts["evals_blind"]
+    print(f"[PASS] Exp 11 (Thread A): Adaptive AFE zero-finder (60/60 certified; Coarse+Radar "
+          f"{d['speedups']['coarse_radar_vs_uniform_evals']:.2f}x fewer evals vs uniform, "
+          f"{ts['evals_blind']/ts['evals_coarse_radar']:.2f}x vs blind bisect on tight pairs)")
+
+
+def test_exp12_bandlimited_slepian():
+    d = load_json("results/bandlimited_slepian_results.json")
+    for chk in d["identity_checks"]:
+        assert chk["abs_diff"] < 1e-3
+    assert d["part2a_curated52"]["valid_bounds"] == 52
+    assert d["part2a_curated52"]["exact_parity_pinned"] == 52
+    r100 = d["part2b_unbiased200"]["results"]["100"]
+    assert r100["Bochner-Fejer"]["topK_recall"] == d["part2b_unbiased200"]["n_rank_ge2"]
+    assert r100["Bochner-Slepian(1.6)"]["valid_ub"] == 200
+    assert d["part1_cubic_pool3"]["1000"]["Direct-Slepian(1.8)"]["top20_recall"] == 20
+    print(f"[PASS] Exp 12 (Thread B): Strictly bandlimited Slepian/Bochner filters (52/52 exact rank bounds, "
+          f"32/32 elliptic rank>=2 recall at X=100, 20/20 Pool-3 recall for Direct-Slepian at X=1000)")
+
+
+def test_exp13_single_record_auditor():
+    d = load_json("results/single_record_fault_auditor_results.json")
+    assert d["n_isolated_records"] == 36 and d["total_trials"] == 180
+    assert d["overall_accuracy"] >= 0.98
+    assert d["clean_false_alarm_rate"] == 0.0
+    assert d["family_accuracy"]["cubic"] == 1.0
+    print(f"[PASS] Exp 13 (Thread C): Single-record orthogonal fault classifier ({d['total_correct']}/{d['total_trials']} = "
+          f"{100*d['overall_accuracy']:.1f}%, 0/36 clean FAs, 35/36 exact prime pinpointed, no twins needed)")
+
+
+def test_exp14_elliptic_lattice_inversion():
+    d = load_json("results/elliptic_lattice_inversion_results.json")
+    assert d["n_curves"] == 20
+    t25 = d["summary_by_T"]["25.0"]
+    m1 = t25["1. Linear Matched Filter + Rounding"]
+    m3 = t25["3. Lattice Search (m=1 linear only)"]
+    m4 = t25["4. Lattice Search + Nonlinear p^m Coupling"]
+    assert m4["exact_pct"] > 80.0
+    assert m4["p_le_19_exact_pct"] > 90.0
+    assert m4["exact_pct"] - m3["exact_pct"] > 20.0
+    print(f"[PASS] Exp 14 (Thread D): Elliptic-curve integer-lattice inversion at T=25 "
+          f"({m4['exact']}/{m4['total']} = {m4['exact_pct']:.1f}%, p<=19: {m4['p_le_19_exact_pct']:.1f}% vs "
+          f"{m3['p_le_19_exact_pct']:.1f}% without p^m coupling, MAE={m4['mae']:.3f})")
+
+
 def main():
     print("=" * 84)
     print("RUNNING END-TO-END VERIFICATION SUITE FOR CLOCKS OF 1/l")
@@ -274,8 +327,12 @@ def main():
     test_exp8_multiplet_joint_decoder()
     test_exp9_positivity_scale_test()
     test_exp10_two_pass_cascade()
+    test_exp11_adaptive_afe()
+    test_exp12_bandlimited_slepian()
+    test_exp13_single_record_auditor()
+    test_exp14_elliptic_lattice_inversion()
     print("=" * 84)
-    print("ALL 15 VERIFICATION SUITES PASSED")
+    print("ALL 19 VERIFICATION SUITES PASSED")
     print("=" * 84)
 
 
