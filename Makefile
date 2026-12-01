@@ -32,12 +32,18 @@ run-all:
 	python3 tools/baseline_and_edge_refinements.py
 	python3 tools/blind_auditor_benchmark.py
 	python3 tools/solver_budget_study.py
+	python3 tools/type1_type2_p3_shape_test.py
+	python3 tools/crossed_X_U_triage_study.py
+	python3 tools/invert_equal_conductor_pairs.py
 
 run-followups:
 	python3 tools/equal_conductor_pairs.py
 	python3 tools/baseline_and_edge_refinements.py
 	python3 tools/blind_auditor_benchmark.py
 	python3 tools/solver_budget_study.py
+	python3 tools/type1_type2_p3_shape_test.py
+	python3 tools/crossed_X_U_triage_study.py
+	python3 tools/invert_equal_conductor_pairs.py
 
 test:
 	python3 tests/test_suite.py

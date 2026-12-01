@@ -125,12 +125,24 @@
         "top50_overlap_with_orig": 48
       }
     },
-    "top50_movers_from_ramified_p3": {
+    "top50_movers_from_ramified_p3_alone": {
+      "stayed": 49,
       "entered": [
         906
       ],
       "exited": [
         478
+      ]
+    },
+    "top50_movers_cumulative_from_orig": {
+      "stayed": 48,
+      "entered": [
+        906,
+        1190
+      ],
+      "exited": [
+        478,
+        975
       ]
     }
   }

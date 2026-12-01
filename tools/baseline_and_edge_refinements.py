@@ -270,11 +270,13 @@ def test_prime_powers_and_ramified_p3(data_dir: str = "data_clocks", U: float = 
             "top50_overlap_with_orig": len(t50 & top50_orig),
         }
 
-    # Specifically identify which Type I fields moved in top-50 when p=3 is added!
+    # Specifically identify which fields moved in top-50 from ramified p=3 alone vs cumulative from orig!
     top50_no_p3 = set(sorted(x1_maps["2_plus_higher_pm"], key=lambda b: x1_maps["2_plus_higher_pm"][b])[:50])
     top50_full = set(sorted(x1_maps["3_full_plus_ram_p3"], key=lambda b: x1_maps["3_full_plus_ram_p3"][b])[:50])
-    entered = sorted(top50_full - top50_no_p3)
-    exited = sorted(top50_no_p3 - top50_full)
+    entered_p3 = sorted(top50_full - top50_no_p3)
+    exited_p3 = sorted(top50_no_p3 - top50_full)
+    entered_cum = sorted(top50_full - top50_orig)
+    exited_cum = sorted(top50_orig - top50_full)
 
     return {
         "n_fields": nb,
@@ -283,7 +285,16 @@ def test_prime_powers_and_ramified_p3(data_dir: str = "data_clocks", U: float = 
         "ramified_p3_type1_central_shift_H1": round(float(h0_shifts_p3_type1[0]), 5),
         "ramified_p3_type1_count": len(h0_shifts_p3_type1),
         "config_comparison": summary,
-        "top50_movers_from_ramified_p3": {"entered": entered, "exited": exited},
+        "top50_movers_from_ramified_p3_alone": {
+            "stayed": len(top50_full & top50_no_p3),
+            "entered": entered_p3,
+            "exited": exited_p3,
+        },
+        "top50_movers_cumulative_from_orig": {
+            "stayed": len(top50_full & top50_orig),
+            "entered": entered_cum,
+            "exited": exited_cum,
+        },
     }
 
 
@@ -323,8 +334,10 @@ def main():
     for k, v in p_res["config_comparison"].items():
         print(f"    {k:<22} {v['W_emp_0']:>10.4f} {v['W_se_0']:>8.4f} "
               f"{v['top20_overlap_with_orig']:>9d}/20 {v['top50_overlap_with_orig']:>9d}/50")
-    print(f"    Top-50 rank movers from ramified p=3: entered={p_res['top50_movers_from_ramified_p3']['entered']}, "
-          f"exited={p_res['top50_movers_from_ramified_p3']['exited']}")
+    m_p3 = p_res["top50_movers_from_ramified_p3_alone"]
+    m_cm = p_res["top50_movers_cumulative_from_orig"]
+    print(f"    Top-50 movers from ramified p=3 alone ({m_p3['stayed']}/50 stayed): entered={m_p3['entered']}, exited={m_p3['exited']}")
+    print(f"    Top-50 movers cumulative from orig    ({m_cm['stayed']}/50 stayed): entered={m_cm['entered']}, exited={m_cm['exited']}")
 
     os.makedirs("results", exist_ok=True)
     with open("results/baseline_and_edge_refinements_results.json", "w") as f:

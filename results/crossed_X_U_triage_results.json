@@ -1,0 +1,1635 @@
+{
+  "fresh_pool_offset": 250,
+  "pool_size": 200,
+  "conductor_range": [
+    894348,
+    2934363
+  ],
+  "arg_principle_counts_verified": "200/200",
+  "afe_sec_per_solve": 0.2391,
+  "n_true_bottom10pct_outliers": 20,
+  "x1_p10_threshold": 0.3805,
+  "X_list": [
+    30,
+    100,
+    300,
+    1000,
+    10000,
+    100000
+  ],
+  "U_list": [
+    1.8,
+    2.5,
+    3.2,
+    4.0,
+    5.2,
+    6.8
+  ],
+  "afe_oracle_vs_x1_by_U": {
+    "1.8": {
+      "U": 1.8,
+      "spearman_vs_neg_x1": 0.8166,
+      "recall_by_K": {
+        "K=10": 0.2,
+        "K=20": 0.35,
+        "K=40": 0.65,
+        "K=50": 0.7
+      }
+    },
+    "2.5": {
+      "U": 2.5,
+      "spearman_vs_neg_x1": 0.9369,
+      "recall_by_K": {
+        "K=10": 0.35,
+        "K=20": 0.55,
+        "K=40": 0.9,
+        "K=50": 0.95
+      }
+    },
+    "3.2": {
+      "U": 3.2,
+      "spearman_vs_neg_x1": 0.9835,
+      "recall_by_K": {
+        "K=10": 0.5,
+        "K=20": 0.8,
+        "K=40": 1.0,
+        "K=50": 1.0
+      }
+    },
+    "4.0": {
+      "U": 4.0,
+      "spearman_vs_neg_x1": 0.9941,
+      "recall_by_K": {
+        "K=10": 0.5,
+        "K=20": 0.9,
+        "K=40": 1.0,
+        "K=50": 1.0
+      }
+    },
+    "5.2": {
+      "U": 5.2,
+      "spearman_vs_neg_x1": 0.9954,
+      "recall_by_K": {
+        "K=10": 0.5,
+        "K=20": 0.95,
+        "K=40": 1.0,
+        "K=50": 1.0
+      }
+    },
+    "6.8": {
+      "U": 6.8,
+      "spearman_vs_neg_x1": 0.9944,
+      "recall_by_K": {
+        "K=10": 0.5,
+        "K=20": 0.95,
+        "K=40": 1.0,
+        "K=50": 1.0
+      }
+    }
+  },
+  "crossed_grid": [
+    {
+      "X": 30,
+      "U": 1.8,
+      "triage_sec": 0.0002,
+      "spearman_prime_vs_AFE_same_U": 0.9976,
+      "spearman_prime_vs_neg_x1": 0.7983,
+      "by_K": {
+        "K=10": {
+          "hits": 2,
+          "recall": 0.1,
+          "afe_oracle_recall_same_U": 0.2,
+          "finite_prime_recall_loss": 0.1,
+          "topK_overlap_with_AFE_oracle": 0.8,
+          "disc_per_cpu_min": 50.2
+        },
+        "K=20": {
+          "hits": 6,
+          "recall": 0.3,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 75.3
+        },
+        "K=40": {
+          "hits": 12,
+          "recall": 0.6,
+          "afe_oracle_recall_same_U": 0.65,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 75.3
+        },
+        "K=50": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.7,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.96,
+          "disc_per_cpu_min": 70.3
+        }
+      }
+    },
+    {
+      "X": 30,
+      "U": 2.5,
+      "triage_sec": 0.0002,
+      "spearman_prime_vs_AFE_same_U": 0.9741,
+      "spearman_prime_vs_neg_x1": 0.8635,
+      "by_K": {
+        "K=10": {
+          "hits": 2,
+          "recall": 0.1,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.25,
+          "topK_overlap_with_AFE_oracle": 0.4,
+          "disc_per_cpu_min": 50.2
+        },
+        "K=20": {
+          "hits": 8,
+          "recall": 0.4,
+          "afe_oracle_recall_same_U": 0.55,
+          "finite_prime_recall_loss": 0.15,
+          "topK_overlap_with_AFE_oracle": 0.85,
+          "disc_per_cpu_min": 100.4
+        },
+        "K=40": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": 0.2,
+          "topK_overlap_with_AFE_oracle": 0.85,
+          "disc_per_cpu_min": 87.8
+        },
+        "K=50": {
+          "hits": 15,
+          "recall": 0.75,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.2,
+          "topK_overlap_with_AFE_oracle": 0.78,
+          "disc_per_cpu_min": 75.3
+        }
+      }
+    },
+    {
+      "X": 30,
+      "U": 3.2,
+      "triage_sec": 0.0002,
+      "spearman_prime_vs_AFE_same_U": 0.9294,
+      "spearman_prime_vs_neg_x1": 0.8719,
+      "by_K": {
+        "K=10": {
+          "hits": 2,
+          "recall": 0.1,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.4,
+          "topK_overlap_with_AFE_oracle": 0.2,
+          "disc_per_cpu_min": 50.2
+        },
+        "K=20": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.8,
+          "finite_prime_recall_loss": 0.45,
+          "topK_overlap_with_AFE_oracle": 0.55,
+          "disc_per_cpu_min": 87.8
+        },
+        "K=40": {
+          "hits": 15,
+          "recall": 0.75,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.25,
+          "topK_overlap_with_AFE_oracle": 0.775,
+          "disc_per_cpu_min": 94.1
+        },
+        "K=50": {
+          "hits": 16,
+          "recall": 0.8,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.2,
+          "topK_overlap_with_AFE_oracle": 0.76,
+          "disc_per_cpu_min": 80.3
+        }
+      }
+    },
+    {
+      "X": 30,
+      "U": 4.0,
+      "triage_sec": 0.0002,
+      "spearman_prime_vs_AFE_same_U": 0.8982,
+      "spearman_prime_vs_neg_x1": 0.8753,
+      "by_K": {
+        "K=10": {
+          "hits": 2,
+          "recall": 0.1,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.4,
+          "topK_overlap_with_AFE_oracle": 0.2,
+          "disc_per_cpu_min": 50.2
+        },
+        "K=20": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": 0.55,
+          "topK_overlap_with_AFE_oracle": 0.45,
+          "disc_per_cpu_min": 87.8
+        },
+        "K=40": {
+          "hits": 15,
+          "recall": 0.75,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.25,
+          "topK_overlap_with_AFE_oracle": 0.725,
+          "disc_per_cpu_min": 94.1
+        },
+        "K=50": {
+          "hits": 17,
+          "recall": 0.85,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.15,
+          "topK_overlap_with_AFE_oracle": 0.68,
+          "disc_per_cpu_min": 85.3
+        }
+      }
+    },
+    {
+      "X": 30,
+      "U": 5.2,
+      "triage_sec": 0.0002,
+      "spearman_prime_vs_AFE_same_U": 0.882,
+      "spearman_prime_vs_neg_x1": 0.8756,
+      "by_K": {
+        "K=10": {
+          "hits": 2,
+          "recall": 0.1,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.4,
+          "topK_overlap_with_AFE_oracle": 0.2,
+          "disc_per_cpu_min": 50.2
+        },
+        "K=20": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.6,
+          "topK_overlap_with_AFE_oracle": 0.4,
+          "disc_per_cpu_min": 87.8
+        },
+        "K=40": {
+          "hits": 15,
+          "recall": 0.75,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.25,
+          "topK_overlap_with_AFE_oracle": 0.7,
+          "disc_per_cpu_min": 94.1
+        },
+        "K=50": {
+          "hits": 17,
+          "recall": 0.85,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.15,
+          "topK_overlap_with_AFE_oracle": 0.68,
+          "disc_per_cpu_min": 85.3
+        }
+      }
+    },
+    {
+      "X": 30,
+      "U": 6.8,
+      "triage_sec": 0.0002,
+      "spearman_prime_vs_AFE_same_U": 0.8782,
+      "spearman_prime_vs_neg_x1": 0.8743,
+      "by_K": {
+        "K=10": {
+          "hits": 2,
+          "recall": 0.1,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.4,
+          "topK_overlap_with_AFE_oracle": 0.2,
+          "disc_per_cpu_min": 50.2
+        },
+        "K=20": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.6,
+          "topK_overlap_with_AFE_oracle": 0.4,
+          "disc_per_cpu_min": 87.8
+        },
+        "K=40": {
+          "hits": 15,
+          "recall": 0.75,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.25,
+          "topK_overlap_with_AFE_oracle": 0.7,
+          "disc_per_cpu_min": 94.1
+        },
+        "K=50": {
+          "hits": 17,
+          "recall": 0.85,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.15,
+          "topK_overlap_with_AFE_oracle": 0.66,
+          "disc_per_cpu_min": 85.3
+        }
+      }
+    },
+    {
+      "X": 100,
+      "U": 1.8,
+      "triage_sec": 0.0004,
+      "spearman_prime_vs_AFE_same_U": 1.0,
+      "spearman_prime_vs_neg_x1": 0.8161,
+      "by_K": {
+        "K=10": {
+          "hits": 4,
+          "recall": 0.2,
+          "afe_oracle_recall_same_U": 0.2,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 100.4
+        },
+        "K=20": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 87.8
+        },
+        "K=40": {
+          "hits": 13,
+          "recall": 0.65,
+          "afe_oracle_recall_same_U": 0.65,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 81.6
+        },
+        "K=50": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.7,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 70.3
+        }
+      }
+    },
+    {
+      "X": 100,
+      "U": 2.5,
+      "triage_sec": 0.0004,
+      "spearman_prime_vs_AFE_same_U": 0.9987,
+      "spearman_prime_vs_neg_x1": 0.9301,
+      "by_K": {
+        "K=10": {
+          "hits": 6,
+          "recall": 0.3,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.9,
+          "disc_per_cpu_min": 150.6
+        },
+        "K=20": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.55,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 125.5
+        },
+        "K=40": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.975,
+          "disc_per_cpu_min": 112.9
+        },
+        "K=50": {
+          "hits": 19,
+          "recall": 0.95,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.96,
+          "disc_per_cpu_min": 95.4
+        }
+      }
+    },
+    {
+      "X": 100,
+      "U": 3.2,
+      "triage_sec": 0.0004,
+      "spearman_prime_vs_AFE_same_U": 0.993,
+      "spearman_prime_vs_neg_x1": 0.9703,
+      "by_K": {
+        "K=10": {
+          "hits": 9,
+          "recall": 0.45,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.9,
+          "disc_per_cpu_min": 225.8
+        },
+        "K=20": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.8,
+          "finite_prime_recall_loss": 0.1,
+          "topK_overlap_with_AFE_oracle": 0.9,
+          "disc_per_cpu_min": 175.7
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.9,
+          "disc_per_cpu_min": 125.5
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.94,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 100,
+      "U": 4.0,
+      "triage_sec": 0.0004,
+      "spearman_prime_vs_AFE_same_U": 0.9818,
+      "spearman_prime_vs_neg_x1": 0.9744,
+      "by_K": {
+        "K=10": {
+          "hits": 9,
+          "recall": 0.45,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.8,
+          "disc_per_cpu_min": 225.8
+        },
+        "K=20": {
+          "hits": 17,
+          "recall": 0.85,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.85,
+          "disc_per_cpu_min": 213.3
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.875,
+          "disc_per_cpu_min": 125.5
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.86,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 100,
+      "U": 5.2,
+      "triage_sec": 0.0004,
+      "spearman_prime_vs_AFE_same_U": 0.9654,
+      "spearman_prime_vs_neg_x1": 0.9625,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.7,
+          "disc_per_cpu_min": 250.9
+        },
+        "K=20": {
+          "hits": 17,
+          "recall": 0.85,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.1,
+          "topK_overlap_with_AFE_oracle": 0.8,
+          "disc_per_cpu_min": 213.3
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.825,
+          "disc_per_cpu_min": 125.5
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.86,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 100,
+      "U": 6.8,
+      "triage_sec": 0.0004,
+      "spearman_prime_vs_AFE_same_U": 0.9511,
+      "spearman_prime_vs_neg_x1": 0.9496,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.7,
+          "disc_per_cpu_min": 250.9
+        },
+        "K=20": {
+          "hits": 17,
+          "recall": 0.85,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.1,
+          "topK_overlap_with_AFE_oracle": 0.8,
+          "disc_per_cpu_min": 213.3
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.825,
+          "disc_per_cpu_min": 125.5
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.84,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 300,
+      "U": 1.8,
+      "triage_sec": 0.001,
+      "spearman_prime_vs_AFE_same_U": 1.0,
+      "spearman_prime_vs_neg_x1": 0.8167,
+      "by_K": {
+        "K=10": {
+          "hits": 4,
+          "recall": 0.2,
+          "afe_oracle_recall_same_U": 0.2,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 100.3
+        },
+        "K=20": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 87.8
+        },
+        "K=40": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.65,
+          "finite_prime_recall_loss": -0.05,
+          "topK_overlap_with_AFE_oracle": 0.975,
+          "disc_per_cpu_min": 87.8
+        },
+        "K=50": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.7,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 70.3
+        }
+      }
+    },
+    {
+      "X": 300,
+      "U": 2.5,
+      "triage_sec": 0.001,
+      "spearman_prime_vs_AFE_same_U": 0.9999,
+      "spearman_prime_vs_neg_x1": 0.9376,
+      "by_K": {
+        "K=10": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 175.6
+        },
+        "K=20": {
+          "hits": 11,
+          "recall": 0.55,
+          "afe_oracle_recall_same_U": 0.55,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 138.0
+        },
+        "K=40": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 112.9
+        },
+        "K=50": {
+          "hits": 19,
+          "recall": 0.95,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 95.4
+        }
+      }
+    },
+    {
+      "X": 300,
+      "U": 3.2,
+      "triage_sec": 0.0009,
+      "spearman_prime_vs_AFE_same_U": 0.9987,
+      "spearman_prime_vs_neg_x1": 0.9854,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 250.9
+        },
+        "K=20": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.8,
+          "finite_prime_recall_loss": -0.1,
+          "topK_overlap_with_AFE_oracle": 0.9,
+          "disc_per_cpu_min": 225.8
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.975,
+          "disc_per_cpu_min": 125.5
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.98,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 300,
+      "U": 4.0,
+      "triage_sec": 0.001,
+      "spearman_prime_vs_AFE_same_U": 0.9921,
+      "spearman_prime_vs_neg_x1": 0.9898,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.9,
+          "disc_per_cpu_min": 250.9
+        },
+        "K=20": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.85,
+          "disc_per_cpu_min": 225.8
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.925,
+          "disc_per_cpu_min": 125.5
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.98,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 300,
+      "U": 5.2,
+      "triage_sec": 0.0009,
+      "spearman_prime_vs_AFE_same_U": 0.9612,
+      "spearman_prime_vs_neg_x1": 0.9605,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.9,
+          "disc_per_cpu_min": 250.9
+        },
+        "K=20": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.85,
+          "disc_per_cpu_min": 225.8
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.875,
+          "disc_per_cpu_min": 125.5
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.88,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 300,
+      "U": 6.8,
+      "triage_sec": 0.0009,
+      "spearman_prime_vs_AFE_same_U": 0.9112,
+      "spearman_prime_vs_neg_x1": 0.9116,
+      "by_K": {
+        "K=10": {
+          "hits": 9,
+          "recall": 0.45,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.8,
+          "disc_per_cpu_min": 225.8
+        },
+        "K=20": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.85,
+          "disc_per_cpu_min": 225.8
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.8,
+          "disc_per_cpu_min": 125.5
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.84,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 1000,
+      "U": 1.8,
+      "triage_sec": 0.0037,
+      "spearman_prime_vs_AFE_same_U": 1.0,
+      "spearman_prime_vs_neg_x1": 0.8167,
+      "by_K": {
+        "K=10": {
+          "hits": 4,
+          "recall": 0.2,
+          "afe_oracle_recall_same_U": 0.2,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 100.2
+        },
+        "K=20": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 87.8
+        },
+        "K=40": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.65,
+          "finite_prime_recall_loss": -0.05,
+          "topK_overlap_with_AFE_oracle": 0.975,
+          "disc_per_cpu_min": 87.8
+        },
+        "K=50": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.7,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 70.3
+        }
+      }
+    },
+    {
+      "X": 1000,
+      "U": 2.5,
+      "triage_sec": 0.0039,
+      "spearman_prime_vs_AFE_same_U": 1.0,
+      "spearman_prime_vs_neg_x1": 0.9369,
+      "by_K": {
+        "K=10": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 175.4
+        },
+        "K=20": {
+          "hits": 11,
+          "recall": 0.55,
+          "afe_oracle_recall_same_U": 0.55,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 137.9
+        },
+        "K=40": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 112.9
+        },
+        "K=50": {
+          "hits": 19,
+          "recall": 0.95,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 95.3
+        }
+      }
+    },
+    {
+      "X": 1000,
+      "U": 3.2,
+      "triage_sec": 0.004,
+      "spearman_prime_vs_AFE_same_U": 0.9999,
+      "spearman_prime_vs_neg_x1": 0.9841,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 250.6
+        },
+        "K=20": {
+          "hits": 17,
+          "recall": 0.85,
+          "afe_oracle_recall_same_U": 0.8,
+          "finite_prime_recall_loss": -0.05,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 213.1
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 125.4
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.98,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 1000,
+      "U": 4.0,
+      "triage_sec": 0.0038,
+      "spearman_prime_vs_AFE_same_U": 0.9988,
+      "spearman_prime_vs_neg_x1": 0.9944,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 250.6
+        },
+        "K=20": {
+          "hits": 19,
+          "recall": 0.95,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": -0.05,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 238.2
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.975,
+          "disc_per_cpu_min": 125.4
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.98,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 1000,
+      "U": 5.2,
+      "triage_sec": 0.0039,
+      "spearman_prime_vs_AFE_same_U": 0.9758,
+      "spearman_prime_vs_neg_x1": 0.9725,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 250.6
+        },
+        "K=20": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": -0.05,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 250.8
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 125.4
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.96,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 1000,
+      "U": 6.8,
+      "triage_sec": 0.0039,
+      "spearman_prime_vs_AFE_same_U": 0.9026,
+      "spearman_prime_vs_neg_x1": 0.8984,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.9,
+          "disc_per_cpu_min": 250.6
+        },
+        "K=20": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 225.7
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 125.4
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.92,
+          "disc_per_cpu_min": 100.4
+        }
+      }
+    },
+    {
+      "X": 10000,
+      "U": 1.8,
+      "triage_sec": 0.0389,
+      "spearman_prime_vs_AFE_same_U": 1.0,
+      "spearman_prime_vs_neg_x1": 0.8167,
+      "by_K": {
+        "K=10": {
+          "hits": 4,
+          "recall": 0.2,
+          "afe_oracle_recall_same_U": 0.2,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 98.8
+        },
+        "K=20": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 87.1
+        },
+        "K=40": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.65,
+          "finite_prime_recall_loss": -0.05,
+          "topK_overlap_with_AFE_oracle": 0.975,
+          "disc_per_cpu_min": 87.5
+        },
+        "K=50": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.7,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 70.0
+        }
+      }
+    },
+    {
+      "X": 10000,
+      "U": 2.5,
+      "triage_sec": 0.039,
+      "spearman_prime_vs_AFE_same_U": 1.0,
+      "spearman_prime_vs_neg_x1": 0.9369,
+      "by_K": {
+        "K=10": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 172.9
+        },
+        "K=20": {
+          "hits": 11,
+          "recall": 0.55,
+          "afe_oracle_recall_same_U": 0.55,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 136.9
+        },
+        "K=40": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 112.5
+        },
+        "K=50": {
+          "hits": 19,
+          "recall": 0.95,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 95.1
+        }
+      }
+    },
+    {
+      "X": 10000,
+      "U": 3.2,
+      "triage_sec": 0.0383,
+      "spearman_prime_vs_AFE_same_U": 1.0,
+      "spearman_prime_vs_neg_x1": 0.9835,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 247.0
+        },
+        "K=20": {
+          "hits": 16,
+          "recall": 0.8,
+          "afe_oracle_recall_same_U": 0.8,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 199.2
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 125.0
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 100.1
+        }
+      }
+    },
+    {
+      "X": 10000,
+      "U": 4.0,
+      "triage_sec": 0.0383,
+      "spearman_prime_vs_AFE_same_U": 0.9999,
+      "spearman_prime_vs_neg_x1": 0.9941,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 247.0
+        },
+        "K=20": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 224.1
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 125.0
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 100.1
+        }
+      }
+    },
+    {
+      "X": 10000,
+      "U": 5.2,
+      "triage_sec": 0.0384,
+      "spearman_prime_vs_AFE_same_U": 0.9933,
+      "spearman_prime_vs_neg_x1": 0.9879,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 247.0
+        },
+        "K=20": {
+          "hits": 19,
+          "recall": 0.95,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 236.5
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.975,
+          "disc_per_cpu_min": 125.0
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.98,
+          "disc_per_cpu_min": 100.1
+        }
+      }
+    },
+    {
+      "X": 10000,
+      "U": 6.8,
+      "triage_sec": 0.0383,
+      "spearman_prime_vs_AFE_same_U": 0.7623,
+      "spearman_prime_vs_neg_x1": 0.7532,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 247.0
+        },
+        "K=20": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 224.1
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.925,
+          "disc_per_cpu_min": 125.0
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.94,
+          "disc_per_cpu_min": 100.1
+        }
+      }
+    },
+    {
+      "X": 100000,
+      "U": 1.8,
+      "triage_sec": 0.4138,
+      "spearman_prime_vs_AFE_same_U": 1.0,
+      "spearman_prime_vs_neg_x1": 0.8167,
+      "by_K": {
+        "K=10": {
+          "hits": 4,
+          "recall": 0.2,
+          "afe_oracle_recall_same_U": 0.2,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 85.6
+        },
+        "K=20": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 80.8
+        },
+        "K=40": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.65,
+          "finite_prime_recall_loss": -0.05,
+          "topK_overlap_with_AFE_oracle": 0.975,
+          "disc_per_cpu_min": 84.2
+        },
+        "K=50": {
+          "hits": 14,
+          "recall": 0.7,
+          "afe_oracle_recall_same_U": 0.7,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 67.9
+        }
+      }
+    },
+    {
+      "X": 100000,
+      "U": 2.5,
+      "triage_sec": 0.4138,
+      "spearman_prime_vs_AFE_same_U": 1.0,
+      "spearman_prime_vs_neg_x1": 0.9369,
+      "by_K": {
+        "K=10": {
+          "hits": 7,
+          "recall": 0.35,
+          "afe_oracle_recall_same_U": 0.35,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 149.8
+        },
+        "K=20": {
+          "hits": 11,
+          "recall": 0.55,
+          "afe_oracle_recall_same_U": 0.55,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 127.0
+        },
+        "K=40": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 108.3
+        },
+        "K=50": {
+          "hits": 19,
+          "recall": 0.95,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 92.2
+        }
+      }
+    },
+    {
+      "X": 100000,
+      "U": 3.2,
+      "triage_sec": 0.4185,
+      "spearman_prime_vs_AFE_same_U": 1.0,
+      "spearman_prime_vs_neg_x1": 0.9835,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 213.6
+        },
+        "K=20": {
+          "hits": 16,
+          "recall": 0.8,
+          "afe_oracle_recall_same_U": 0.8,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 184.6
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 120.2
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 97.0
+        }
+      }
+    },
+    {
+      "X": 100000,
+      "U": 4.0,
+      "triage_sec": 0.4135,
+      "spearman_prime_vs_AFE_same_U": 1.0,
+      "spearman_prime_vs_neg_x1": 0.9941,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 214.0
+        },
+        "K=20": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.9,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 207.9
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 120.3
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 97.0
+        }
+      }
+    },
+    {
+      "X": 100000,
+      "U": 5.2,
+      "triage_sec": 0.4138,
+      "spearman_prime_vs_AFE_same_U": 0.9998,
+      "spearman_prime_vs_neg_x1": 0.9955,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 213.9
+        },
+        "K=20": {
+          "hits": 19,
+          "recall": 0.95,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 219.4
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.975,
+          "disc_per_cpu_min": 120.3
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 97.0
+        }
+      }
+    },
+    {
+      "X": 100000,
+      "U": 6.8,
+      "triage_sec": 0.4165,
+      "spearman_prime_vs_AFE_same_U": 0.9064,
+      "spearman_prime_vs_neg_x1": 0.9088,
+      "by_K": {
+        "K=10": {
+          "hits": 10,
+          "recall": 0.5,
+          "afe_oracle_recall_same_U": 0.5,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 1.0,
+          "disc_per_cpu_min": 213.7
+        },
+        "K=20": {
+          "hits": 18,
+          "recall": 0.9,
+          "afe_oracle_recall_same_U": 0.95,
+          "finite_prime_recall_loss": 0.05,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 207.8
+        },
+        "K=40": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.95,
+          "disc_per_cpu_min": 120.2
+        },
+        "K=50": {
+          "hits": 20,
+          "recall": 1.0,
+          "afe_oracle_recall_same_U": 1.0,
+          "finite_prime_recall_loss": 0.0,
+          "topK_overlap_with_AFE_oracle": 0.98,
+          "disc_per_cpu_min": 97.0
+        }
+      }
+    }
+  ],
+  "optimal_operating_points_by_budget": {
+    "K=10": {
+      "max_recall_point": {
+        "X": 100,
+        "U": 5.2,
+        "recall": 0.5,
+        "hits": 10,
+        "disc_per_cpu_min": 250.9
+      },
+      "max_throughput_point": {
+        "X": 100,
+        "U": 5.2,
+        "recall": 0.5,
+        "hits": 10,
+        "disc_per_cpu_min": 250.9
+      }
+    },
+    "K=20": {
+      "max_recall_point": {
+        "X": 1000,
+        "U": 5.2,
+        "recall": 1.0,
+        "hits": 20,
+        "disc_per_cpu_min": 250.8
+      },
+      "max_throughput_point": {
+        "X": 1000,
+        "U": 5.2,
+        "recall": 1.0,
+        "hits": 20,
+        "disc_per_cpu_min": 250.8
+      }
+    },
+    "K=40": {
+      "max_recall_point": {
+        "X": 100,
+        "U": 3.2,
+        "recall": 1.0,
+        "hits": 20,
+        "disc_per_cpu_min": 125.5
+      },
+      "max_throughput_point": {
+        "X": 100,
+        "U": 3.2,
+        "recall": 1.0,
+        "hits": 20,
+        "disc_per_cpu_min": 125.5
+      }
+    },
+    "K=50": {
+      "max_recall_point": {
+        "X": 100,
+        "U": 3.2,
+        "recall": 1.0,
+        "hits": 20,
+        "disc_per_cpu_min": 100.4
+      },
+      "max_throughput_point": {
+        "X": 100,
+        "U": 3.2,
+        "recall": 1.0,
+        "hits": 20,
+        "disc_per_cpu_min": 100.4
+      }
+    }
+  },
+  "total_wall_sec": 50.61
+}

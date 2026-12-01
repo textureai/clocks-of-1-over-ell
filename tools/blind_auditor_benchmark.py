@@ -106,8 +106,12 @@ def run_blind_benchmark(data_dir: str = "data_clocks"):
 
     print(f"Computing independent Lavrik AFE zero lists on [0, 14] for {len(heldout)} held-out cubic fields...")
     afe_db = {}
+    arg_ok = 0
     for N_b, ftype, b in heldout:
-        afe_db[b] = compute_cubic_afe_zeros(b, t_max=14.0, dt=0.03)
+        r_afe = compute_cubic_afe_zeros(b, t_max=14.0, dt=0.03, verify_count=True)
+        arg_ok += int(r_afe["arg_principle_check"]["count_matches_arg_principle"])
+        afe_db[b] = r_afe
+    print(f"  Argument-principle interval zero counts verified: {arg_ok}/{len(heldout)}")
 
     # Cutoffs and matching resolution parameters (fixed a priori — zero tuning on held-out fields!)
     # Rule: U = 0.52 * log(X) keeps truncation tail exp(-(log X / U)^2) <= 0.025 cleanly.
@@ -273,6 +277,7 @@ def run_blind_benchmark(data_dir: str = "data_clocks"):
     return {
         "n_heldout_fields": len(heldout),
         "heldout_conductor_range": [heldout[0][0], heldout[-1][0]],
+        "arg_principle_counts_verified": f"{arg_ok}/{len(heldout)}",
         "wall_sec": round(time.time() - t0, 2),
         "regimes": regime_results,
     }

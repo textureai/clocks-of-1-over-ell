@@ -4,7 +4,8 @@
     108,
     59643
   ],
-  "wall_sec": 15.29,
+  "arg_principle_counts_verified": "24/24",
+  "wall_sec": 16.22,
   "regimes": [
     {
       "X_cutoff": 5000,

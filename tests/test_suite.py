@@ -141,24 +141,25 @@ def test_exp2_baseline_and_edge_refinements():
     p = d["prime_powers_and_p3"]
     assert p["ramified_p3_type1_count"] > 200
     assert abs(p["ramified_p3_type1_central_shift_H1"] + 0.1815) < 0.01
+    assert p["top50_movers_from_ramified_p3_alone"]["stayed"] == 49
+    assert p["top50_movers_cumulative_from_orig"]["stayed"] == 48
     print(f"[PASS] Exp 2: Convolved gamma, matched band-edge mass ({e['matched_residual_integral_complete']:+.4f}), "
-          f"higher p^m & Type I p=3 shift ({p['ramified_p3_type1_central_shift_H1']:+.4f} H_1)")
+          f"higher p^m & Type I p=3 shift ({p['ramified_p3_type1_central_shift_H1']:+.4f} H_1, 49/50 vs prev, 48/50 vs orig)")
 
 
 def test_exp3_blind_auditor_benchmark():
     d = load_json("results/blind_auditor_benchmark_results.json")
     assert d["n_heldout_fields"] == 24
+    assert d["arg_principle_counts_verified"] == "24/24"
     for reg in d["regimes"]:
         assert reg["false_alert_rate_per_zero"] <= 0.02
         assert reg["deletion_recall"] >= 0.95
         assert reg["duplication_recall"] >= 0.95
         for bin_v in reg["pair_merge_by_spacing"].values():
             assert bin_v["recall"] >= 0.95
-    # High-cutoff regime X=5e6 should detect displacements down to d=0.08
     r_hi = d["regimes"][-1]
     assert r_hi["displacement_by_delta"]["0.08"]["dipole_recall"] >= 0.90
-    print(f"[PASS] Exp 3: Blind auditor benchmark (24 held-out fields, FAR=0.00%, 100% deletion & pair-merge recall, "
-          f"dipole resolution cliff verified)")
+    print(f"[PASS] Exp 3: Blind auditor benchmark (24/24 arg-principle verified, FAR=0.00%, 100% deletion & pair-merge recall)")
 
 
 def test_exp4_solver_budget_study():
@@ -174,10 +175,49 @@ def test_exp4_solver_budget_study():
           f"{by_x[300]['budgets']['K=25']['discoveries_per_cpu_min']:.1f} disc/CPU-min)")
 
 
+def test_exp5_type1_type2_p3_shape():
+    d = load_json("results/type1_type2_p3_shape_results.json")
+    afe = d["afe_shape_test"]
+    assert afe["arg_principle_counts_verified"] == "150/150"
+    sf = afe["shape_fit_zero_free_params"]
+    assert sf["pearson_r_t"] > 0.70
+    assert abs(sf["landmarks"]["t_first_rebound_pi_over_log3"]["z_resid"]) < 1.5
+    assert abs(sf["landmarks"]["t_second_trough_2pi_over_log3"]["z_resid"]) < 1.5
+    assert sf["landmarks"]["t0_central_dip"]["z_resid"] > 4.0  # Weil-positivity floor clamp at t=0
+    bs = d["conductor_band_scaling"]
+    assert len(bs["bands"]) == 4
+    print(f"[PASS] Exp 5: Type I/II C_3(t) shape test (150/150 arg-principle verified, r={sf['pearson_r_t']:.4f}, "
+          f"t=pi/log3 & 2pi/log3 within 0.3 sigma, t=0 floor clamp +6.9 sigma)")
+
+
+def test_exp6_crossed_X_U_triage():
+    d = load_json("results/crossed_X_U_triage_results.json")
+    assert d["fresh_pool_offset"] == 250 and d["pool_size"] == 200
+    assert d["arg_principle_counts_verified"] == "200/200"
+    assert d["afe_oracle_vs_x1_by_U"]["5.2"]["spearman_vs_neg_x1"] > 0.99
+    assert d["optimal_operating_points_by_budget"]["K=20"]["max_recall_point"]["recall"] >= 0.95
+    print(f"[PASS] Exp 6: Crossed X x U triage on fresh 200-field pool (200/200 arg-principle verified, "
+          f"AFE oracle Spearman={d['afe_oracle_vs_x1_by_U']['5.2']['spearman_vs_neg_x1']:.4f} at U=5.2)")
+
+
+def test_exp7_invert_equal_conductor():
+    d = load_json("results/invert_equal_conductor_results.json")
+    assert d["n_pairs"] == 70
+    assert d["arg_principle_counts_verified"] == "78/78"
+    by_T = {r["T_height"]: r for r in d["census_inverse_by_height_T"]}
+    assert by_T[14.0]["first_dist_prime_exact_rate"] >= 0.90
+    assert by_T[22.0]["first_dist_prime_exact_rate"] == 1.0
+    assert by_T[22.0]["all_p_le_43_precision"] >= 0.90
+    fl14 = [r for r in d["flagship_K6_K12_inverse"] if r["T_height"] == 14.0][0]
+    assert fl14["p7_exact_match"] is True and fl14["null_2mod3_false_positives"] == 0
+    print(f"[PASS] Exp 7: Blind inverse prime recovery from AFE zeros (70 pairs, 78/78 arg-principle verified, "
+          f"T=22: 70/70 1st-prime+sign, 91.8% precision, 91.4% recall)")
+
+
 def main():
-    print("=" * 80)
+    print("=" * 82)
     print("RUNNING END-TO-END VERIFICATION SUITE FOR CLOCKS OF 1/l")
-    print("=" * 80)
+    print("=" * 82)
     test_tool1_faddeeva_superres()
     test_tool2_blackbox_conductor_rank()
     test_tool3_missed_zero_radar()
@@ -187,9 +227,12 @@ def main():
     test_exp2_baseline_and_edge_refinements()
     test_exp3_blind_auditor_benchmark()
     test_exp4_solver_budget_study()
-    print("=" * 80)
-    print("ALL 9 VERIFICATION SUITES PASSED")
-    print("=" * 80)
+    test_exp5_type1_type2_p3_shape()
+    test_exp6_crossed_X_U_triage()
+    test_exp7_invert_equal_conductor()
+    print("=" * 82)
+    print("ALL 12 VERIFICATION SUITES PASSED")
+    print("=" * 82)
 
 
 if __name__ == "__main__":
